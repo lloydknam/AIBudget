@@ -328,6 +328,8 @@ body.tree-mode .crumb{display:none}
 @media (max-width:640px){.gnav{justify-content:flex-start!important;gap:0.9em!important;padding-left:36px!important;padding-right:0!important}}
 .lab{display:inline-flex;flex-direction:column;align-items:center}
 .lab-note{display:block;text-align:center;color:#fff;text-decoration:none;font-size:11px;line-height:1.2;white-space:nowrap;margin-top:3px;letter-spacing:-.01em}
+.caution{flex:none;max-width:952px;margin:6px 0 6px;padding:6px 12px;border:1px solid rgba(255,138,61,.45);background:rgba(255,138,61,.08);color:#ffb37a;border-radius:8px;font-size:12.5px;line-height:1.45;word-break:keep-all}.caution b{color:#ffd0ad}.caution .cs{display:none}
+@media (max-width:640px){.caution .cl{display:none}.caution .cs{display:inline}.caution{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}}
 </style>
 </head>
 <body>
@@ -345,6 +347,7 @@ body.tree-mode .crumb{display:none}
   <a href="index.html#benefit">국민혜택</a>
   <a href="index.html#ask">AI분석<sup class="flask" role="img" aria-label="실험 중"><svg viewBox="0 0 24 24" width="9" height="10" aria-hidden="true"><path d="M9 2h6M10 2v6L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 8V2" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sup></a>
 </nav>
+<div class="caution" role="note"><span class="cl">⚠️ 2027년 금액은 <b>정부안</b>입니다. 12월 2일 국회를 통과한 확정 예산은 아직 반영되지 않았습니다.</span><span class="cs">⚠️ 2027년은 <b>정부안</b> 금액 · 국회 확정안 아님</span></div>
 
 <div class="top">
   <div class="t"><b id="total"></b><span id="sub"></span></div>
