@@ -1539,7 +1539,8 @@ route();
 /* 예산 확정 알림: data/update_notice.json 이 있으면 상단에 띄운다 (닫은 알림은 다시 안 띄움) */
 (async () => {
   try {
-    const n = await fetch("data/update_notice.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null);
+    const d = await fetch("https://aibudget-ai.lloydnam.workers.dev/budget-notice", { cache: "no-cache" }).then(r => r.ok ? r.json() : null);
+    const n = d && d.notice;
     if (!n || !n.message) return;
     const key = "updDismissed";
     let seen = null; try { seen = localStorage.getItem(key); } catch (e) {}

@@ -24,6 +24,13 @@ export default {
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     };
+    // 예산 확정 알림 조회 (GET /budget-notice): 매일 자동 점검(scheduled)이 KV에 남긴 결과를 돌려준다
+    if (req.method === "GET" && new URL(req.url).pathname === "/budget-notice") {
+      if (!ALLOW.includes(origin)) return json({ error: "허용되지 않은 사이트입니다" }, 403, cors);
+      if (!env.BUDGET_KV) return json({ state: null, notice: null }, 200, cors);
+      const [state, notice] = await Promise.all([env.BUDGET_KV.get("state", "json"), env.BUDGET_KV.get("notice", "json")]);
+      return json({ state, notice }, 200, cors);
+    }
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     if (req.method !== "POST") return json({ error: "POST만 받습니다" }, 405, cors);
     if (!ALLOW.includes(origin)) return json({ error: "허용되지 않은 사이트입니다" }, 403, cors);
@@ -101,6 +108,11 @@ export default {
     }
     const why = tried.map(t => `${t.name}: ${t.error}`).join(" / ") || "사용 가능한 LLM 키가 없습니다";
     return json({ error: `모든 LLM이 실패했습니다 (${why})`.slice(0, 400), fallback: tried }, 502, cors);
+  },
+
+  // 매일 자동 점검: 2027 국회 확정 금액(Y_YY_DFN_MEDI_KCUR_AMT)이 0이 아닌 행이 샘플에 보이면 알림을 만든다
+  async scheduled(event, env, ctx) {
+    ctx.waitUntil(checkBudget(env));
   },
 };
 
@@ -216,4 +228,37 @@ async function exaone(env, user, ms = 45000) {
 
 function json(obj, status, headers) {
   return new Response(JSON.stringify(obj), { status, headers: { ...headers, "Content-Type": "application/json; charset=utf-8" } });
+}
+
+
+// ---- 2027 예산 확정 점검 ----
+// 열린재정 Open API는 한 페이지 5행만 준다(10,544행). 확정 금액은 전체 행이 한꺼번에 올라오므로
+// 여러 페이지를 샘플링해 확정 금액이 한 행이라도 0이 아니면 "반영됨"으로 본다.
+const BUDGET_API = "https://openapi.openfiscaldata.go.kr/TotalExpenditure5";
+const SAMPLE_PAGES = [1, 150, 300, 450, 600, 750, 900, 1050, 1200, 1350, 1500, 1650, 1800, 1950, 2100];
+
+async function checkBudget(env) {
+  if (!env.BUDGET_KV) return;   // KV 바인딩 전에는 아무것도 하지 않는다
+  const now = new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 16).replace("T", " ") + " KST";
+  let sampled = 0, confirmed = 0, errors = 0;
+  for (const p of SAMPLE_PAGES) {
+    try {
+      const r = await fetch(`${BUDGET_API}?Type=json&pIndex=${p}&pSize=5&FSCL_YY=2027&BDG_FND_DIV_CD=0&ANEXP_INQ_STND_CD=1`, { headers: { "User-Agent": "Mozilla/5.0 (aibudget watch)" } });
+      let j = await r.json();
+      if (typeof j === "string") j = JSON.parse(j);
+      for (const row of (j.TotalExpenditure5?.[1]?.row || [])) {
+        sampled++;
+        if (Number(row.Y_YY_DFN_MEDI_KCUR_AMT || 0) !== 0) confirmed++;
+      }
+    } catch (e) { errors++; }
+  }
+  const prev = await env.BUDGET_KV.get("state", "json");
+  const state = { checked_at: now, sampled_rows: sampled, confirmed_rows: confirmed, errors, confirmed_now: confirmed > 0 };
+  await env.BUDGET_KV.put("state", JSON.stringify(state));
+  if (confirmed > 0 && !(await env.BUDGET_KV.get("notice", "json"))) {
+    await env.BUDGET_KV.put("notice", JSON.stringify({
+      kind: "2027-confirmed", detected_at: now,
+      message: "2027년 예산 국회 확정 금액이 열린재정에 올라왔습니다. 데이터 반영이 필요합니다."
+    }));
+  }
 }
