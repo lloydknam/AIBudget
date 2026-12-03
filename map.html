@@ -334,6 +334,7 @@ body.tree-mode .crumb{display:none}
 </head>
 <body>
 <div class="app">
+<div id="updBar" hidden style="max-width:952px;margin:8px auto 0;padding:10px 14px;border-radius:12px;background:#12261f;border:1px solid var(--accent);color:var(--ink);font-size:13.5px;line-height:1.5;display:flex;gap:10px;align-items:center;justify-content:space-between"><span id="updMsg"></span><button id="updClose" style="flex:none;border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12.5px">닫기</button></div>
 <header class="ghead"><a class="brand" href="map.html"><img src="assets/clerk.jpg" alt="클사무관" width="46" height="46"><h1>클사무관의 <em>예산 프리즘</em></h1></a>
 <div class="hsearch" role="search">
   <input id="q" type="search" placeholder="사업 검색" autocomplete="off" aria-label="예산 검색" enterkeyhint="search">
@@ -1317,6 +1318,21 @@ const HITS_BASE = "https://hits.sh/lloydknam.github.io/AIBudget.svg?view=today-t
 function countHit() { const im = document.getElementById("hitImg"); if (im) im.src = HITS_BASE + "&t=" + Date.now(); }
 countHit();
 render();
+</script>
+<script>
+/* 예산 확정 알림: data/update_notice.json 이 있으면 상단에 띄운다 (닫은 알림은 다시 안 띄움) */
+(async () => {
+  try {
+    const n = await fetch("data/update_notice.json", { cache: "no-cache" }).then(r => r.ok ? r.json() : null);
+    if (!n || !n.message) return;
+    const key = "updDismissed";
+    let seen = null; try { seen = localStorage.getItem(key); } catch (e) {}
+    if (seen === n.detected_at) return;
+    document.getElementById("updMsg").textContent = n.message + (n.detected_at ? " (감지 " + n.detected_at.replace("T", " ") + " KST)" : "");
+    const bar = document.getElementById("updBar"); bar.hidden = false;
+    document.getElementById("updClose").onclick = () => { try { localStorage.setItem(key, n.detected_at); } catch (e) {} bar.hidden = true; };
+  } catch (e) {}
+})();
 </script>
 <script src="install.js" defer></script>
 </body>
