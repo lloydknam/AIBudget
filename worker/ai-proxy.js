@@ -24,12 +24,6 @@ export default {
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     };
-    // [임시 점검] 열린재정 API가 Worker 위치(Cloudflare 데이터센터)에서 호출되는지 확인. 확인 후 삭제.
-    if (req.method === "GET" && new URL(req.url).pathname === "/probe-budget") {
-      const r = await fetch("https://openapi.openfiscaldata.go.kr/TotalExpenditure5?Type=json&pIndex=1&pSize=5&FSCL_YY=2027&BDG_FND_DIV_CD=0&ANEXP_INQ_STND_CD=1", { headers: { "User-Agent": "Mozilla/5.0 (aibudget probe)" } });
-      const text = await r.text();
-      return new Response(JSON.stringify({ status: r.status, colo: req.cf && req.cf.colo, requester_country: req.cf && req.cf.country, head: text.slice(0, 400) }), { headers: { ...cors, "Content-Type": "application/json" } });
-    }
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     if (req.method !== "POST") return json({ error: "POST만 받습니다" }, 405, cors);
     if (!ALLOW.includes(origin)) return json({ error: "허용되지 않은 사이트입니다" }, 403, cors);
