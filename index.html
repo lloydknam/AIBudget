@@ -349,7 +349,7 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 </header>
 <nav id="tabs"></nav>
 <div class="caution" role="note"><span class="cl">⚠️ 2027년 금액은 <b>정부안</b>입니다. 12월 2일 국회를 통과한 확정 예산은 아직 반영되지 않았습니다.</span><span class="cs">⚠️ 2027년은 <b>정부안</b> 금액 · 국회 확정안 아님</span></div>
-<div id="updBar" hidden style="max-width:952px;margin:8px auto 0;padding:10px 14px;border-radius:12px;background:#12261f;border:1px solid var(--accent);color:var(--ink);font-size:13.5px;line-height:1.5;display:flex;gap:10px;align-items:center;justify-content:space-between"><span id="updMsg"></span><button id="updClose" style="flex:none;border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12.5px">닫기</button></div>
+<div id="updBar" hidden style="max-width:952px;margin:8px auto 0;padding:10px 14px;border-radius:12px;background:#12261f;border:1px solid var(--accent);color:var(--ink);font-size:13.5px;line-height:1.5;gap:10px;align-items:center;justify-content:space-between"><span id="updMsg"></span><button id="updClose" style="flex:none;border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12.5px">닫기</button></div>
 <main id="view"></main>
 <footer>
   <div class="notice" id="notice"></div>
@@ -1546,8 +1546,8 @@ route();
     let seen = null; try { seen = localStorage.getItem(key); } catch (e) {}
     if (seen === n.detected_at) return;
     document.getElementById("updMsg").textContent = n.message + (n.detected_at ? " (감지 " + n.detected_at.replace("T", " ") + " KST)" : "");
-    const bar = document.getElementById("updBar"); bar.hidden = false;
-    document.getElementById("updClose").onclick = () => { try { localStorage.setItem(key, n.detected_at); } catch (e) {} bar.hidden = true; };
+    const bar = document.getElementById("updBar"); bar.hidden = false; bar.style.display = "flex";
+    document.getElementById("updClose").onclick = () => { try { localStorage.setItem(key, n.detected_at); } catch (e) {} bar.hidden = true; bar.style.display = "none"; };
   } catch (e) {}
 })();
 </script>
