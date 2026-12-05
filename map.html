@@ -106,7 +106,7 @@ button{font:inherit;color:inherit}
 .stage{flex:none;height:max(380px,calc(100dvh - 200px));position:relative;margin:4px 0 6px;border-radius:14px;overflow:hidden}
 .map{position:absolute;inset:0}
 .tile{position:absolute;margin:0;border:2px solid var(--bg);border-radius:12px;padding:8px 9px;text-align:left;cursor:pointer;overflow:hidden;line-height:1.2;-webkit-tap-highlight-color:transparent}
-.tile b{display:block;font-size:12.5px;font-weight:700;word-break:keep-all;overflow-wrap:anywhere}
+.tile b{display:block;font-size:12.5px;font-weight:700;word-break:keep-all;overflow-wrap:normal}
 .tile.mini{padding:2px 3px;line-height:1.15}.tile.mini b{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;word-break:normal;overflow-wrap:normal}
 .tile span{display:block;font-size:11px;font-variant-numeric:tabular-nums;opacity:.92;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tile.big b{font-size:17px}.tile.big span{font-size:13px}
@@ -388,6 +388,11 @@ let view = "field";   // field: 분야별로 시작 | ministry: 부처별로 시
 const LEVELS_FUND = ["회계·기금", "분야", "부문", "프로그램", "단위사업", "세부사업", "내역사업"];
 const LEVELS = () => view === "ministry" ? LEVELS_MIN : view === "fund" ? LEVELS_FUND : LEVELS_FIELD;
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+// 이름을 줄바꿈 가능한 덩어리로 나눈다: 띄어쓰기, '및'·'·'·'/' 뒤, 긴 합성어의 끝말(특별회계·기금·계정·운영비·정보통신·보험) 앞
+const BRK_AFTER = /(?<=[및·ㆍ\/])(?=\S)/g, BRK_BEFORE = /(?<=\S)(?=특별회계|기금|계정|운영비|정보통신|보험)/g;
+const nameChunks = n => String(n ?? "").replace(BRK_AFTER, "\u200b").replace(BRK_BEFORE, "\u200b").split(/\s+|\u200b/).filter(Boolean);
+// 화면용 이름: 위 자리에 줄바꿈 자리(<wbr>)를 넣어, keep-all에서도 단어 중간이 아닌 그 자리에서 줄을 바꾼다
+const nameHtml = n => esc(n).replace(BRK_AFTER, "<wbr>").replace(BRK_BEFORE, "<wbr>");
 
 /* ---------- 계층 만들기 (시작 기준별로 한 번씩) ---------- */
 function node(name, sub) { return { name, sub: sub || "", v: {}, kids: new Map(), raw: null }; }
@@ -1005,11 +1010,14 @@ function drawChildren(parent) {
   // 글자가 안 들어가는 작은 칸이 있으면, 오른쪽 여백에 꺾은선으로 라벨을 붙인다
   const probe = squarify(kids.map(k => k.v[year]), W, H);
   // 이름이 칸 안에 두 줄 안으로 들어가는지 추정한다 (한 글자 약 13px). 안 들어가면 꺾은선 라벨로 뺀다
+  // 한글 단어는 중간에서 자르지 않는다: 띄어쓰기와 '및'·'·' 뒤에서만 줄을 바꾸고, 가장 긴 덩어리가 한 줄에 안 들어가면 칸 밖 라벨로 뺀다
   const fitsText = (k, w, h) => {
     if (!(w >= 44 && h >= 22)) return false;
-    const perLine = Math.max(1, Math.floor((w - 8) / 13));
+    const cw = w > 150 && h > 100 ? 17.5 : 13;
+    const perLine = Math.max(1, Math.floor((w - 8) / cw));
+    if (nameChunks(k.name).some(c => [...c].length > perLine)) return false;
     const lines = Math.ceil([...k.name].length / perLine);
-    return lines <= 2 && lines * 16 + 6 <= h - 4;
+    return lines <= 2 && lines * (cw + 3) + 6 <= h - 4;
   };
   const hasSmall = probe.some(([, , w, h], i) => !fitsText(kids[i], w, h));
   const G = hasSmall ? Math.min(112, Math.round(W * 0.28)) : 0, MW = W - G;
@@ -1024,7 +1032,7 @@ function drawChildren(parent) {
     b.style.cssText = `left:${x}px;top:${y}px;width:${w}px;height:${h}px;background:${colorOfPath([...path, k])};color:#0a0c10`;
     b.setAttribute("aria-label", `${k.name}${k.sub ? " " + k.sub : ""} ${money(k.v[year])}원 ${pctTxt(p)}`);
     if (fitsText(k, w, h)) {
-      let html = `<b>${esc(k.name)}</b>`;
+      let html = `<b>${nameHtml(k.name)}</b>`;
       if (h >= 40 && w >= 60) html += `<span>${money(k.v[year])}${w >= 110 && p != null ? " " + pctTxt(p) : ""}</span>`;
       if (h >= 62 && w >= 110 && k.sub) html += `<span>${esc(k.sub)}</span>`;
       b.innerHTML = html;
@@ -1062,7 +1070,7 @@ function drawChildren(parent) {
       const dot = document.createElement("button");
       dot.className = "callout";
       dot.style.cssText = `left:${MW + 12}px;top:0px;width:${Math.max(G - 16, avail)}px`;
-      dot.innerHTML = `<b>${esc(c.k.name)}</b><span>${money(c.k.v[year])}${p != null ? " · " + pctTxt(p) : ""}</span>`;
+      dot.innerHTML = `<b>${nameHtml(c.k.name)}</b><span>${money(c.k.v[year])}${p != null ? " · " + pctTxt(p) : ""}</span>`;
       dot.onclick = () => drill(c.k);
       box.appendChild(dot);
       return { cx, cy, dot, h: Math.max(30, dot.getBoundingClientRect().height), y: 0 };
