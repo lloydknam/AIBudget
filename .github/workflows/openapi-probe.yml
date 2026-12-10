@@ -1,0 +1,32 @@
+name: 열린재정 API 확인 (2027 국회 확정)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: TotalExpenditure5 호출 확인
+        env:
+          OPENFISCAL_KEY: ${{ secrets.OPENFISCAL_KEY }}
+        run: |
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "scripts")
+          import fetch_openfiscal as f
+          key = os.environ.get("OPENFISCAL_KEY", "")
+          print("key set:", bool(key))
+          for y in (2026, 2027):
+              rows = f.call("TotalExpenditure5", key, FSCL_YY=y, BDG_FND_DIV_CD=0, ANEXP_INQ_STND_CD=1)
+              gov = sum(f.to_num(r.get("Y_YY_MEDI_KCUR_AMT")) or 0 for r in rows)
+              na = sum(f.to_num(r.get("Y_YY_DFN_MEDI_KCUR_AMT")) or 0 for r in rows)
+              print(f"{y}: rows={len(rows)} 정부안합계={gov} 국회확정합계={na} (백만원 가정)")
+          PY
