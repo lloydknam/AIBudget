@@ -1,0 +1,46 @@
+name: 열린재정 세부사업 예산(국회확정) 갱신
+
+on:
+  schedule:
+    - cron: "29 21 * * 4"   # 매주 금요일 06:29 KST
+  workflow_dispatch:
+  push:
+    branches: [main, "claude/budget-2027"]
+    paths:
+      - .github/workflows/budget.yml
+      - scripts/fetch_budget_web.py
+      - scripts/apply_confirmed.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: budget-confirmed
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 수집
+        run: python scripts/fetch_budget_web.py 2026 2027
+      - name: 반영
+        run: |
+          if [ -f scripts/apply_confirmed.py ]; then
+            python scripts/apply_confirmed.py 2027
+            python scripts/build.py
+          fi
+      - name: 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add data/raw data/budget.json data/budget.js
+          git diff --cached --quiet && echo "변경 없음" && exit 0
+          git commit -m "열린재정 세부사업 예산(국회확정) 갱신"
+          git pull --rebase
+          git push
