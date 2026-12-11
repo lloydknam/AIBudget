@@ -1,15 +1,7 @@
 name: 열린재정 세부사업 예산(국회확정) 갱신
 
 on:
-  schedule:
-    - cron: "29 21 * * 4"   # 매주 금요일 06:29 KST
-  workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - .github/workflows/budget.yml
-      - scripts/fetch_budget_web.py
-      - scripts/apply_confirmed.py
+  workflow_dispatch:   # 필요할 때만 Actions 탭에서 버튼으로 실행
 
 permissions:
   contents: write
