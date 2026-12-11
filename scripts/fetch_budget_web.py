@@ -20,6 +20,7 @@ OUT = os.path.join(ROOT, "data", "raw", "budget_web.json")
 BASE = "https://www.openfiscaldata.go.kr"
 NAME = "세부사업예산편성현황총지출"
 PAGE = 100000
+SKIP = re.compile(r"^(PAGE_TOT_CNT|PAGE_ROW_NUM|RN|ROW_NUM|RNUM)$")
 KEYS = ["FSCL_YY", "OFFC_NM", "FSCL_NM", "FLD_NM", "SECT_NM", "PGM_NM", "ACTV_NM", "SACTV_NM", "FIN_DE_EP_NM"]
 AMT = {"gov": "Y_YY_MEDI_KCUR_AMT", "prev": "Y_PREY_FIRST_KCUR_AMT", "na": "Y_YY_DFN_MEDI_KCUR_AMT"}
 
@@ -64,6 +65,8 @@ def main(years):
 
     agg = defaultdict(lambda: {k: 0.0 for k in AMT})
     seen, page, total = 0, 1, None
+    uniq, dup = set(), 0          # 같은 행이 여러 번 내려오는 경우가 있어(세부사업당 3배 등) 완전히 같은 행은 한 번만 센다
+    raw_sum = defaultdict(float)
     while True:
         body = {"odtId": c["odtId"], "dsId": ds, "rlsSvTyCd": "S", "odtSvSeq": seq, "totalCnt": str(total or 0), "pageIndex": str(page),
                 "pageSize": str(PAGE), "pageTotCnt": "0", "traDataFextNm": "DATA", "selectWon": "", "decimalPointLevel": "0", "odtNm": ""}
@@ -71,9 +74,17 @@ def main(years):
         if not rows:
             break
         total = int(rows[0].get("PAGE_TOT_CNT") or 0) or total
+        if page == 1:
+            print("행 키:", sorted(rows[0].keys()))
         for r in rows:
             if str(r.get("FSCL_YY")) not in years:
                 continue
+            raw_sum[str(r.get("FSCL_YY"))] += num(r.get(AMT["gov"]))
+            sig = tuple(sorted((k, str(v)) for k, v in r.items() if not SKIP.search(k)))
+            if sig in uniq:
+                dup += 1
+                continue
+            uniq.add(sig)
             a = agg[tuple(str(r.get(k) or "") for k in KEYS)]
             for k, col in AMT.items():
                 a[k] += num(r.get(col))
@@ -87,10 +98,12 @@ def main(years):
     rows.sort()
     out = {"source": f"열린재정 재정상세통계 · 세부사업 예산편성현황(총지출) (odtId {c['odtId']})",
            "fetched_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
-           "columns": KEYS + ["gov", "prev", "na"], "total_rows": seen, "rows": rows}
+           "columns": KEYS + ["gov", "prev", "na"], "total_rows": seen, "dup_rows": dup, "rows": rows}
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    print(f"완전히 같은 중복 행 {dup:,}개 제외 (남은 행 {len(uniq):,}개)")
     for y in years:
+        print(f"{y}: 중복 제외 전 정부안 합계 {raw_sum[y]:,.0f}")
         g = sum(r[-3] for r in rows if r[0] == y)
         n = sum(r[-1] for r in rows if r[0] == y)
         print(f"{y}: 묶음 {sum(1 for r in rows if r[0] == y):,}개, 정부안 합계 {g:,.0f}, 국회확정 합계 {n:,.0f}")
