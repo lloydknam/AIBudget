@@ -18,7 +18,7 @@ from collections import defaultdict
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 OUT = os.path.join(ROOT, "data", "raw", "budget_web.json")
 BASE = "https://www.openfiscaldata.go.kr"
-NAME = "세부사업예산편성현황(총지출)"
+NAME = "세부사업예산편성현황총지출"
 PAGE = 100000
 KEYS = ["FSCL_YY", "OFFC_NM", "FSCL_NM", "FLD_NM", "SECT_NM", "PGM_NM", "ACTV_NM", "SACTV_NM", "FIN_DE_EP_NM"]
 AMT = {"gov": "Y_YY_MEDI_KCUR_AMT", "prev": "Y_PREY_FIRST_KCUR_AMT", "na": "Y_YY_DFN_MEDI_KCUR_AMT"}
@@ -54,6 +54,7 @@ def main(years):
                 "dtaLoadPrdCd": "", "ofdMngOgNm": "", "ognSysNm": "", "rlsSvIxNm": ""}})
     cat = cat if isinstance(cat, list) else next(v for v in cat.values() if isinstance(v, list))
     hit = [c for c in cat if norm(c.get("odtNm")) == NAME]
+    print("후보:", [(c.get("odtNm"), c.get("rlsSvIxNm")) for c in hit])
     if not hit:
         sys.exit(f"목록에서 '{NAME}' 통계를 찾지 못함")
     c = hit[0]
