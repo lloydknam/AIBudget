@@ -84,6 +84,10 @@ def main(year="2027", budget_path=None):
     print(f"단위: 원자료 / {div:,} = 억원 (정부안 합계 원자료 {web_gov/div:,.0f}억 vs 기존 {old_gov:,.0f}억)")
     eok = lambda v: round(v / div, 1)
 
+    # 원자료가 총계 기준이라 국회 증감분도 부풀려지는 사업: 공식 국회 증감액으로 덮어쓴다 (억원)
+    #   국고채이자상환: 원자료 증감 △1.7조(총계) vs 실제 △8,500억 — 국회예산정책처 「2027년도 예산안 국회 심의 결과」 표5
+    OVERRIDE_DELTA = {("재정경제부", norm("국고채이자상환(개인투자용국채포함)")): -8500.0} if year == "2027" else {}
+
     # 3) 기존 사업과 연결
     index = {}
     for p in projects:
@@ -109,7 +113,8 @@ def main(year="2027", budget_path=None):
                 y["na"] = None
                 continue
             # 원자료가 총계 기준(내부거래 포함)이라 정부안이 다른 사업: 국회 증감분만 기존 정부안에 더한다
-            y["na"] = round(max(0.0, (y.get("gov") or 0) + eok(w["na"]) - eok(w["gov"])), 1)
+            delta = OVERRIDE_DELTA.get(k, eok(w["na"]) - eok(w["gov"]))
+            y["na"] = round(max(0.0, (y.get("gov") or 0) + delta), 1)
             p["na_adjusted"] = True
             hit += 1
             continue
