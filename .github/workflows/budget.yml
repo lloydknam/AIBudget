@@ -5,7 +5,7 @@ on:
     - cron: "29 21 * * 4"   # 매주 금요일 06:29 KST
   workflow_dispatch:
   push:
-    branches: [main, "claude/budget-2027"]
+    branches: [main]
     paths:
       - .github/workflows/budget.yml
       - scripts/fetch_budget_web.py

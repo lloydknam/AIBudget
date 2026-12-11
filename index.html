@@ -348,7 +348,7 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
   </div>
 </header>
 <nav id="tabs"></nav>
-<div class="caution" role="note"><span class="cl">⚠️ 2027년 금액은 <b>정부안</b>입니다. 12월 2일 국회를 통과한 확정 예산은 아직 반영되지 않았습니다.</span><span class="cs">⚠️ 2027년은 <b>정부안</b> 금액 · 국회 확정안 아님</span></div>
+<div class="caution" role="note"><span class="cl">ℹ️ 2027년 금액은 12월 2일 국회를 통과한 <b>확정 예산</b>입니다. 세부사업 합계는 공식 총지출(825.0조)과 약 0.8조 차이가 있습니다.</span><span class="cs">ℹ️ 2027년은 국회 <b>확정</b> 예산</span></div>
 <div id="updBar" hidden style="max-width:952px;margin:8px auto 0;padding:10px 14px;border-radius:12px;background:#12261f;border:1px solid var(--accent);color:var(--ink);font-size:13.5px;line-height:1.5;gap:10px;align-items:center;justify-content:space-between"><span id="updMsg"></span><button id="updClose" style="flex:none;border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12.5px">닫기</button></div>
 <main id="view"></main>
 <footer>
@@ -441,7 +441,10 @@ const Eb = (p, y) => isFin(unitOf(p)) ? null : E(p, y);   // 심사 규칙용 (�
 // 연도별 대표값: 국회 확정이 있으면 확정, 없으면 정부안
 const amt = (p, y) => { const v = Y(p, y); return v.na != null ? v.na : v.gov; };
 const base = p => Y(p, PREV).na;           // 비교 기준: 전년도 국회 확정
-const curGov = p => Y(p, CUR).gov;         // 올해 정부안
+// 올해 국회 확정이 반영됐으면(합계 > 0) 확정액, 아니면 정부안을 올해 값으로 쓴다
+const CONF = !!(D.totals && D.totals[CUR] && D.totals[CUR].na > 0);
+const CUR_LBL = CONF ? "확정" : "정부안";
+const curGov = p => CONF ? amt(p, CUR) : Y(p, CUR).gov;   // 올해 값 (확정 또는 정부안)
 const diff = p => (curGov(p) || 0) - (base(p) || 0);
 const chg = p => (base(p) > 0 && curGov(p) != null) ? curGov(p) / base(p) - 1 : NaN;
 const linked = p => !!(p.aka || p.prev_ministry || p.pooled_from);   // 명칭·소관 변경, 일괄계상으로 전년과 이어지는 사업
@@ -454,7 +457,7 @@ const link = p => `<a href="#" onclick="openProject('${p.id}');return false">${l
 const total = (y, k) => D.totals ? D.totals[y][k] : P.reduce((a, p) => a + (Y(p, y)[k] || 0), 0);
 
 const SRC_LINES = [
-  `열린재정 Open API: 총지출 예산 ${YEARS[0]}~${CUR} 정부안(세부사업 ${P.length.toLocaleString()}개)${HAS_EXEC ? `, 결산 ${(D.exec_years || [])[0]}~${EXEC_LAST}(단위사업 ${U.length.toLocaleString()}개)` : ""}, 재정통계 198건 (${esc((D.fetched_at || "").slice(0, 10))} 수집)`,
+  `열린재정 Open API: 총지출 예산 ${YEARS[0]}~${CUR} 정부안·국회 확정(세부사업 ${P.length.toLocaleString()}개)${CONF && D.na_fetched_at ? `, ${CUR} 국회 확정은 재정상세통계 세부사업 예산편성현황(${esc(D.na_fetched_at.slice(0, 10))} 수집)` : ""}${HAS_EXEC ? `, 결산 ${(D.exec_years || [])[0]}~${EXEC_LAST}(단위사업 ${U.length.toLocaleString()}개)` : ""}, 재정통계 198건 (${esc((D.fetched_at || "").slice(0, 10))} 수집)`,
   "열린재정 재정상세통계: 추경 포함 세부사업 예산편성, 월별 지출집행, 국가채무·중기재정계획",
   "2027년 예산안 사업설명자료 (열린재정 공개본): 내역사업별 금액, 사업 설명 본문",
   "행정안전부 공공서비스(혜택) 정보 (정부24): 공공데이터포털 15113968 (2026-11-21 수집)",
@@ -500,7 +503,7 @@ function search(q, limit = 30) {
     return terms.every(t => hay.includes(t));
   }).sort((a, b) => (curGov(b) || amt(b, PREV) || 0) - (curGov(a) || amt(a, PREV) || 0)).slice(0, limit);
 }
-const resultRow = p => `<div class="item">${link(p)}<br><span class="sub">${esc(p.field)} · ${CUR} 정부안 ${won(curGov(p))}억 · ${PREV} 확정 ${won(base(p))}억 · ${isNew(p) ? '<span class="warn">신규</span>' : pct(chg(p) * 100)}</span></div>`;
+const resultRow = p => `<div class="item">${link(p)}<br><span class="sub">${esc(p.field)} · ${CUR} ${CUR_LBL} ${won(curGov(p))}억 · ${PREV} 확정 ${won(base(p))}억 · ${isNew(p) ? '<span class="warn">신규</span>' : pct(chg(p) * 100)}</span></div>`;
 
 /* 설명 본문 전체 낱말 색인: 초성별 샤드 (desc/terms/<초성>.json.gz, scripts/shard_terms.py). 검색어에 필요한 샤드만 받는다 */
 let PID_MAP = null;
@@ -998,7 +1001,7 @@ function showProject(id) {
       ${YEARS.map(y => { const v = Y(p, y); return `<tr><td>${y}</td><td>${won(v.gov)}</td><td>${won(v.na)}</td>
         <td class="sub">${v.gov != null && v.na != null ? won(v.na - v.gov) : "-"}</td></tr>`; }).join("")}
     </table>
-    <div class="sub" style="margin-top:6px">${CUR} 정부안 vs ${PREV} 확정: ${isNew(p) ? '<b class="warn">신규</b>' : (linked(p) && !(base(p) > 0) && curGov(p) > 0) ? '<span class="sub">전년 확정 없음 (명칭·소관 변경으로 연결)</span>' : isGone(p) ? '<b class="down">미편성</b>' : `${won(diff(p))}억 (${pct(chg(p) * 100)})`}</div></div>
+    <div class="sub" style="margin-top:6px">${CUR} ${CUR_LBL} vs ${PREV} 확정: ${isNew(p) ? '<b class="warn">신규</b>' : (linked(p) && !(base(p) > 0) && curGov(p) > 0) ? '<span class="sub">전년 확정 없음 (명칭·소관 변경으로 연결)</span>' : isGone(p) ? '<b class="down">미편성</b>' : `${won(diff(p))}억 (${pct(chg(p) * 100)})`}</div></div>
   <div class="card"><h2>집행 이력 <span class="sub">(결산)</span></h2>
     ${u ? `<div class="sub" style="margin-bottom:6px">단위사업 <b>${esc(u.activity)}</b> 전체 기준 (${esc(u.ministry)} · ${esc(u.funds.join(", "))})</div>` : ""}
     ${ex.length ? `<table><tr><th>연도</th><th>예산현액</th><th>지출</th><th>이월</th><th>불용</th><th>집행률</th></tr>
@@ -1116,7 +1119,7 @@ function bnHits(ignoreField) {
 function bnRow(r, soon) {
   const p = r.p && projById(r.p);
   const bud = p && curGov(p) > 0
-    ? `<div class="bbud">${ic("coin")}<span>예산 <a href="#" onclick="event.stopPropagation();openProject('${p.id}');return false">${esc(p.name)}</a> · ${CUR} 정부안 <b>${won(curGov(p))}억</b> ${isNew(p) ? '<span class="warn">신규</span>' : pct(chg(p) * 100)}</span></div>` : "";
+    ? `<div class="bbud">${ic("coin")}<span>예산 <a href="#" onclick="event.stopPropagation();openProject('${p.id}');return false">${esc(p.name)}</a> · ${CUR} ${CUR_LBL} <b>${won(curGov(p))}억</b> ${isNew(p) ? '<span class="warn">신규</span>' : pct(chg(p) * 100)}</span></div>` : "";
   const tag = (soon ? `<span class="btag soon">${r.a[0]}세부터</span>` : "") + (r.r != null ? `<span class="btag loc">${esc(r.r || BS.sido.replace(/(특별자치|특별|광역|통합특별)?(시|도)$/, ""))}</span>` : "");
   return `<div class="brow" role="button" tabindex="0" data-i="${esc(r.i)}" onclick="bnOpen(this.dataset.i,this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();bnOpen(this.dataset.i,this)}"><div class="bhd"><b style="--mc:${minCol(r.o)}">${esc(r.n)}</b>${tag}</div>
     <div class="sub">${orgLine(r)}</div>
@@ -1174,7 +1177,7 @@ function drawBenefit() {
     `}
   </div>
   <div class="blead">지금 해당하는 지원은 <b class="g">${now.length.toLocaleString()}건</b>${nLoc ? `(지역 ${nLoc.toLocaleString()}건 포함)` : ""}, 관련 기관은 <b>${orgs}곳</b>입니다.
-    ${pids.size ? `이 가운데 예산 사업과 연결된 ${pids.size}개 사업의 ${CUR} 정부안 합계는 <b>${sum >= 10000 ? jo(sum) : won(sum) + "억"}</b>입니다.` : ""}</div>
+    ${pids.size ? `이 가운데 예산 사업과 연결된 ${pids.size}개 사업의 ${CUR} ${CUR_LBL} 합계는 <b>${sum >= 10000 ? jo(sum) : won(sum) + "억"}</b>입니다.` : ""}</div>
   ${person ? "" : fieldHTML}
   <div class="card"><h2 class="bh">${ic("clock")}지금 받을 수 있는 것 <b class="bcnt">${nowF.length.toLocaleString()}<small>건</small></b><span class="sub">조회 많은 순</span></h2>
     ${person ? "" : orgHTML}
@@ -1183,7 +1186,7 @@ function drawBenefit() {
   </div>
   ${person && soonF.length ? `<div class="card"><h2 class="bh">${ic("soon")}곧 열리는 것 <span class="sub">15년 안에 나이 조건이 열리는 ${soonF.length}건${BS.org ? " · " + esc(BS.org) : ""} · 현 제도 기준</span></h2>
     <div class="bgrid2">${soonF.slice(0, 20).map(r => bnRow(r, true)).join("")}</div></div>` : ""}
-  <div class="sub bnote">출처: 행정안전부 공공서비스(혜택) 정보(정부24, ${esc(BN.fetched_at || "")}) · 예산: 열린재정 ${CUR} 정부안.
+  <div class="sub bnote">출처: 행정안전부 공공서비스(혜택) 정보(정부24, ${esc(BN.fetched_at || "")}) · 예산: 열린재정 ${CUR} ${CUR_LBL}.
     전국 공통(중앙부처·공공기관) ${BN.items.length.toLocaleString()}건과 지역(시도·시군구·교육청·지방 출연기관) ${BLX.sido.reduce((a, x) => a + x.n, 0).toLocaleString()}건을 담았습니다. 지방 출연기관의 지역은 기관명으로 추정했습니다. 예산은 사업 전체 규모이며 개인이 받는 금액이 아닙니다.
     예산 연결은 자동 매칭과 검수를 거쳤지만 틀릴 수 있습니다. 자격은 정부24 원문에서 확인하세요.</div>
   </div>`);
@@ -1291,7 +1294,7 @@ async function bnOpen(id, card) {
   const p = r.p && projById(r.p);
   const head = `<div class="sub">${orgLine(r)}</div>
     <h3 id="bsTitle">${esc(r.n)}</h3>
-    ${p && curGov(p) > 0 ? `<div class="bbud">${ic("coin")}<span>예산 <a href="#" onclick="bnClose();openProject('${p.id}');return false">${esc(p.name)}</a> · ${CUR} 정부안 <b>${won(curGov(p))}억</b> ${isNew(p) ? '<span class="warn">신규</span>' : pct(chg(p) * 100)}</span></div>` : ""}`;
+    ${p && curGov(p) > 0 ? `<div class="bbud">${ic("coin")}<span>예산 <a href="#" onclick="bnClose();openProject('${p.id}');return false">${esc(p.name)}</a> · ${CUR} ${CUR_LBL} <b>${won(curGov(p))}억</b> ${isNew(p) ? '<span class="warn">신규</span>' : pct(chg(p) * 100)}</span></div>` : ""}`;
   const box = el.querySelector(".bsin");
   if (card) card.classList.add("busy");
   const n = bnShard(id);   // 설명을 먼저 불러와 창의 최종 크기를 알고 나서 펼친다
