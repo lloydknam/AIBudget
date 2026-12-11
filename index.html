@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<script>(function(){var p=new URLSearchParams(location.search);if(!p.get("v")){location.replace(location.pathname+"?v=21"+location.hash);return;}if(!location.hash)location.replace("map.html?v=21");})();</script>   <!-- 처음 주소로 들어오면 캐시를 피하는 ?v=21를 붙이고 예산 지도로 보낸다 -->
+<script>(function(){var p=new URLSearchParams(location.search);if(!p.get("v")){location.replace(location.pathname+"?v=22"+location.hash);return;}if(!location.hash)location.replace("map.html?v=22");})();</script>   <!-- 처음 주소로 들어오면 캐시를 피하는 ?v=22를 붙이고 예산 지도로 보낸다 -->
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>클사무관의 예산 프리즘</title>
 <link rel="icon" type="image/png" href="assets/icon-192.png">
@@ -334,7 +334,7 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
   .tchips button{padding:5px 10px;font-size:12px}
 }
 .caution{flex:none;max-width:952px;margin:6px auto 8px;padding:6px 12px;border:1px solid rgba(255,138,61,.45);background:rgba(255,138,61,.08);color:#ffb37a;border-radius:8px;font-size:12.5px;line-height:1.45;word-break:keep-all}.caution b{color:#ffd0ad}.caution .cs{display:none}
-@media (max-width:640px){.caution .cl{display:none}.caution .cs{display:inline}.caution{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin:4px 5px 6px;font-size:12px}}
+@media (max-width:640px){.caution{margin:4px 5px 6px;font-size:12px}}
 </style>
 </head>
 <body>
@@ -348,7 +348,7 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
   </div>
 </header>
 <nav id="tabs"></nav>
-<div class="caution" role="note"><span class="cl">ℹ️ 2027년 금액은 12월 2일 국회를 통과한 <b>확정 예산</b>입니다. 총지출 825.0조 (정부안 820.9조 대비 +4.1조).</span><span class="cs">ℹ️ 2027년은 국회 <b>확정</b> 예산</span></div>
+<div class="caution" role="note">ℹ️ 2027년 <b>국회확정</b> 총지출 825.0조입니다. 정부안 820.9조 대비 +4.1조. 세부사업 설명자료는 정부안 기준('27.1월 업뎃 예정)</div>
 <div id="updBar" hidden style="max-width:952px;margin:8px auto 0;padding:10px 14px;border-radius:12px;background:#12261f;border:1px solid var(--accent);color:var(--ink);font-size:13.5px;line-height:1.5;gap:10px;align-items:center;justify-content:space-between"><span id="updMsg"></span><button id="updClose" style="flex:none;border:0;background:var(--card);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;font:inherit;font-size:12.5px">닫기</button></div>
 <main id="view"></main>
 <footer>
