@@ -978,14 +978,14 @@ function showProject(id) {
   if (cur !== "explore") { cur = "explore"; drawTabs(); VIEWS.explore(); }
   const p = P.find(x => x.id === id);
   if (!p) return;
-  const vals = YEARS.map(y => y === CUR ? Y(p, y).gov : amt(p, y));
+  const vals = YEARS.map(y => y === CUR ? curGov(p) : amt(p, y));
   const mx = Math.max(1, ...vals.map(v => v || 0));
   const bars = YEARS.map((y, i) => {
     const v = vals[i] || 0, h = v / mx * 120;
     return `<g transform="translate(${i * 80 + 30},${150 - h})">
       <rect width="50" height="${h}" fill="var(--accent)" opacity="${y === CUR ? 1 : .55}"></rect>
       <text x="25" y="-4" text-anchor="middle">${vals[i] == null ? "-" : won(vals[i])}</text>
-      <text x="25" y="${h + 14}" text-anchor="middle">${y}${y === CUR ? "안" : ""}</text></g>`;
+      <text x="25" y="${h + 14}" text-anchor="middle">${y}${y === CUR && !CONF ? "안" : ""}</text></g>`;
   }).join("");
   const ex = (D.exec_years || [CUR - 4, CUR - 3, CUR - 2]).map(y => [y, E(p, y)]).filter(([, e]) => e);
   const u = unitOf(p);
