@@ -24,12 +24,11 @@ export default {
       "Access-Control-Allow-Methods": "POST, OPTIONS",
       "Access-Control-Allow-Headers": "Content-Type",
     };
-    // 예산 확정 알림 조회 (GET /budget-notice): 매일 자동 점검(scheduled)이 KV에 남긴 결과를 돌려준다
+    // 예산 확정 알림 조회 (GET /budget-notice): 2027 확정안 반영(2026-12-11)으로 알림 종료.
+    // 캐시에 남은 예전 페이지가 물어봐도 배너가 뜨지 않도록 항상 빈 알림을 돌려준다.
     if (req.method === "GET" && new URL(req.url).pathname === "/budget-notice") {
       if (!ALLOW.includes(origin)) return json({ error: "허용되지 않은 사이트입니다" }, 403, cors);
-      if (!env.BUDGET_KV) return json({ state: null, notice: null }, 200, cors);
-      const [state, notice] = await Promise.all([env.BUDGET_KV.get("state", "json"), env.BUDGET_KV.get("notice", "json")]);
-      return json({ state, notice }, 200, cors);
+      return json({ state: null, notice: null }, 200, cors);
     }
     if (req.method === "OPTIONS") return new Response(null, { headers: cors });
     if (req.method !== "POST") return json({ error: "POST만 받습니다" }, 405, cors);
