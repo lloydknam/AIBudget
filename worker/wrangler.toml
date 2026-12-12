@@ -10,9 +10,9 @@ keep_vars = true
 [placement]
 region = "gcp:asia-northeast3"
 
-# 매일 09:00 KST(00:00 UTC) 2027 예산 확정 점검 (scheduled). 결과는 BUDGET_KV에 저장 — KV 바인딩 전에는 아무 일도 하지 않는다.
+# 2027 예산 확정 점검(매일 09:00 KST)은 확정안 반영(2026-12-11)으로 종료. 빈 목록으로 배포해 기존 cron을 지운다.
 [triggers]
-crons = ["0 0 * * *"]
+crons = []
 
 # 예산 확정 점검 결과 저장소 (KV "budget-watch")
 [[kv_namespaces]]
