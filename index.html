@@ -123,6 +123,7 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 /* 국민혜택 */
 .bn>.card{border:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
 .bn .chips button.on{border-color:var(--gold);color:var(--gold)}
+.bn .chips button{transition:background-color .15s ease,border-color .15s ease,color .15s ease}
 .bic{width:18px;height:18px;flex:none;stroke:var(--ico);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-4px}
 .bmode{display:flex;gap:8px;margin:14px 0 4px}
 .bmode button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--sub);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
@@ -144,15 +145,17 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .chips button:focus-visible,.bmode button:focus-visible,.bbiz button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bn>.chips{margin:0 0 14px}
 .bh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.brow{min-width:0;padding:14px 15px;background:var(--bg);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s}
-.brow:hover,.brow:focus-visible{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 6px 18px rgba(0,0,0,.35);outline:none}
+.brow{min-width:0;padding:14px 15px;background:var(--bg);border:1px solid var(--line);border-radius:14px;cursor:pointer;transition:border-color .15s ease}
+@media (hover:hover) and (pointer:fine){.brow:hover{border-color:var(--gold)}}
+.brow:focus-visible{border-color:var(--gold);outline:2px solid var(--gold);outline-offset:2px}
 .brow.open{visibility:hidden}.brow.busy{border-color:var(--gold);opacity:.7}
 .bsghost{position:fixed;z-index:51;background:var(--card);border:1px solid var(--gold);box-shadow:0 18px 50px rgba(0,0,0,.5);pointer-events:none}
-.bgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.bgrid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;animation:listIn .16s ease-out}
+@keyframes listIn{from{opacity:0}}
 .bsbg{transition:opacity .3s}.bsheet.on .bsbg{animation:bsfade .3s}@keyframes bsfade{from{opacity:0}}.bsheet.closing .bsbg{opacity:0}
 .bsin>*{transition:opacity .22s}.bsin:not(.in)>*{opacity:0}
 .bsheet.closing .bsin>*{opacity:0;transition-delay:0s;transition-duration:.12s}
-@media (prefers-reduced-motion:reduce){.brow,.bsbg,.bsin>*{transition:none}.brow:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.brow,.bsbg,.bsin>*,.bn .chips button{transition:none}.bgrid2{animation:none}}
 .bhd b{position:relative;padding-left:14px}
 .bhd b::before{content:"";position:absolute;left:0;top:.6em;width:7px;height:7px;border-radius:50%;background:var(--mc,var(--gold))}
 .bsum{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -1142,8 +1145,9 @@ function focusSel() {
   return null;
 }
 function restoreFocus(sel) { if (!sel) return; const n = document.querySelector(sel); if (n) n.focus({ preventScroll: true }); }
-function drawBenefit() {
-  const sel = focusSel();
+// 계산: 화면 전체를 그리거나 결과 영역만 갈아 끼울 때 같은 값을 쓴다
+function model() {
+  const person = BS.mode === "P";
   const base = bnHits(true);                       // 필터 없는 집계 한 번으로 목록·분야 칩을 모두 만든다
   const now = BS.field ? base.now.filter(r => r.f === BS.field) : base.now;
   const soon = BS.field ? base.soon.filter(r => r.f === BS.field) : base.soon;
@@ -1153,21 +1157,87 @@ function drawBenefit() {
   const nLoc = now.filter(r => r.r != null).length;
   // 분야 칩은 분야 선택과 무관하게 전체 분야를 보여야 하므로 분야 필터 없이 집계
   const fields = {}; base.now.forEach(r => { if (r.f) fields[r.f] = (fields[r.f] || 0) + 1; });
-  const person = BS.mode === "P";
-  const pctAge = Math.min(100, BS.age);
-  // 부처(기관) 필터: 지금 조건에 맞는 지원의 기관 목록 (건수 많은 순)
   const orgCnt = {}; now.forEach(r => { orgCnt[r.o] = (orgCnt[r.o] || 0) + 1; });
   if (BS.org && !orgCnt[BS.org]) BS.org = "";
   const nowF = BS.org ? now.filter(r => r.o === BS.org) : now, soonF = BS.org ? soon.filter(r => r.o === BS.org) : soon;
-  // 필터 목차용 조각: 국민 모드는 필터 카드 안(5·6번), 사업주 모드는 기존 위치
   const fieldHTML = Object.keys(fields).length > 1 ? chipRow("bField", [["", "분야 전체"], ...Object.entries(fields).sort((a, b) => b[1] - a[1]).map(([f, n]) => [f, `${f} <small>${n}</small>`])], k => k === BS.field) : "";
   const orgItems = [["", `부처·기관 전체 (${now.length.toLocaleString()}건 · ${Object.keys(orgCnt).length}곳)`], ...Object.entries(orgCnt).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([o, c]) => [o, `${o} (${c})`])];
   const orgHTML = now.length ? `<div class="borg"><select id="bOrg" aria-label="부처·기관 선택">${orgItems.map(([v, t]) => `<option value="${esc(v)}" ${v === (BS.org || "") ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></div>` : "";
-  const lead = `<div class="blead${person ? " sticky" : ""}">지금 해당하는 지원은 <b class="g">${now.length.toLocaleString()}건</b>${nLoc ? `(지역 ${nLoc.toLocaleString()}건 포함)` : ""}, 관련 기관은 <b>${orgs}곳</b>입니다.
-    ${pids.size ? `이 가운데 예산 사업과 연결된 ${pids.size}개 사업의 ${CUR} ${CUR_LBL} 합계는 <b>${sum >= 10000 ? jo(sum) : won(sum) + "억"}</b>입니다.` : ""}</div>`;
+  const leadInner = `지금 해당하는 지원은 <b class="g">${now.length.toLocaleString()}건</b>${nLoc ? `(지역 ${nLoc.toLocaleString()}건 포함)` : ""}, 관련 기관은 <b>${orgs}곳</b>입니다.
+    ${pids.size ? `이 가운데 예산 사업과 연결된 ${pids.size}개 사업의 ${CUR} ${CUR_LBL} 합계는 <b>${sum >= 10000 ? jo(sum) : won(sum) + "억"}</b>입니다.` : ""}`;
+  const fieldBody = `${fieldHTML ? '<div class="sub bsub">칩 숫자는 조건에 맞는 지원 건수</div>' : ""}${fieldHTML}`;
+  const listInner = `<h2 class="bh">${ic("clock")}지금 받을 수 있는 것 <b class="bcnt">${nowF.length.toLocaleString()}<small>건</small></b><span class="sub">조회 많은 순</span></h2>
+    ${person ? "" : orgHTML}
+    ${nowF.length ? `<div class="bgrid2">${nowF.slice(0, BS.n).map(r => bnRow(r)).join("")}</div>` : "<div class='sub'>조건에 맞는 지원이 없습니다. 상황이나 가구 선택을 줄여 보세요.</div>"}
+    ${nowF.length > BS.n ? `<button class="go" id="bMore" style="margin-top:12px">더 보기</button>` : ""}`;
+  const soonInner = person && soonF.length ? `<h2 class="bh">${ic("soon")}곧 열리는 것 <span class="sub">나이 조건이 15년 안에 맞는 ${soonF.length}건${BS.org ? " · " + esc(BS.org) : ""} · 현재 제도 기준</span></h2>
+    <div class="bgrid2">${soonF.slice(0, 20).map(r => bnRow(r, true)).join("")}</div>` : "";
+  return { person, now, leadInner, fieldHTML, fieldBody, orgHTML, listInner, soonInner };
+}
+// 필터 칩의 켜짐 상태만 바꾼다 (칩 요소는 그대로 두어야 CSS 전환이 살아 있다)
+function chipOn(gid, k) {
+  if (gid === "bSex") return k === BS.sex;
+  if (gid === "bInc") return k === BS.inc;
+  if (gid === "bHh" || gid === "bHhH") return BS.hh.has(k);
+  if (gid.startsWith("bSit")) return BS.sit.has(k);
+  return false;
+}
+function syncChips() {
+  document.querySelectorAll("#view .chips").forEach(g => {
+    if (g.id === "bField") return;                 // 분야 칩은 결과 영역에서 다시 그린다
+    g.querySelectorAll("button").forEach(b => {
+      const on = chipOn(g.id, b.dataset.k);
+      b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on));
+    });
+  });
+}
+// 결과 영역만 갈아 끼운다: 리드 문장, 분야 칩, 기관 선택, 목록, 곧 열리는 것
+function paintResults() {
+  const m = model();
+  const put = (id, h) => { const el = document.getElementById(id); if (el) el.innerHTML = h; };
+  put("bLead", m.leadInner); put("bFieldBody", m.fieldBody); put("bOrgBody", m.orgHTML); put("bResults", m.listInner);
+  const sEl = document.getElementById("bSoon");
+  if (sEl) { sEl.hidden = !m.soonInner; sEl.innerHTML = m.soonInner; }
+  bindResults();
+}
+// 필터 변경: 사업주 모드가 아니면 결과 영역만, 아니면 전체 다시 그리기
+function after() {
+  if (BS.mode !== "P") return drawBenefit();
+  const sel = focusSel(); syncChips(); paintResults(); restoreFocus(sel);
+}
+function bindResults() {
+  const q = s => document.querySelectorAll(s);
+  q("#bField button").forEach(b => b.onclick = () => { BS.field = b.dataset.k; BS.n = 30; after(); });
+  const orgSel = document.getElementById("bOrg");
+  if (orgSel) orgSel.onchange = () => { BS.org = orgSel.value; BS.n = 30; after(); };
+  const more = document.getElementById("bMore");
+  if (more) more.onclick = () => { BS.n += 30; after(); };
+}
+function bindFilters() {
+  const q = s => document.querySelectorAll(s);
+  q(".bmode button").forEach(b => b.onclick = () => { BS.mode = b.dataset.m; BS.field = ""; BS.n = 30; drawBenefit(); });
+  const age = document.getElementById("bAge");
+  if (age) {
+    age.oninput = () => { document.querySelector(".bage b").innerHTML = `${age.value}<small> 세</small>`; age.style.setProperty("--v", age.value + "%"); };
+    age.onchange = () => { BS.age = +age.value; BS.n = 30; after(); };
+  }
+  const pick = (id, set) => q(`#${id} button`).forEach(b => b.onclick = () => { set(b.dataset.k); BS.n = 30; after(); });
+  const toggle = (id, set) => q(`#${id} button`).forEach(b => b.onclick = () => { const k = b.dataset.k; set.has(k) ? set.delete(k) : set.add(k); BS.n = 30; after(); });
+  pick("bSex", k => { BS.sex = k; }); pick("bInc", k => { BS.inc = k; });
+  toggle("bHh", BS.hh); toggle("bHhH", BS.hh); SIT_GROUPS.forEach((_, i) => toggle("bSit" + i, BS.sit));
+  const sido = document.getElementById("bSido"), sgg = document.getElementById("bSgg");
+  if (sido) sido.onchange = async () => { BS.sido = sido.value; BS.sgg = ""; BS.n = 30; BS.field = ""; await loadLocal(); drawBenefit(); };
+  if (sgg) sgg.onchange = () => { BS.sgg = sgg.value; BS.n = 30; BS.field = ""; drawBenefit(); };
+  // 사업주 모드 전용 칩은 전체 다시 그리기
+  q("#bInd button").forEach(b => b.onclick = () => { BS.ind = b.dataset.k; BS.n = 30; drawBenefit(); });
+  q("#bBiz button").forEach(b => b.onclick = () => { BS.biz = b.dataset.k; BS.n = 30; drawBenefit(); });
+}
+function drawBenefit() {
+  const sel = focusSel();
+  const m = model(), person = m.person;
   view(`
   <div class="bn">
-  ${person ? lead : ""}
+  ${person ? `<div class="blead sticky" id="bLead">${m.leadInner}</div>` : ""}
   <div class="card${person ? " pfilter" : ""}">
     <h2>${person ? "나에게 맞는 정부 혜택" : "사업 단계에서 찾는 지원"}</h2>
     <div class="sub bdesc">${person ? "나이·가구 조건을 고르면 받을 수 있는 혜택을 보여줍니다." : "사업 단계·업종을 고르면 해당 지원을 모아 보여줍니다."} 선택 정보는 저장되지 않습니다.</div>
@@ -1182,50 +1252,45 @@ function drawBenefit() {
     ${person ? `
     <div class="fsec"><div class="fhd">2. 나이</div><div class="fbody">
     <div class="bage"><b>${BS.age}<small> 세</small></b></div>
-    <input type="range" id="bAge" min="0" max="100" value="${BS.age}" aria-label="나이" style="--v:${pctAge}%">
+    <input type="range" id="bAge" min="0" max="100" value="${BS.age}" aria-label="나이" style="--v:${Math.min(100, BS.age)}%">
     </div></div>
     <div class="fsec"><div class="fhd">3. 성별</div><div class="fbody">${chipRow("bSex", [["", "전체"], ["0102", "여성"], ["0101", "남성"]], k => k === BS.sex)}</div></div>
     <div class="fsec"><div class="fhd">4. 가구소득</div><div class="fbody"><div class="sub bsub">기준중위소득(국민 중간 소득) 대비 우리 가구 소득 비율</div>${chipRow("bInc", B_INC, k => k === BS.inc, "가구소득")}
     <div class="blab">가구 구성 <span class="sub">해당하는 것만 · 복수 선택</span></div>${chipRow("bHh", B_HH_FAM, k => BS.hh.has(k), "가구 구성")}
     <div class="blab">주거·이동 <span class="sub">해당하는 것만</span></div>${chipRow("bHhH", B_HH_HOUSE, k => BS.hh.has(k), "주거·이동")}</div></div>
     <div class="fsec"><div class="fhd">5. 상황</div><div class="fbody"><div class="sub bsub">해당하는 것만 · 복수 선택</div>${SIT_GROUPS.map(([g, codes], i) => `<div class="blab">${g}</div>${chipRow("bSit" + i, B_SIT.filter(([k]) => codes.includes(k)), k => BS.sit.has(k), g)}`).join("")}</div></div>
-    <div class="fsec"><div class="fhd">6. 분야</div><div class="fbody">${fieldHTML ? '<div class="sub bsub">칩 숫자는 조건에 맞는 지원 건수</div>' : ""}${fieldHTML}</div></div>
-    <div class="fsec"><div class="fhd">7. 부처/기관</div><div class="fbody">${orgHTML}</div></div>
+    <div class="fsec"><div class="fhd">6. 분야</div><div class="fbody" id="bFieldBody">${m.fieldBody}</div></div>
+    <div class="fsec"><div class="fhd">7. 부처/기관</div><div class="fbody" id="bOrgBody">${m.orgHTML}</div></div>
     ` : `
     <div class="bgrid bbiz" id="bBiz">${B_BIZ.map(([k, t, i]) => `<button class="${BS.biz === k ? "on" : ""}" data-k="${k}">${ic(i)}<span>${t}</span></button>`).join("")}</div>
     <div class="blab">업종</div>${chipRow("bInd", B_IND, k => k === BS.ind)}
     `}
   </div>
-  ${person ? "" : lead}
-  ${person ? "" : fieldHTML}
-  <div class="card"><h2 class="bh">${ic("clock")}지금 받을 수 있는 것 <b class="bcnt">${nowF.length.toLocaleString()}<small>건</small></b><span class="sub">조회 많은 순</span></h2>
-    ${person ? "" : orgHTML}
-    ${nowF.length ? `<div class="bgrid2">${nowF.slice(0, BS.n).map(r => bnRow(r)).join("")}</div>` : "<div class='sub'>조건에 맞는 지원이 없습니다. 상황이나 가구 선택을 줄여 보세요.</div>"}
-    ${nowF.length > BS.n ? `<button class="go" id="bMore" style="margin-top:12px">더 보기</button>` : ""}
-  </div>
-  ${person && soonF.length ? `<div class="card"><h2 class="bh">${ic("soon")}곧 열리는 것 <span class="sub">나이 조건이 15년 안에 맞는 ${soonF.length}건${BS.org ? " · " + esc(BS.org) : ""} · 현재 제도 기준</span></h2>
-    <div class="bgrid2">${soonF.slice(0, 20).map(r => bnRow(r, true)).join("")}</div></div>` : ""}
+  ${person ? "" : `<div class="blead" id="bLead">${m.leadInner}</div>`}
+  ${person ? "" : `<div id="bFieldBody">${m.fieldBody}</div>`}
+  <div class="card" id="bResults">${m.listInner}</div>
+  <div class="card" id="bSoon"${m.soonInner ? "" : " hidden"}>${m.soonInner}</div>
   <div class="sub bnote">출처: 행정안전부 공공서비스(혜택) 정보(정부24, ${esc(BN.fetched_at || "")}) · 예산: 열린재정 ${CUR} ${CUR_LBL}.
     전국 공통(중앙부처·공공기관) ${BN.items.length.toLocaleString()}건과 지역(시도·시군구·교육청·지방 출연기관) ${BLX.sido.reduce((a, x) => a + x.n, 0).toLocaleString()}건을 담았습니다. 지방 출연기관의 지역은 기관명으로 추정했습니다. 예산은 사업 전체 규모이며 개인이 받는 금액이 아닙니다.
     예산 연결은 자동 매칭과 검수를 거쳤지만 틀릴 수 있습니다. 자격은 정부24 원문에서 확인하세요.</div>
   </div>`);
-  const q = s => document.querySelectorAll(s);
-  q(".bmode button").forEach(b => b.onclick = () => { BS.mode = b.dataset.m; BS.field = ""; BS.n = 30; drawBenefit(); });
-  const age = document.getElementById("bAge");
-  if (age) { age.oninput = () => { document.querySelector(".bage b").innerHTML = `${age.value}<small> 세</small>`; age.style.setProperty("--v", age.value + "%"); };
-             age.onchange = () => { BS.age = +age.value; BS.n = 30; drawBenefit(); }; }
-  const one = (id, key) => q(`#${id} button`).forEach(b => b.onclick = () => { BS[key] = b.dataset.k; BS.n = 30; drawBenefit(); });
-  const many = (id, set) => q(`#${id} button`).forEach(b => b.onclick = () => { const k = b.dataset.k; set.has(k) ? set.delete(k) : set.add(k); BS.n = 30; drawBenefit(); });
-  const sido = document.getElementById("bSido"), sgg = document.getElementById("bSgg");
-  if (sido) sido.onchange = async () => { BS.sido = sido.value; BS.sgg = ""; BS.n = 30; BS.field = ""; await loadLocal(); drawBenefit(); };
-  if (sgg) sgg.onchange = () => { BS.sgg = sgg.value; BS.n = 30; BS.field = ""; drawBenefit(); };
-  const orgSel = document.getElementById("bOrg");
-  if (orgSel) orgSel.onchange = () => { BS.org = orgSel.value; BS.n = 30; drawBenefit(); };
-  one("bSex", "sex"); one("bInc", "inc"); one("bInd", "ind"); one("bField", "field");
-  many("bHh", BS.hh); many("bHhH", BS.hh); SIT_GROUPS.forEach((_, i) => many("bSit" + i, BS.sit));
-  q("#bBiz button").forEach(b => b.onclick = () => { BS.biz = b.dataset.k; BS.n = 30; drawBenefit(); });
-  const more = document.getElementById("bMore"); if (more) more.onclick = () => { BS.n += 30; drawBenefit(); };
+  bindFilters(); bindResults();
   restoreFocus(sel);
+}
+// 탭에 처음 들어올 때만 결과 건수가 0에서 올라간다 (필터마다 반복하지 않는다)
+function countUp() {
+  const el = document.querySelector(".bcnt");
+  if (!el || !el.firstChild || bnCalm()) return;
+  const to = parseInt(el.firstChild.nodeValue.replace(/[^0-9]/g, ""), 10) || 0;
+  if (!to) return;
+  const t0 = performance.now(), D = 260;
+  const step = t => {
+    const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3);   // ease-out
+    if (el.firstChild) el.firstChild.nodeValue = Math.round(to * e).toLocaleString();
+    if (p < 1) requestAnimationFrame(step);
+  };
+  el.firstChild.nodeValue = "0";
+  requestAnimationFrame(step);
 }
 /* 설명 창: 정부24 서비스 상세 (data/gov24_detail/<n>.json, n = 서비스ID 글자 코드 합 % 128) */
 const BD = {};
@@ -1339,7 +1404,7 @@ async function bnClose(now) {
   bnFrom = null; bnPrev = null;
 }
 
-VIEWS.benefit = async () => { view(`<div class="card sub">혜택 자료를 불러오는 중…</div>`); await loadBenefits(); drawBenefit(); };
+VIEWS.benefit = async () => { view(`<div class="card sub">혜택 자료를 불러오는 중…</div>`); await loadBenefits(); drawBenefit(); countUp(); };
 
 /* ---------- 6. AI에게 묻기 ---------- */
 const AI_EXAMPLES = ["청년내일채움공제 예산은 얼마나 늘었나?", "노인장기요양보험 사업운영 예산은 어떻게 바뀌었나?", "주거급여지원 예산은 얼마인가?", "보호대상아동 양육지원 예산은 얼마나 늘었나?", "농업자금이차보전 예산은 얼마인가?"];
