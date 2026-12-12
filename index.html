@@ -158,9 +158,9 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 @media (prefers-reduced-motion:reduce){.brow,.bsbg,.bsin>*,.bn .chips button{transition:none}.bgrid2{animation:none}}
 /* 색·버튼 정리: 강조색은 골드 하나, 컨트롤 모서리 12px, 카드 16px, 누름 피드백 */
 .bn{--ease-out:cubic-bezier(0.23,1,0.32,1)}
-.bn .chips button.on{background:rgba(216,194,142,.12);border-color:var(--gold);color:#f3e6c4}
+.bn .chips button.on{background:linear-gradient(135deg,rgba(216,194,142,.22),rgba(216,194,142,.06));border-color:var(--gold);color:#f3e6c4}
 .bn .chips button{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform 160ms var(--ease-out)}
-.bn button.go{background:var(--gold);color:#15120a;transition:transform 160ms var(--ease-out)}
+.bn button.go{background:linear-gradient(135deg,#e6d3a3 0%,#d8c28e 55%,#c9a867 100%);color:#15120a;transition:transform 160ms var(--ease-out)}
 .bn .bmode button{transition:transform 160ms var(--ease-out)}
 .bn .bmode button.on{border-color:var(--gold);background:rgba(216,194,142,.12);color:var(--ink);font-weight:700;box-shadow:none}
 .bn .chips button:active,.bn button.go:active,.bn .bmode button:active{transform:scale(.97)}
