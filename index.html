@@ -344,17 +344,17 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 @media (max-width:640px){
   /* 모바일: 구조도를 2열로 압축 (계획·편성 / 세입·세출 / 집행·결산), 흐름선·점은 생략 */
   .oa-hero b{font-size:36px}
-  .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:0}
   .tl::before,.tl-st::before{display:none;animation:none}
   .tl-st{padding-top:0;min-width:0}
-  .tl-pair{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .tgrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  .tn2{padding:8px 10px;border-radius:12px}
-  .tn2-h b{font-size:13px}
-  .tn2-h em{font-size:16px}
-  .tb{margin:5px 0}
-  .tn2-d{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .tband{margin-top:14px}
+  .tl-pair{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .tgrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .tn2{padding:5px 8px;border-radius:10px;line-height:1.15}
+  .tn2-h b{font-size:13px;line-height:1.15}
+  .tn2-h em{font-size:16px;line-height:1.15}
+  .tb{margin:3px 0}
+  .tn2-d{font-size:11px;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tband{margin-top:8px}
 }
 @media (prefers-reduced-motion:reduce){.tl::before{animation:none}}
 
