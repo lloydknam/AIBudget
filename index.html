@@ -780,7 +780,7 @@ function oaNode(c) {
 function oaHome(cats, total) {
   const C = k => cats.find(c => c.id === k);
   const max = Math.max(...cats.map(oaCount), 1);
-  const node = c => `<button class="tn2" onclick="oaShow('${c.id}')"><span class="tn2-h"><b>${esc(c.title)}</b><em>${oaCount(c)}</em></span><span class="tb" aria-hidden="true"><i style="width:${Math.max(6, oaCount(c) / max * 100).toFixed(1)}%"></i></span><span class="tn2-d">${esc(c.desc)}</span></button>`;
+  const node = c => `<button class="tn2" onclick="oaShow('${c.id}',this)"><span class="tn2-h"><b>${esc(c.title)}</b><em>${oaCount(c)}</em></span><span class="tb" aria-hidden="true"><i style="width:${Math.max(6, oaCount(c) / max * 100).toFixed(1)}%"></i></span><span class="tn2-d">${esc(c.desc)}</span></button>`;
   return `<div class="oa-head"><h2>재정통계 구조도</h2><p class="oa-hero"><b>${total}</b><span>건의 열린재정 통계, 분류를 눌러 들어가세요</span></p></div>
     <section class="tband"><h3>${esc(OA_TREE.bands.flow)} <span class="sub">계획에서 결산까지</span></h3>
       <ol class="tl">
@@ -793,8 +793,9 @@ function oaHome(cats, total) {
     <section class="tband"><h3>${esc(OA_TREE.bands.state)}</h3><div class="tgrid2">${cats.filter(c => c.band === "state").map(node).join("")}</div></section>
     <section class="tband"><h3>${esc(OA_TREE.bands.etc)}</h3><div class="tgrid2">${cats.filter(c => c.band === "etc").map(node).join("")}</div></section>`;
 }
-function oaShow(id) {
+function oaShow(id, src) {
   const el = document.getElementById("oaWrap"); if (!el || !OA_TREE) return;
+  const from = src && src.isConnected && src.getBoundingClientRect();   // 누른 카드의 위치·크기
   OA_CAT = id || null;
   const cats = OA_TREE.cats, C = k => cats.find(c => c.id === k);
   const total = cats.reduce((a, c) => a + oaCount(c), 0);
@@ -807,7 +808,19 @@ function oaShow(id) {
     <div class="sub" style="margin:2px 0 12px">${esc(OA_TREE.bands[c.band])} · ${esc(c.desc)}</div>
     <div class="chips tchips">${cats.map(x => `<button class="${x.id === c.id ? "on" : ""}" onclick="oaShow('${x.id}')">${esc(x.title)}</button>`).join("")}</div>
     ${c.subs.map(([t, nos], gi) => `<div class="oa-g" style="--i:${gi}"><h3>${esc(t)} <span class="sub">${nos.length}건</span></h3><div class="bgrid2 agrid">${nos.map(item).join("")}</div></div>`).join("")}`;
-  el.classList.remove("oa-enter"); void el.offsetWidth; el.classList.add("oa-enter");   // 카드 → 상세: 상세 그룹이 순서대로 펼쳐진다
+  el.classList.remove("oa-enter"); void el.offsetWidth; el.classList.add("oa-enter");   // 상세 그룹이 순서대로 펼쳐진다
+  // 카드 → 상세: 눌린 카드 자리에서 상세 영역으로 늘어난다 (FLIP, transform·opacity만 사용)
+  if (from && from.width && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const to = el.getBoundingClientRect();
+    if (to.width && to.height) {
+      const sx = Math.max(from.width / to.width, 0.3), sy = Math.max(from.height / to.height, 0.12);
+      const dx = from.left - to.left, dy = from.top - to.top;
+      el.animate([
+        { transformOrigin: "0 0", transform: `translate(${dx}px, ${dy}px) scale(${sx}, ${sy})`, opacity: 0.55, borderRadius: "16px" },
+        { transformOrigin: "0 0", transform: "translate(0, 0) scale(1, 1)", opacity: 1, borderRadius: "0px" }
+      ], { duration: 340, easing: "cubic-bezier(0.23, 1, 0.32, 1)" });
+    }
+  }
   el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 /* OPEN API 목록 카드: 같은 이름의 재정상세통계를 요약한 자료(data/fiscal/catalog/번호.json)로 그래프를 그린다 */
