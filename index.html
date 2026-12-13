@@ -285,11 +285,11 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 @media (max-width:640px){.llm{gap:8px}.llm-opts{gap:4px}.llm-lab{font-size:13px}.llm label{font-size:13px}.askcard{border:0;background:none;box-shadow:none}.asknote{font-size:12px;line-height:1.5}}
 .ansbody{line-height:1.75;word-break:keep-all;min-width:0}
 .ansrow{display:flex;gap:10px;align-items:flex-start}
-.ansav{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);margin-top:2px}
+.ansav{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--gold);margin-top:0}
 /* 클사무관 사진: 답변이 나타날 때 한 번 떠오르고, 이후 천천히 숨 쉬듯 움직임 (transform만 사용) */
 @keyframes avRise{from{opacity:0;transform:translateY(6px) scale(.9)}}
-@keyframes avBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.04)}}
-.ansrow .ansav{animation:avRise 360ms cubic-bezier(0.23,1,0.32,1) both,avBreathe 3.6s ease-in-out 360ms infinite;transform-origin:50% 60%}
+@keyframes avBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.08)}}
+.ansrow .ansav{animation:avRise 360ms cubic-bezier(0.23,1,0.32,1) both,avBreathe 2.4s ease-in-out 360ms infinite;transform-origin:50% 60%}
 @media (prefers-reduced-motion:reduce){.ansrow .ansav{animation:none}}
 .rhd{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:#d4775f;color:#fff;font-size:14px;font-weight:700;line-height:1.3}
 .ext-md p{margin:6px 0}.ext-md ul{margin:6px 0;padding-left:20px}.ext-md li{margin:3px 0}.ext-md a{color:var(--accent);word-break:break-all}
@@ -1702,9 +1702,9 @@ async function ask() {
   const webNote = webRes.unsupported
     ? `<div class="doc sub">외부 검색은 Groq 모델을 선택했을 때만 함께 보여 드립니다.</div>`
     : webRes.text
-      ? `<div class="card"><div class="rhd">3. 외부 검색결과</div><div class="sub">Groq 웹검색${webRes.model ? ` · ${esc(webRes.model)}` : ""}</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="36" height="36"><div class="ansbody ext-md">${mdLite(webRes.text)}</div></div></div>`
+      ? `<div class="card"><div class="rhd">3. 외부 검색결과</div><div class="sub">Groq 웹검색${webRes.model ? ` · ${esc(webRes.model)}` : ""}</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody ext-md">${mdLite(webRes.text)}</div></div></div>`
       : (webRes.error && !webRes.quota) ? `<div class="doc sub">외부 검색을 가져오지 못했습니다(${esc(webRes.error)})</div>` : "";
-  box.innerHTML = (answer ? `<div class="card"><div class="rhd">1. 예산 프리즘 검색결과</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="36" height="36"><div class="ansbody">${esc(answer).replace(/\n/g, "<br>")}</div></div>${switched ? `<div class="sub" style="margin-top:8px">${switched}</div>` : ""}<div class="sub" style="margin-top:8px">${usedModel ? `답변 모델: ${esc(usedModel)}${elapsed ? ` (${elapsed.toFixed(1)}초)` : ""} · ` : ""}AI 답변은 아래 자료를 근거로 만들었습니다. 원자료와 함께 확인해 주세요.</div></div>` : "")
+  box.innerHTML = (answer ? `<div class="card"><div class="rhd">1. 예산 프리즘 검색결과</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody">${esc(answer).replace(/\n/g, "<br>")}</div></div>${switched ? `<div class="sub" style="margin-top:8px">${switched}</div>` : ""}<div class="sub" style="margin-top:8px">${usedModel ? `답변 모델: ${esc(usedModel)}${elapsed ? ` (${elapsed.toFixed(1)}초)` : ""} · ` : ""}AI 답변은 아래 자료를 근거로 만들었습니다. 원자료와 함께 확인해 주세요.</div></div>` : "")
     + (note ? `<div class="doc">${note}</div>` : "")
     + list + statList
     + (webList.length ? `<div class="card"><div class="rhd">3. 외부 검색결과</div>${webList.map((w, i) => `<div class="doc"><a href="${esc(w.url)}" target="_blank" rel="noopener">[웹${i + 1}] ${esc(w.title)}</a><br><span class="sub">${esc(w.domain || "")}</span></div>`).join("")}</div>` : (quotaLine || webNote));
