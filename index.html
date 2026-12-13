@@ -364,6 +364,12 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 .oa-enter .tcrumb{animation:oaFade 200ms cubic-bezier(0.23,1,0.32,1) both}
 .oa-enter .oa-g{animation:oaIn 280ms cubic-bezier(0.23,1,0.32,1) both;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
 @media (prefers-reduced-motion:reduce){.oa-enter .tcrumb,.oa-enter .oa-g{animation-name:oaFade;animation-delay:0ms}}
+/* 재정통계 홈: 분류 카드가 순서대로 나타나고, 건수 막대가 왼쪽에서 자란다 (--i는 .tn2에서 막대로 상속) */
+@keyframes tnIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes tbGrow{from{transform:scaleX(0)}}
+.oa-enter .tn2{animation:tnIn 280ms cubic-bezier(0.23,1,0.32,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
+.oa-enter .tb i{transform-origin:left;animation:tbGrow 500ms cubic-bezier(0.23,1,0.32,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 260ms)}
+@media (prefers-reduced-motion:reduce){.oa-enter .tn2,.oa-enter .tb i{animation-name:oaFade;animation-delay:0ms}}
 .tcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 4px;font-size:15px}
 .tcrumb button{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
@@ -780,7 +786,8 @@ function oaNode(c) {
 function oaHome(cats, total) {
   const C = k => cats.find(c => c.id === k);
   const max = Math.max(...cats.map(oaCount), 1);
-  const node = c => `<button class="tn2" onclick="oaShow('${c.id}',this)"><span class="tn2-h"><b>${esc(c.title)}</b><em>${oaCount(c)}</em></span><span class="tb" aria-hidden="true"><i style="width:${Math.max(6, oaCount(c) / max * 100).toFixed(1)}%"></i></span><span class="tn2-d">${esc(c.desc)}</span></button>`;
+  let n = 0;
+  const node = c => `<button class="tn2" style="--i:${n++}" onclick="oaShow('${c.id}',this)"><span class="tn2-h"><b>${esc(c.title)}</b><em>${oaCount(c)}</em></span><span class="tb" aria-hidden="true"><i style="width:${Math.max(6, oaCount(c) / max * 100).toFixed(1)}%"></i></span><span class="tn2-d">${esc(c.desc)}</span></button>`;
   return `<div class="oa-head"><h2>재정통계 구조도</h2><p class="oa-hero"><b>${total}</b><span>건의 열린재정 통계, 분류를 눌러 들어가세요</span></p></div>
     <section class="tband"><h3>${esc(OA_TREE.bands.flow)} <span class="sub">계획에서 결산까지</span></h3>
       <ol class="tl">
@@ -799,7 +806,7 @@ function oaShow(id, src) {
   OA_CAT = id || null;
   const cats = OA_TREE.cats, C = k => cats.find(c => c.id === k);
   const total = cats.reduce((a, c) => a + oaCount(c), 0);
-  if (!OA_CAT) { el.innerHTML = oaHome(cats, total); return; }
+  if (!OA_CAT) { el.innerHTML = oaHome(cats, total); el.classList.remove("oa-enter"); void el.offsetWidth; el.classList.add("oa-enter"); return; }
   const c = C(OA_CAT); if (!c) return oaShow(null);
   const item = no => { const p = OA_POS[no]; if (!p) return ""; const it = OA_DATA.groups[p[0]].items[p[1]], has = CAT_IDX && CAT_IDX.items[no];
     return `<div class="brow acard oa-card" role="button" tabindex="0" onclick="oaOpen(${p[0]},${p[1]},this)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();oaOpen(${p[0]},${p[1]},this)}">
