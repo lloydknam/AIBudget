@@ -286,6 +286,11 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .ansbody{line-height:1.75;word-break:keep-all;min-width:0}
 .ansrow{display:flex;gap:10px;align-items:flex-start}
 .ansav{width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--line);margin-top:2px}
+/* 클사무관 사진: 답변이 나타날 때 한 번 떠오르고, 이후 천천히 숨 쉬듯 움직임 (transform만 사용) */
+@keyframes avRise{from{opacity:0;transform:translateY(6px) scale(.9)}}
+@keyframes avBreathe{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.5px) scale(1.04)}}
+.ansrow .ansav{animation:avRise 360ms cubic-bezier(0.23,1,0.32,1) both,avBreathe 3.6s ease-in-out 360ms infinite;transform-origin:50% 60%}
+@media (prefers-reduced-motion:reduce){.ansrow .ansav{animation:none}}
 .rhd{display:inline-block;margin:0 0 10px;padding:4px 12px;border-radius:999px;background:#d4775f;color:#fff;font-size:14px;font-weight:700;line-height:1.3}
 .ext-md p{margin:6px 0}.ext-md ul{margin:6px 0;padding-left:20px}.ext-md li{margin:3px 0}.ext-md a{color:var(--accent);word-break:break-all}
 .mdtable{overflow-x:auto;margin:8px 0}.mdtable table{border-collapse:collapse;width:100%;font-size:13px;line-height:1.6}.mdtable th,.mdtable td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}.mdtable th{font-weight:700;color:var(--ink)}
