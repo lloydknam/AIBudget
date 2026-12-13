@@ -401,6 +401,12 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 }
 .caution{flex:none;max-width:952px;margin:6px auto 8px;padding:6px 12px;border:1px solid rgba(255,138,61,.45);background:rgba(255,138,61,.08);color:#ffb37a;border-radius:8px;font-size:12.5px;line-height:1.45;word-break:keep-all}.caution b{color:#ffd0ad}.caution .cs{display:none}
 @media (max-width:640px){.caution{margin:4px 5px 6px;font-size:12px}}
+/* 로딩 표시: 가운데 정렬 + 초록색 바가 좌→우로 흐른다 (transform만 사용, 모션 감소 시 고정 막대) */
+.loading-bar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:160px;width:100%;color:var(--sub);font-size:14px;text-align:center}
+.loading-track{position:relative;width:160px;height:4px;border-radius:2px;background:var(--line);overflow:hidden}
+.loading-track::after{content:"";position:absolute;top:0;left:0;bottom:0;width:40%;border-radius:2px;background:var(--accent);transform:translateX(-100%);animation:loadingRun 1.3s cubic-bezier(0.77,0,0.175,1) infinite}
+@keyframes loadingRun{to{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.loading-track::after{animation:none;transform:none;width:100%;opacity:.45}}
 </style>
 </head>
 <body>
@@ -453,6 +459,9 @@ if (D.packed) {
 const U = D.units || [];
 const P = D.projects;
 const YEARS = [2024, 2025, 2026, 2027];
+function loadingBar(label = "로딩 중") {
+  return `<div class="loading-bar" role="status" aria-live="polite"><span class="loading-track" aria-hidden="true"></span><span>${label}</span></div>`;
+}
 const CUR = 2027, PREV = 2026;
 const SAMPLE = !D.source;
 
@@ -654,7 +663,7 @@ async function openDesc(ministry, name) {
   }
   document.getElementById("sheetTitle").textContent = name;
   const body = document.getElementById("sheetBody");
-  body.innerHTML = `<p class="sub">불러오는 중…</p>`;
+  body.innerHTML = loadingBar("로딩 중");
   sheet.classList.add("on");
   try {
     const idx = await loadDescIdx();
@@ -687,7 +696,7 @@ function byField(y, pick) {
   return m;
 }
 VIEWS.analysis = () => {
-  view(`<div class="bn" id="oaWrap"><div class="sub">열린재정 OPEN API 목록을 불러오는 중…</div></div>`);
+  view(`<div class="bn" id="oaWrap">${loadingBar("재정통계 목록 로딩 중")}</div>`);
   loadOpenApi();
 };
 let AN_SECTIONS = [], AN_ITEMS = null;
@@ -937,7 +946,7 @@ async function openSeries(id) {
     document.addEventListener("keydown", e => { if (e.key === "Escape") modal.classList.remove("on"); });
   }
   document.getElementById("smTitle").textContent = "불러오는 중…";
-  document.getElementById("smBody").innerHTML = `<p class="sub">데이터를 불러오는 중입니다.</p>`;
+  document.getElementById("smBody").innerHTML = loadingBar("데이터 로딩 중");
   modal.classList.add("on");
   try {
     const d = await fetch(`data/series/${encodeURIComponent(id)}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
@@ -1096,7 +1105,7 @@ function showProject(id) {
       ${ex.map(([y, e]) => `<tr><td>${y}</td><td>${won(e.budget)}</td><td>${won(e.spent)}</td><td>${won(e.carry)}</td><td>${won(e.unused)}</td>
         <td class="${e.rate != null && e.rate < 80 ? "warn" : ""}">${e.rate == null ? "-" : e.rate.toFixed(1) + "%"}</td></tr>`).join("")}</table>`
       : `<div class="sub">${HAS_EXEC ? "연결된 결산 자료가 없습니다 (신규 사업이거나 단위사업명이 바뀐 경우)." : "결산 데이터 연결 전"}</div>`}</div>
-  <div class="card" id="naeyeok-card"><h2>내역사업 <span class="sub">(${CUR} 정부안, 억원)</span></h2><div class="sub">불러오는 중…</div></div>
+  <div class="card" id="naeyeok-card"><h2>내역사업 <span class="sub">(${CUR} 정부안, 억원)</span></h2>${loadingBar("내역사업 로딩 중")}</div>
   ${(p.docs || []).length ? `<div class="card"><h2>국회 검토 문서</h2>
     ${p.docs.map(d => `<div class="doc"><b>${esc(d.title)}</b> · ${d.page}쪽<br>${esc(d.text)}</div>`).join("")}</div>` : ""}`;
   drawNaeyeok(p);
@@ -1489,7 +1498,7 @@ async function bnClose(now) {
   bnFrom = null; bnPrev = null;
 }
 
-VIEWS.benefit = async () => { view(`<div class="card sub">혜택 자료를 불러오는 중…</div>`); await loadBenefits(); drawBenefit(); countUp(); };
+VIEWS.benefit = async () => { view(`<div class="card">${loadingBar("혜택 자료 로딩 중")}</div>`); await loadBenefits(); drawBenefit(); countUp(); };
 
 /* ---------- 6. AI에게 묻기 ---------- */
 const AI_EXAMPLES = ["청년내일채움공제 예산은 얼마나 늘었나?", "노인장기요양보험 사업운영 예산은 어떻게 바뀌었나?", "주거급여지원 예산은 얼마인가?", "보호대상아동 양육지원 예산은 얼마나 늘었나?", "농업자금이차보전 예산은 얼마인가?"];
