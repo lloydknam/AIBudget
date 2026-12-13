@@ -128,7 +128,9 @@ def main():
     op.open(BASE + "/op/ko/sd/UOPKOSDA01", timeout=60).read()
     cat = post("/op/ko/sd/dtsStats/selectScolSrchList.do", {"opKoSdDtsStatsDVO": {"searchKeyword": "", "opeDtFrom": "", "opeDtTo": "", "dtaLoadPrdCd": "", "ofdMngOgNm": "", "ognSysNm": "", "rlsSvIxNm": ""}})
     cat = cat if isinstance(cat, list) else next(v for v in cat.values() if isinstance(v, list))
-    by = {}
+    by, by_id = {}, {}
+    for c in cat:
+        by_id.setdefault(c["odtId"], c)
     for c in cat:
         m = re.search(r"S-(\d+)", c.get("rlsSvIxNm") or "")
         if m:
@@ -139,11 +141,16 @@ def main():
     idx, cache, ok = {}, {}, 0
     for g in items["groups"]:
         for it in g["items"]:
-            nm = norm(re.sub(r",\s*\d+\)$", ")", it["name"]))
-            k = nm if nm in by else next((x for x in keys if nm.startswith(x) or x.startswith(nm)), None)
-            if not k:
-                idx[it["no"]] = None; continue
-            c, seq = by[k]
+            if it.get("odtId"):   # 식별자로 직접 찾는 항목 (이름이 겹치는 상세통계)
+                if it["odtId"] not in by_id:
+                    idx[it["no"]] = None; continue
+                c, seq = by_id[it["odtId"]], "1"
+            else:
+                nm = norm(re.sub(r",\s*\d+\)$", ")", it["name"]))
+                k = nm if nm in by else next((x for x in keys if nm.startswith(x) or x.startswith(nm)), None)
+                if not k:
+                    idx[it["no"]] = None; continue
+                c, seq = by[k]
             if c["odtId"] not in cache:
                 try:
                     srv = post("/op/ko/sd/dtsStats/selectSrvDtlInfoList.do", {"opKoSdDtsStatsDVO": {"odtId": c["odtId"]}})

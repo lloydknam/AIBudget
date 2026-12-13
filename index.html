@@ -502,7 +502,7 @@ const link = p => `<a href="#" onclick="openProject('${p.id}');return false">${l
 const total = (y, k) => D.totals ? D.totals[y][k] : P.reduce((a, p) => a + (Y(p, y)[k] || 0), 0);
 
 const SRC_LINES = [
-  `열린재정 Open API: 총지출 예산 ${YEARS[0]}~${CUR} 정부안·국회 확정(세부사업 ${P.length.toLocaleString()}개)${CONF && D.na_fetched_at ? `, ${CUR} 국회 확정은 재정상세통계 세부사업 예산편성현황(${esc(D.na_fetched_at.slice(0, 10))} 수집)` : ""}${HAS_EXEC ? `, 결산 ${(D.exec_years || [])[0]}~${EXEC_LAST}(단위사업 ${U.length.toLocaleString()}개)` : ""}, 재정통계 198건 (${esc((D.fetched_at || "").slice(0, 10))} 수집)`,
+  `열린재정 Open API: 총지출 예산 ${YEARS[0]}~${CUR} 정부안·국회 확정(세부사업 ${P.length.toLocaleString()}개)${CONF && D.na_fetched_at ? `, ${CUR} 국회 확정은 재정상세통계 세부사업 예산편성현황(${esc(D.na_fetched_at.slice(0, 10))} 수집)` : ""}${HAS_EXEC ? `, 결산 ${(D.exec_years || [])[0]}~${EXEC_LAST}(단위사업 ${U.length.toLocaleString()}개)` : ""}, 재정통계 214건 (${esc((D.fetched_at || "").slice(0, 10))} 수집)`,
   "열린재정 재정상세통계: 추경 포함 세부사업 예산편성, 월별 지출집행, 국가채무·중기재정계획",
   "2027년 예산안 사업설명자료 (열린재정 공개본): 내역사업별 금액, 사업 설명 본문",
   "행정안전부 공공서비스(혜택) 정보 (정부24): 공공데이터포털 15113968 (2026-11-21 수집)",
