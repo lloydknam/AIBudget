@@ -342,11 +342,19 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 .tn2-d{display:block;font-size:12.5px;color:var(--sub);line-height:1.45}
 .tgrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
 @media (max-width:640px){
-  .tl{grid-template-columns:1fr;gap:10px;padding-left:22px}
-  .tl::before{left:5px;right:auto;top:0;bottom:0;width:2px;height:auto;background:linear-gradient(180deg,rgba(216,194,142,.2),var(--gold),rgba(216,194,142,.2));animation:tlDrawV .6s cubic-bezier(0.23,1,0.32,1) both;transform-origin:top}
-  @keyframes tlDrawV{from{transform:scaleY(0)}}
-  .tl-st{padding-top:0}
-  .tl-st::before{top:14px;left:-22px;transform:none}
+  /* 모바일: 구조도를 2열로 압축 (계획·편성 / 세입·세출 / 집행·결산), 흐름선·점은 생략 */
+  .oa-hero b{font-size:36px}
+  .tl{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:0}
+  .tl::before,.tl-st::before{display:none;animation:none}
+  .tl-st{padding-top:0;min-width:0}
+  .tl-pair{grid-column:1/-1;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tgrid2{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .tn2{padding:8px 10px;border-radius:12px}
+  .tn2-h b{font-size:13px}
+  .tn2-h em{font-size:16px}
+  .tb{margin:5px 0}
+  .tn2-d{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tband{margin-top:14px}
 }
 @media (prefers-reduced-motion:reduce){.tl::before{animation:none}}
 
