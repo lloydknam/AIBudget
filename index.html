@@ -358,6 +358,12 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 }
 @media (prefers-reduced-motion:reduce){.tl::before{animation:none}}
 
+/* 카드 → 상세 펼침: 위치·크기는 그대로, 투명도와 짧은 이동만 (ease-out, 그룹마다 40ms 간격) */
+@keyframes oaIn{from{opacity:0;transform:translateY(8px) scale(.97)}}
+@keyframes oaFade{from{opacity:0}}
+.oa-enter .tcrumb{animation:oaFade 200ms cubic-bezier(0.23,1,0.32,1) both}
+.oa-enter .oa-g{animation:oaIn 280ms cubic-bezier(0.23,1,0.32,1) both;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
+@media (prefers-reduced-motion:reduce){.oa-enter .tcrumb,.oa-enter .oa-g{animation-name:oaFade;animation-delay:0ms}}
 .tcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 4px;font-size:15px}
 .tcrumb button{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
@@ -800,7 +806,8 @@ function oaShow(id) {
   el.innerHTML = `<div class="tcrumb" role="navigation" aria-label="위치"><button onclick="oaShow(null)">재정통계 구조도</button><span aria-hidden="true">›</span><b>${esc(c.title)}</b> <span class="sub">${oaCount(c)}건</span></div>
     <div class="sub" style="margin:2px 0 12px">${esc(OA_TREE.bands[c.band])} · ${esc(c.desc)}</div>
     <div class="chips tchips">${cats.map(x => `<button class="${x.id === c.id ? "on" : ""}" onclick="oaShow('${x.id}')">${esc(x.title)}</button>`).join("")}</div>
-    ${c.subs.map(([t, nos]) => `<div class="oa-g"><h3>${esc(t)} <span class="sub">${nos.length}건</span></h3><div class="bgrid2 agrid">${nos.map(item).join("")}</div></div>`).join("")}`;
+    ${c.subs.map(([t, nos], gi) => `<div class="oa-g" style="--i:${gi}"><h3>${esc(t)} <span class="sub">${nos.length}건</span></h3><div class="bgrid2 agrid">${nos.map(item).join("")}</div></div>`).join("")}`;
+  el.classList.remove("oa-enter"); void el.offsetWidth; el.classList.add("oa-enter");   // 카드 → 상세: 상세 그룹이 순서대로 펼쳐진다
   el.scrollIntoView({ behavior: "smooth", block: "start" });
 }
 /* OPEN API 목록 카드: 같은 이름의 재정상세통계를 요약한 자료(data/fiscal/catalog/번호.json)로 그래프를 그린다 */
