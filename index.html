@@ -1676,7 +1676,9 @@ async function ask() {
     const name = (LLMS.find(([k]) => k === pick) || LLMS[0])[1];
     const stop = thinking(box, `${esc(name)}로 답을 만드는 중`);
     try {
-      const sources = [...hits.map(({ p }, i) => ({ kind: "사업", title: `${p.ministry} · ${p.name}`, source: "열린재정 총지출 세부사업", facts: fact(p), text: (texts[i] || "").slice(0, 1500) })),
+      // 예산 총액(정부안·국회 확정·증감)은 개별 사업 합산이 아니라 총계 자료로 먼저 제공한다
+      const totSrc = CONF ? [{ kind: "예산 총계", title: `${CUR}년 예산 총액 (정부안 · 국회 확정)`, source: "열린재정 총지출 · 예산편성 합계", facts: `${CUR}년 정부안 총지출 ${won(total(CUR, "gov"))}억원(약 ${(total(CUR, "gov") / 1e4).toFixed(1)}조원), 국회 확정 ${won(total(CUR, "na"))}억원(약 ${(total(CUR, "na") / 1e4).toFixed(1)}조원), 국회 증감(확정 − 정부안) ${won(total(CUR, "na") - total(CUR, "gov"))}억원(약 ${((total(CUR, "na") - total(CUR, "gov")) / 1e4).toFixed(1)}조원). 예산 전체의 총액·증액·감액 질문은 이 총계 값을 기준으로 답하고, 개별 사업을 합산해 전체를 추정하지 말 것.`, text: "" }] : [];
+      const sources = [...totSrc, ...hits.map(({ p }, i) => ({ kind: "사업", title: `${p.ministry} · ${p.name}`, source: "열린재정 총지출 세부사업", facts: fact(p), text: (texts[i] || "").slice(0, 1500) })),
         ...statFx.filter(Boolean).map(x => ({ kind: "재정통계", ...x }))];
       const r = await fetch(AI_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, llm: pick, sources }) });
       const j = await r.json();
@@ -1704,7 +1706,7 @@ async function ask() {
     : webRes.text
       ? `<div class="card"><div class="rhd">3. 외부 검색결과</div><div class="sub">Groq 웹검색${webRes.model ? ` · ${esc(webRes.model)}` : ""}</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody ext-md">${mdLite(webRes.text)}</div></div></div>`
       : (webRes.error && !webRes.quota) ? `<div class="doc sub">외부 검색을 가져오지 못했습니다(${esc(webRes.error)})</div>` : "";
-  box.innerHTML = (answer ? `<div class="card"><div class="rhd">1. 예산 프리즘 검색결과</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody">${esc(answer).replace(/\n/g, "<br>")}</div></div>${switched ? `<div class="sub" style="margin-top:8px">${switched}</div>` : ""}<div class="sub" style="margin-top:8px">${usedModel ? `답변 모델: ${esc(usedModel)}${elapsed ? ` (${elapsed.toFixed(1)}초)` : ""} · ` : ""}AI 답변은 아래 자료를 근거로 만들었습니다. 원자료와 함께 확인해 주세요.</div></div>` : "")
+  box.innerHTML = (answer ? `<div class="card"><div class="rhd">1. 예산 프리즘 검색결과</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody">${mdLite(answer)}</div></div>${switched ? `<div class="sub" style="margin-top:8px">${switched}</div>` : ""}<div class="sub" style="margin-top:8px">${usedModel ? `답변 모델: ${esc(usedModel)}${elapsed ? ` (${elapsed.toFixed(1)}초)` : ""} · ` : ""}AI 답변은 아래 자료를 근거로 만들었습니다. 원자료와 함께 확인해 주세요.</div></div>` : "")
     + (note ? `<div class="doc">${note}</div>` : "")
     + list + statList
     + (webList.length ? `<div class="card"><div class="rhd">3. 외부 검색결과</div>${webList.map((w, i) => `<div class="doc"><a href="${esc(w.url)}" target="_blank" rel="noopener">[웹${i + 1}] ${esc(w.title)}</a><br><span class="sub">${esc(w.domain || "")}</span></div>`).join("")}</div>` : (quotaLine || webNote));
