@@ -1893,7 +1893,7 @@ async function ask() {
     try { return descRecText(await gunzipJSON(`desc/${id}.json.gz`)).slice(0, 1500); } catch (e) { return ""; }
   }));
   const cite = hits.map(({ p }, i) => `<div class="doc"><b class="pname">${label(p)}</b>${DI[p.ministry + "|" + p.name] ? ` <button class="desc-btn" data-min="${esc(p.ministry)}" data-name="${esc(p.name)}" onclick="openDescBtn(this)">사업 설명 보기 ›</button>` : ""}<br><span class="sub">출처: 열린재정 총지출 세부사업 · ${YEARS.map(y => `${y} ${won(amt(p, y))}`).join(" → ")}억</span></div>`).join("");
-  const list = hits.length ? `<div class="card"><div class="rhd">2. 관련 세부사업</div>${cite}</div>` : "";
+  const list = hits.length ? `<div class="card"><div class="rhd">3. 관련 세부사업</div>${cite}</div>` : "";
   const statFx = (await Promise.all(stats.map(statFacts)));
   const statList = stats.length ? `<div class="card"><div class="sub">관련 재정통계</div>${stats.map((h, i) => `<div class="doc"><b>${esc(h.name)}</b><br><span class="sub">출처: ${h.kind === "oa" ? "열린재정 재정상세통계" : "열린재정 (재정통계 탭)"}</span><br><button class="desc-btn" onclick="statOpen(${i},this)">그래프 보기 ›</button></div>`).join("")}</div>` : "";
 
@@ -1943,13 +1943,13 @@ async function ask() {
   const webNote = webRes.unsupported
     ? `<div class="doc sub">외부 검색은 Groq 모델을 선택했을 때만 함께 보여 드립니다.</div>`
     : webRes.text
-      ? `<div class="card"><div class="rhd">3. 외부 검색결과</div><div class="sub">Groq 웹검색${webRes.model ? ` · ${esc(webRes.model)}` : ""}</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody ext-md">${mdLite(webRes.text)}</div></div></div>`
+      ? `<div class="card"><div class="rhd">1. 외부 검색결과</div><div class="sub">Groq 웹검색${webRes.model ? ` · ${esc(webRes.model)}` : ""}</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody ext-md">${mdLite(webRes.text)}</div></div></div>`
       : (webRes.error && !webRes.quota) ? `<div class="doc sub">외부 검색을 가져오지 못했습니다(${esc(webRes.error)})</div>` : "";
-  box.innerHTML = (answer ? `<div class="card"><div class="rhd">1. 예산 프리즘 검색결과</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody">${mdLite(answer)}</div></div>${switched ? `<div class="sub" style="margin-top:8px">${switched}</div>` : ""}<div class="sub" style="margin-top:8px">${usedModel ? `답변 모델: ${esc(usedModel)}${elapsed ? ` (${elapsed.toFixed(1)}초)` : ""} · ` : ""}AI 답변은 아래 자료를 근거로 만들었습니다. 원자료와 함께 확인해 주세요.</div></div>` : "")
+  const extCard = webList.length ? `<div class="card"><div class="rhd">1. 외부 검색결과</div>${webList.map((w, i) => `<div class="doc"><a href="${esc(w.url)}" target="_blank" rel="noopener">[웹${i + 1}] ${esc(w.title)}</a><br><span class="sub">${esc(w.domain || "")}</span></div>`).join("")}</div>` : (quotaLine || webNote);
+  box.innerHTML = extCard + (answer ? `<div class="card"><div class="rhd">2. 예산 프리즘 검색결과</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody">${mdLite(answer)}</div></div>${switched ? `<div class="sub" style="margin-top:8px">${switched}</div>` : ""}<div class="sub" style="margin-top:8px">${usedModel ? `답변 모델: ${esc(usedModel)}${elapsed ? ` (${elapsed.toFixed(1)}초)` : ""} · ` : ""}AI 답변은 아래 자료를 근거로 만들었습니다. 원자료와 함께 확인해 주세요.</div></div>` : "")
     + (note ? `<div class="doc">${note}</div>` : "")
     + list + statList
-    + (bens.length ? `<div class="card"><div class="sub">관련 국민혜택</div>${bens.map(b => bnRow(b)).join("")}</div>` : "")
-    + (webList.length ? `<div class="card"><div class="rhd">3. 외부 검색결과</div>${webList.map((w, i) => `<div class="doc"><a href="${esc(w.url)}" target="_blank" rel="noopener">[웹${i + 1}] ${esc(w.title)}</a><br><span class="sub">${esc(w.domain || "")}</span></div>`).join("")}</div>` : (quotaLine || webNote));
+    + (bens.length ? `<div class="card"><div class="sub">관련 국민혜택</div>${bens.map(b => bnRow(b)).join("")}</div>` : "");
 }
 
 /* ---------- 7. 삶의 질 지표 ---------- */
