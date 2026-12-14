@@ -1385,6 +1385,17 @@ function enhanceOrgPicker(sel) {
   };
   pop.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 }
+// 검색창 안내 문구: 좋은 질문 예시를 돌아가며 보여준다 (입력 중이면 멈춤)
+const BQ_EX = ["기초연금 얼마 받나요?", "혼자 밥 챙기기 힘들어요", "월세 부담, 주거급여?", "아이 낳으면 받는 지원", "실직 후 받을 수 있는 돈", "난임 치료비 지원받나요?", "부모님 장기요양 신청", "산후조리 지원 있나요?", "병원 갈 때 이동이 어려워요", "청년 집 구할 때 도움", "장애 가족 돌봄 지원", "취업 준비 중인데 지원?"];
+let BQ_T = null, bqI = 0;
+function bqRotate() {
+  clearInterval(BQ_T);
+  const inp = document.getElementById("bq"); if (!inp || inp.value) return;
+  BQ_T = setInterval(() => {
+    if (!inp.isConnected || inp.value) return clearInterval(BQ_T);
+    bqI = (bqI + 1) % BQ_EX.length; inp.placeholder = BQ_EX[bqI];
+  }, 2600);
+}
 // 이름·요약·기관에서 찾는다. 필터(나이·가구 등)와 무관하게 전체 자료에서 찾고, 결과마다 내 조건 해당 여부를 표시한다.
 function bqHTML() {
   const terms = (BS.q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -1403,7 +1414,8 @@ function bqPaint() {
 }
 function bindSearch() {
   const inp = document.getElementById("bq"); if (!inp) return;
-  inp.oninput = () => { BS.q = inp.value; bqPaint(); };
+  inp.oninput = () => { BS.q = inp.value; bqPaint(); if (!inp.value) bqRotate(); else clearInterval(BQ_T); };
+  bqRotate();
   inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } };
 }
 function bindResults() {
@@ -1443,7 +1455,7 @@ function drawBenefit() {
   <div class="bn">
   <div class="card bq-card">
     <h2><label for="bq">검색으로 찾기</label></h2>
-    <input id="bq" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 기초연금, 월세, 혼자 사는데 밥 챙기기" value="${esc(BS.q || "")}">
+    <input id="bq" type="search" enterkeyhint="search" autocomplete="off" placeholder="${BQ_EX[0]}" value="${esc(BS.q || "")}">
     <div id="bqRes">${bqHTML()}</div>
   </div>
   <div class="card${person ? " pfilter" : ""}">
