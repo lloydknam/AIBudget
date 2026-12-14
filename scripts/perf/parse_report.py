@@ -49,12 +49,21 @@ def is_divider(row):
 def year_labels(cells):
     out = []
     for c in cells:
-        m = re.search(r"(\d{2,4})\s*년", c)
+        m = re.search(r"(\d{2,4})\s*년", c) or re.fullmatch(r"\s*(20\d{2})\s*", c or "")
         if m:
             y = int(m.group(1)); out.append(y + 2000 if y < 100 else y)
         else:
             out.append(None)
     return out
+
+
+def strip_lead(grid):
+    """머리행(위 3행)이 모두 빈 앞쪽 열은 양식 차이로 생긴 여분 열이라 잘라낸다"""
+    k = 0
+    ncol = len(grid[0])
+    while k < ncol - 2 and all(not norm(r[k]) for r in grid[:min(3, len(grid))]):
+        k += 1
+    return [r[k:] for r in grid] if k else grid
 
 # ---------- 표 유형별 추출기 ----------
 
@@ -80,11 +89,14 @@ def ex_program_indicators(grid, meta):
     return rows
 
 def ex_body_indicators(grid, meta, ctx):
-    """본문: 성과지표|측정산식|구분(목표/실적/달성률)|'22|'23|'24|'25"""
+    """본문 (2) 성과지표 달성현황: 성과지표|측정산식|구분(목표/실적/달성률)|연도열 — 앞쪽 빈 열이 있는 양식도 머리행 이름으로 찾는다"""
     hdr = grid[0]
+    h = [norm(c) for c in hdr]
     years = year_labels(hdr)
     ycols = [j for j, y in enumerate(years) if y]
-    kcol = next((j for j, c in enumerate(hdr) if '달성률' in norm(c)), 2)
+    ci = next((j for j, c in enumerate(h) if '성과지표' in c), 0)
+    cm = next((j for j, c in enumerate(h) if '측정' in c), ci + 1)
+    kcol = next((j for j, c in enumerate(h) if '달성률' in c), cm + 1)
     rows = []
     for r in grid[1:]:
         kind = norm(r[kcol])
@@ -92,7 +104,7 @@ def ex_body_indicators(grid, meta, ctx):
             continue
         for j in ycols:
             v, f = num(r[j])
-            rows.append(dict(meta, 성과지표=r[0].replace('\n', ' '), 측정산식=r[1].replace('\n', ' '),
+            rows.append(dict(meta, 성과지표=r[ci].replace('\n', ' '), 측정산식=r[cm].replace('\n', ' '),
                              연도=years[j], 구분=kind.replace('(%)', ''), 값=v, 원문=r[j], 플래그=f))
     return rows
 
@@ -121,25 +133,45 @@ def ex_target_changes_subsidy(grid, meta):
     return rows
 
 def ex_subsidy(grid, meta):
+    """별첨7: 열 위치가 부처마다 달라(앞에 빈 열 등) 머리행 이름으로 열을 찾는다"""
+    h = [norm(c) for c in grid[0]]
+    def col(*keys, last=False):
+        idx = [j for j, c in enumerate(h) if any(k in c for k in keys)]
+        return (idx[-1] if last else idx[0]) if idx else None
+    cp, cb, ci, cm = col('프로그램'), col('세부사업'), col('성과지표'), col('측정')
+    ct, ca, cr = col('목표치', last=True), col('실적치', last=True), col('달성률', last=True)
+    if None in (cb, ci, ct, ca, cr):
+        return []
     rows = []
     for r in grid[1:]:
-        if is_divider(r):
+        if is_divider(r) or norm(r[ci]) == norm(r[cb]):
             continue
-        t, ft = num(r[4]); a, fa = num(r[5]); p, fp = num(r[6])
-        rows.append(dict(meta, 프로그램=r[0].replace('\n', ' '), 세부사업=r[1].replace('\n', ' '),
-                         성과지표=r[2].replace('\n', ' '), 측정방법=r[3].replace('\n', ' '),
-                         목표=t, 실적=a, 달성률=p, 실적원문=r[5], 플래그='|'.join(x for x in (ft, fa, fp) if x)))
+        t, ft = num(r[ct]); a, fa = num(r[ca]); pr, fp = num(r[cr])
+        rows.append(dict(meta, 프로그램=r[cp].replace('\n', ' ') if cp is not None else '', 세부사업=r[cb].replace('\n', ' '),
+                         성과지표=r[ci].replace('\n', ' '), 측정방법=r[cm].replace('\n', ' ') if cm is not None else '',
+                         목표=t, 실적=a, 달성률=pr, 실적원문=r[ca], 플래그='|'.join(x for x in (ft, fa, fp) if x)))
     return rows
 
 def ex_execution(grid, meta, ctx):
+    """프로그램 예산집행 현황: 머리행 이름으로 열을 찾는다 (구분=연도 열 앞에 여분 열이 있는 양식 대응)"""
+    h = [norm(c) for c in grid[0]]
+    def col(key, default=None):
+        return next((j for j, c in enumerate(h) if key in c), default)
+    cy, cu, cs = col('구분', 0), col('단위사업'), col('세부사업')
+    cb = next((j for j, c in enumerate(h) if c == '예산'), None)
+    cc, cx, cv, ce, cr = col('전년'), col('전용'), col('현액'), col('결산'), col('집행률')
+    if None in (cu, cs, cv, ce):
+        return []
     rows = []
     for r in grid[1:]:
-        if '소계' in norm(r[1]) or '소계' in norm(r[0]) or not re.search(r'\d', r[0]):
+        if '소계' in norm(r[cu]) or '소계' in norm(r[cy]) or '합계' in norm(r[cy]):
             continue
-        y = year_labels([r[0]])[0]
-        vals = [num(c)[0] for c in r[3:9]]
-        rows.append(dict(meta, 연도=y, 단위사업=r[1].replace('\n', ''), 세부사업=r[2].replace('\n', ''),
-                         예산=vals[0], 전년이월=vals[1], 이전용=vals[2], 예산현액=vals[3], 결산=vals[4], 집행률=vals[5]))
+        y = year_labels([r[cy]])[0]
+        if not y:
+            continue
+        g = lambda j: num(r[j])[0] if j is not None else None
+        rows.append(dict(meta, 연도=y, 단위사업=r[cu].replace('\n', ''), 세부사업=r[cs].replace('\n', ''),
+                         예산=g(cb), 전년이월=g(cc), 이전용=g(cx), 예산현액=g(cv), 결산=g(ce), 집행률=g(cr)))
     return rows
 
 def ex_feedback(grid, meta, ctx):
@@ -186,7 +218,7 @@ def classify(grid, ctx):
         return 'feedback'
     if '세부사업명' in h and '과제번호' in h:
         return 'projects'
-    if '성과지표' in norm(grid[0][0]) and '측정산식' in h and '달성률' in h:
+    if any('성과지표' == norm(c) or norm(c).startswith('성과지표') for c in grid[0][:4]) and '측정산식' in h and '달성률' in h and '지표유형' not in h:
         return 'body_ind'
     return None
 
@@ -205,6 +237,7 @@ def parse_file(path):
     for i, sec, ctx, g in iter_tables(path):
         if len(g) == 1 and norm(g[0][0]).startswith('프로그램목표'):
             cur_prog = norm(g[0][0]).replace('프로그램목표', '')   # 본문 프로그램 구간 표지
+        g = strip_lead(g)
         k = classify(g, ctx)
         m = dict(meta, 표번호=i, 본문프로그램=cur_prog if k in ('body_ind', 'execution', 'feedback') else '')
         if k == 'program_ind': out['program_ind'] += ex_program_indicators(g, m)
