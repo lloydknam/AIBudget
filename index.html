@@ -1409,6 +1409,7 @@ function drawBenefit() {
       <button class="${person ? "on" : ""}" aria-pressed="${person}" data-m="P">${ic("user")}국민 개인·가구</button>
       <button class="${person ? "" : "on"}" aria-pressed="${!person}" data-m="B">${ic("case")}사업주·창업·기업</button>
     </div>
+    <div class="bstep"><b>2단계</b>조건을 고르면 맞는 혜택을 찾아요</div>
     ${person ? `<div class="fsec fsec-c"><div class="fhd">1. 사는 곳</div><div class="fbody">` : ""}<div class="breg">${person ? "" : `<span class="blab">사업장 소재지</span>`}
       <select id="bSido" aria-label="시도"><option value="">전국 공통만</option>${BLX.sido.map(x => `<option ${x.sido === BS.sido ? "selected" : ""}>${x.sido}</option>`).join("")}</select>
       ${BS.sido ? `<select id="bSgg" aria-label="시군구"><option value="">${(BLX.sido.find(x => x.sido === BS.sido) || {}).sgg && Object.keys(BLX.sido.find(x => x.sido === BS.sido).sgg).length ? "시군구 선택" : "시도 전체"}</option>${Object.keys((BLX.sido.find(x => x.sido === BS.sido) || {}).sgg || {}).map(g => `<option ${g === BS.sgg ? "selected" : ""}>${g}</option>`).join("")}</select>` : ""}
