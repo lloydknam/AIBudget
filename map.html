@@ -531,7 +531,7 @@ fetch("data/naeyeok.json").then(r => r.ok ? r.json() : null).then(j => { NAEYEOK
 
 /* ---------- 표시 형식 ---------- */
 const num = (n, f = 1) => n.toLocaleString("ko-KR", { maximumFractionDigits: f, minimumFractionDigits: 0 });
-const money = v => v == null ? "-" : v >= 10000 ? num(v / 10000) + "조" : v >= 100 ? num(v, 0) + "억" : num(v) + "억";
+const money = v => v == null ? "-" : v >= 10000 ? (v / 10000).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "조" : v >= 100 ? num(v, 0) + "억" : num(v) + "억";
 const pctTxt = p => p == null ? "" : p === Infinity ? "신규" : (p > 0 ? "+" : "") + (Math.abs(p) >= 1000 ? num(p, 0) : p.toFixed(1)) + "%";
 function change(n, y) {
   const py = y - 1;
