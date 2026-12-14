@@ -379,6 +379,10 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 .oa-enter .tn2{animation:tnIn 280ms cubic-bezier(0.23,1,0.32,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
 .oa-enter .tb i{transform-origin:left;animation:tbGrow 500ms cubic-bezier(0.23,1,0.32,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 260ms)}
 @media (prefers-reduced-motion:reduce){.oa-enter .tn2,.oa-enter .tb i{animation-name:oaFade;animation-delay:0ms}}
+/* 국민혜택: 탭에 들어올 때 재정통계처럼 순서대로 나타남 */
+.ben-enter .bn>*{animation:oaIn 280ms cubic-bezier(0.23,1,0.32,1) backwards;animation-delay:calc(var(--i,0) * 40ms + 60ms)}
+.ben-enter #bResults .brow{animation:tnIn 260ms cubic-bezier(0.23,1,0.32,1) backwards;animation-delay:calc(var(--i,0) * 30ms + 160ms)}
+@media (prefers-reduced-motion:reduce){.ben-enter .bn>*,.ben-enter #bResults .brow{animation:oaFade 200ms backwards;animation-delay:0ms}}
 .tcrumb{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:4px 0 4px;font-size:15px}
 .tcrumb button{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;cursor:pointer;padding:0}
 .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
@@ -1338,6 +1342,7 @@ function bindFilters() {
 }
 function drawBenefit() {
   const sel = focusSel();
+  const vEl = document.getElementById("view"); if (vEl) vEl.classList.remove("ben-enter");   // 필터를 바꿔 다시 그릴 때는 나타나는 효과를 주지 않는다
   const m = model(), person = m.person;
   view(`
   <div class="bn">
@@ -1591,7 +1596,16 @@ async function bnClose(now) {
   bnFrom = null; bnPrev = null;
 }
 
-VIEWS.benefit = async () => { view(`<div class="card">${loadingBar("혜택 자료 로딩 중")}</div>`); await loadBenefits(); drawBenefit(); countUp(); };
+VIEWS.benefit = async () => { view(`<div class="card">${loadingBar("혜택 자료 로딩 중")}</div>`); await loadBenefits(); drawBenefit(); countUp(); enterBenefit(); };
+// 탭에 들어올 때만 재정통계처럼 블록이 순서대로 나타난다 (결과 카드는 앞쪽 12개까지 이어서)
+function enterBenefit() {
+  const v = document.getElementById("view"), bn = v && v.querySelector(".bn"); if (!bn) return;
+  [...bn.children].forEach((el, i) => el.style.setProperty("--i", i));
+  [...document.querySelectorAll("#bResults .brow")].slice(0, 12).forEach((el, i) => el.style.setProperty("--i", i));
+  v.classList.remove("ben-enter"); void v.offsetWidth; v.classList.add("ben-enter");
+  // 나타나는 동작이 끝나면 떼어 둔다: 이후 필터로 결과 목록만 바뀔 때는 다시 나타나지 않게
+  clearTimeout(v._benT); v._benT = setTimeout(() => v.classList.remove("ben-enter"), 1000);
+}
 
 /* ---------- 6. AI에게 묻기 ---------- */
 const AI_EXAMPLES = ["청년내일채움공제 예산은 얼마나 늘었나?", "노인장기요양보험 사업운영 예산은 어떻게 바뀌었나?", "주거급여지원 예산은 얼마인가?", "보호대상아동 양육지원 예산은 얼마나 늘었나?", "농업자금이차보전 예산은 얼마인가?"];
