@@ -328,6 +328,7 @@ body.tree-mode .crumb{display:none}
 @media (max-width:640px){.gnav{justify-content:flex-start!important;gap:0.9em!important;padding-left:36px!important;padding-right:0!important}}
 .lab{display:inline-flex;flex-direction:column;align-items:center}
 .lab-note{display:block;text-align:center;color:#fff;text-decoration:none;font-size:11px;line-height:1.2;white-space:nowrap;margin-top:3px;letter-spacing:-.01em}
+.caution-x{float:right;margin:-2px -4px 0 10px;padding:2px 10px;border:1px solid rgba(255,138,61,.6);background:transparent;color:inherit;border-radius:999px;font:inherit;font-size:12px;line-height:1.4;cursor:pointer}
 .caution{flex:none;max-width:952px;margin:6px 0 6px;padding:6px 12px;border:1px solid rgba(255,138,61,.45);background:rgba(255,138,61,.08);color:#ffb37a;border-radius:8px;font-size:12.5px;line-height:1.45;word-break:keep-all}.caution b{color:#ffd0ad}.caution .cs{display:none}
 @media (max-width:640px){.caution{font-size:12px}}
 /* 로딩 표시: 가운데 정렬 + 초록색 바가 좌→우로 흐른다 (transform만 사용, 모션 감소 시 고정 막대) */
@@ -354,6 +355,7 @@ body.tree-mode .crumb{display:none}
   <a href="index.html#ask">AI분석<sup class="flask" role="img" aria-label="실험 중"><svg viewBox="0 0 24 24" width="9" height="10" aria-hidden="true"><path d="M9 2h6M10 2v6L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 8V2" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sup></a>
 </nav>
 <div class="caution" role="note">ℹ️ 2027년 <b>국회확정</b> 예산으로 업데이트되었습니다. 세부사업 설명자료는 정부안 기준입니다.('27.2월 업데이트예정)</div>
+<script>(function(){var c=document.querySelector('.caution');if(!c)return;try{if(localStorage.getItem('cautionHide2027')){c.remove();return}}catch(e){}var b=document.createElement('button');b.type='button';b.className='caution-x';b.textContent='닫기';b.setAttribute('aria-label','주의 안내 닫기');b.onclick=function(){try{localStorage.setItem('cautionHide2027','1')}catch(e){}c.remove()};c.insertBefore(b,c.firstChild)})();</script>
 
 <div class="top">
   <div class="t"><b id="total"></b><span id="sub"></span></div>

@@ -436,6 +436,7 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
   #oaWrap .oa-g h3{font-size:14px;color:var(--gold)}
   .tchips button{padding:5px 10px;font-size:12px}
 }
+.caution-x{float:right;margin:-2px -4px 0 10px;padding:2px 10px;border:1px solid rgba(255,138,61,.6);background:transparent;color:inherit;border-radius:999px;font:inherit;font-size:12px;line-height:1.4;cursor:pointer}
 .caution{flex:none;max-width:952px;margin:6px auto 8px;padding:6px 12px;border:1px solid rgba(255,138,61,.45);background:rgba(255,138,61,.08);color:#ffb37a;border-radius:8px;font-size:12.5px;line-height:1.45;word-break:keep-all}.caution b{color:#ffd0ad}.caution .cs{display:none}
 @media (max-width:640px){.caution{margin:4px 5px 6px;font-size:12px}}
 /* 로딩 표시: 가운데 정렬 + 초록색 바가 좌→우로 흐른다 (transform만 사용, 모션 감소 시 고정 막대) */
@@ -458,6 +459,7 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 </header>
 <nav id="tabs"></nav>
 <div class="caution" role="note">ℹ️ 2027년 <b>국회확정</b> 예산으로 업데이트되었습니다. 세부사업 설명자료는 정부안 기준입니다.('27.2월 업데이트예정)</div>
+<script>(function(){var c=document.querySelector('.caution');if(!c)return;try{if(localStorage.getItem('cautionHide2027')){c.remove();return}}catch(e){}var b=document.createElement('button');b.type='button';b.className='caution-x';b.textContent='닫기';b.setAttribute('aria-label','주의 안내 닫기');b.onclick=function(){try{localStorage.setItem('cautionHide2027','1')}catch(e){}c.remove()};c.insertBefore(b,c.firstChild)})();</script>
 <main id="view"></main>
 <footer>
   <div class="notice" id="notice"></div>
@@ -1400,7 +1402,7 @@ function drawBenefit() {
   const m = model(), person = m.person;
   view(`
   <div class="bn">
-  ${person ? `<div class="blead sticky" id="bLead">${m.leadInner}</div>` : ""}
+  <div class="blead${person ? " sticky" : ""}" id="bLead">${m.leadInner}</div>
   <div class="card${person ? " pfilter" : ""}">
     <h2>${person ? "나에게 맞는 정부 혜택" : "사업 단계에서 찾는 지원"}</h2>
     <div class="sub bdesc">${person ? "나이·가구 조건을 고르면 받을 수 있는 혜택을 보여줍니다." : "사업 단계·업종을 고르면 해당 지원을 모아 보여줍니다."} 선택 정보는 저장되지 않습니다.</div>
@@ -1431,7 +1433,6 @@ function drawBenefit() {
     <div class="blab">업종</div>${chipRow("bInd", B_IND, k => k === BS.ind)}
     `}
   </div>
-  ${person ? "" : `<div class="blead" id="bLead">${m.leadInner}</div>`}
   ${person ? "" : `<div id="bFieldBody">${m.fieldBody}</div>`}
   <div class="card" id="bResults">${m.listInner}</div>
   <div class="card" id="bSoon"${m.soonInner ? "" : " hidden"}>${m.soonInner}</div>
