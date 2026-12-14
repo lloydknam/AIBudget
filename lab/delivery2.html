@@ -328,7 +328,7 @@ h2.tochead[data-n]::before{content:attr(data-n)". ";color:#0aac23;font-variant-n
   <section class="card notes" id="s2">
     <h2>지금까지 확인된 것</h2>
     <ul class="find" id="finds">
-      <li><b>달성률은 100% 바로 위에 몰린다.</b> 실적이 숫자로 적힌 보조사업 성과지표 1,699개 중 95~100%는 98개, 100~105%는 752개입니다. 매끈한 분포라면 기대되는 수의 약 6.7배(95% 구간 5.9~7.7)가 100~106%에 있습니다. 61개 기관 자료에서도 쏠림은 그대로입니다.</li>
+      <li><b>달성률은 100% 바로 위에 몰린다.</b> 실적이 숫자로 적힌 보조사업 성과지표 1,699개 중 95~100%는 98개, 100~105%는 752개입니다. 매끈한 분포라면 다항식 반사실(5차, 포아송)로 보면 기대 수의 약 4.3배(95% 부트스트랩 3.7~5.0배)가 100~106%에 있습니다. 창 너비와 차수를 바꾸면 3.0~8.4배로 움직이므로 범위로 읽어야 합니다. 이웃 구간 기준으로는 6.7배(95% 5.9~7.7)입니다. 61개 기관 자료에서도 쏠림은 그대로입니다.</li>
       <li><b>목표 톱니의 비대칭은 확인되지 않는다.</b> 전년 초과분은 다음 목표에 0.47, 미달분은 0.33 반영되지만 차이는 유의하지 않습니다(p = 0.22). 부처를 하나씩 뺀 추정치도 이 결론을 바꾸지 않습니다. 전년 실적이 목표를 넘은 경우의 47%는 새 목표를 전년 실적보다 낮게 잡았습니다.</li>
       <li><b>2027 예산 증감은 성과도 집행률도 설명하지 못한다.</b> 2025 집행률 +10%p는 2027 증감 +1.5%와 연결되지만 95% 구간이 0을 포함합니다(p = 0.075). 평균 달성률(p = 0.52)과 미달 지표 유무(p = 0.68)는 관계가 없습니다.</li>
       <li><b>집행률은 집행구조를 반영한다.</b> 지자체·민간·출연기관으로 넘기는 사업은 돈을 넘기는 순간 '집행'으로 잡혀, 집행구조 유형에 따라 7월말 집행률 차이가 큽니다.</li>
@@ -544,7 +544,7 @@ h2.tochead[data-n]::before{content:attr(data-n)". ";color:#0aac23;font-variant-n
     <p class="sub">앞 절들은 전 부처 자료로 다시 계산한 결과입니다. 아래는 이번 재분석에서 새로 보인 것과 앞 결과가 바뀐 것을 한데 모았습니다.</p>
     <ul class="find">
       <li><b>정확히 100.0%에 몰린다.</b> 달성률이 정확히 100.0%인 지표가 268개로 전체의 15.8%입니다. 100~101% 구간에는 434개가 있습니다. 목표와 실적을 같은 값으로 맞춰 적는 관행이 있다는 신호입니다.</li>
-      <li><b>밀도 불연속이 방법을 바꿔도 남는다.</b> 1%p 구간 히스토그램에서 100% 경계의 점프 비율은 7.1배(95% 5.4~9.3)로, 앞 절의 쏠림 추정(6.7배)과 같은 방향입니다.</li>
+      <li><b>밀도 불연속이 방법을 바꿔도 남는다.</b> 1%p 구간 히스토그램에서 100% 경계의 점프 비율은 7.1배(95% 5.4~9.3)로, 벙칭 추정(다항식 반사실 4.3배, 이웃 구간 기준 6.7배)과 같은 방향입니다.</li>
       <li><b>목표 재설정은 달성 직후 더 오른다.</b> 전년 실적이 목표를 막 넘긴 지표의 다음 목표는 경계 바로 아래 지표보다 약 2.1~3.1% 더 올랐습니다(대역폭에 따라 p = 0.01~0.06). 전체 범위 OLS에서 비대칭이 보이지 않은 것과 달리, 경계에서만 생기는 국소적 톱니입니다.</li>
       <li><b>예산과 집행률의 연결은 추정 방법에 민감하다.</b> 기관 고정효과 OLS에서는 p = 0.075였지만, 혼합효과 모형에서는 집행률 계수가 0.117(p = 0.011)이고, 분위수 회귀에서도 하위·중위 분위에서 양(+)의 효과가 유의합니다. 기존 결론 "집행률과 무관"은 과장이었습니다. 연결은 있지만 설명력은 낮습니다.</li>
       <li><b>공개 변수로는 2027 증감을 예측하지 못한다.</b> 랜덤포레스트의 5겹 교차검증 R²는 -0.047입니다. 0보다 작아 표본 밖에서는 설명하지 못합니다. 순열 중요도는 예산 규모, 집행률, 출연 비중 순입니다.</li>
@@ -775,12 +775,12 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
       `<div class="bars">${H.mid.map((m, i) => { const w = m >= 97 && m < 106; return `<div style="height:${Math.min(100, H.cnt[i] / top * 100)}%;background:${w ? "var(--t1)" : "#5b6472"}" data-tip="<b>${Math.floor(m)}~${Math.floor(m) + 1}%</b><br>지표 ${H.cnt[i]}개<br><span class='s'>쏠림이 없었다면 ${Math.max(0, H.cf[i]).toFixed(1)}개</span>"></div>`; }).join("")}</div>` +
       `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#e6e9ef" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" points="${H.mid.map((m, i) => `${X(m).toFixed(2)},${Y(Math.max(0, H.cf[i])).toFixed(2)}`).join(" ")}"/></svg>` +
       `<div class="ref" style="left:${X(100)}%"><span>목표 100%</span></div>` +
-      `<div class="note" style="left:${X(103.5)}%;top:${Y(70)}%">100~106%: 기대의 ${A2.excess_ratio.toFixed(1)}배</div>` +
+      `<div class="note" style="left:${X(103.5)}%;top:${Y(70)}%">100~106%: 이웃 구간 기준 ${A2.excess_ratio.toFixed(1)}배</div>` +
       (H.cnt.some(c => c > top) ? `<div class="note" style="left:${X(H.mid[H.cnt.findIndex(c => c > top)] + 1.5)}%;top:0">▲ ${Math.max(...H.cnt)}개 (축 잘림)</div>` : "");
     $("h1x").innerHTML = [70, 80, 90, 100, 110, 120, 130, 140].map(v => `<span style="left:${X(v)}%">${v}%</span>`).join("");
     $("h1t").innerHTML = `<table><thead><tr><th>달성률 구간</th><th class="num">지표 수</th><th class="num">쏠림이 없었다면</th></tr></thead><tbody>${H.mid.map((m, i) => H.cnt[i] || H.cf[i] > .5 ? `<tr><td>${Math.floor(m)}~${Math.floor(m) + 1}%</td><td class="num">${H.cnt[i]}</td><td class="num">${Math.max(0, H.cf[i]).toFixed(1)}</td></tr>` : "").join("")}</tbody></table>`;
     $("h1k").innerHTML = [[`${A2.b95_100} : ${A2.b100_105}`, "95~100% 대 100~105% 지표 수<br>(이항검정 p < 10<sup>−25</sup>)"],
-      [`${A2.excess_ratio.toFixed(2)}배`, `100~106% 실제/기대<br>(부트스트랩 95% 구간 ${A2.excess_ci[0]}~${A2.excess_ci[1]})`],
+      [`${A2.excess_ratio.toFixed(2)}배`, `100~106% 실제/기대(이웃 구간 기준)<br>(부트스트랩 95% 구간 ${A2.excess_ci[0]}~${A2.excess_ci[1]})`],
       [pct(A2.achieved, 1), `달성률 100% 이상 지표 비율<br>(${A2.n}개)`]].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
     const O = Object.entries(A2.by_org).sort((a, b) => b[1].n - a[1].n);
     $("h2").innerHTML = `<thead><tr><th>부처</th><th>지표</th><th>달성 비율</th><th>95~100%</th><th>100~105%</th><th>위/아래</th></tr></thead><tbody>` +
