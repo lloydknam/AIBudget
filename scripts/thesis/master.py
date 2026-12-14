@@ -1,4 +1,4 @@
-"""사회부처 6곳 2025 성과보고서 × 예산프리즘 설명자료 → 세부사업 단위 마스터 데이터"""
+"""사회부처 8곳 2025 성과보고서 × 예산프리즘 설명자료 → 세부사업 단위 마스터 데이터"""
 import pandas as pd, numpy as np, re, json, gzip, glob, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
@@ -7,7 +7,7 @@ from build_lab_delivery import tbl_after, kind_of, num, yn
 R = os.path.join(ROOT, 'data/lab/perf/social_2025')   # scripts/perf/parse_report.py 출력
 OUT = os.path.join(ROOT, 'data/lab/thesis')
 os.makedirs(OUT, exist_ok=True)
-SOC = ['보건복지부', '고용노동부', '교육부', '성평등가족부', '국가보훈부', '질병관리청']
+SOC = ['보건복지부', '고용노동부', '교육부', '성평등가족부', '국가보훈부', '질병관리청', '문화체육관광부', '기후에너지환경부']
 key = lambda x: re.sub(r'[^가-힣A-Za-z0-9]', '', str(x))
 org = lambda s: s.str.replace(r'\s', '', regex=True)
 
