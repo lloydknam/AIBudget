@@ -147,6 +147,10 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .blead{font-size:16px;line-height:1.75;margin:4px 4px 14px}.blead .g{color:var(--gold)}
 /* 휴대폰: 요약 문장 글자 15% 줄이고 줄간격도 좁힘 */
 @media (max-width:640px){.blead{font-size:13.6px;line-height:1.4}}
+/* 필터 결과 요약: 골든 박스 (부처/기관 선택 아래) */
+.gbox{margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(230,211,163,.18),rgba(201,168,103,.06));font-size:14.5px;line-height:1.5;color:var(--ink);word-break:keep-all}
+.gbox .g{color:var(--gold)}
+@media (max-width:640px){.gbox{font-size:13.6px;line-height:1.4;padding:10px 12px}}
 @media (min-width:641px){.blead.sticky{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 0 14px;padding:10px 4px;border-bottom:1px solid var(--line)}}
 .chips button:focus-visible,.bmode button:focus-visible,.bbiz button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bn>.chips{margin:0 0 14px}
@@ -1301,7 +1305,7 @@ function model() {
     ${pids.size ? `이 가운데 예산 사업과 연결된 ${pids.size}개 사업의 ${CUR} ${CUR_LBL} 합계는 <b>${sum >= 10000 ? jo(sum) : won(sum) + "억"}</b>입니다.` : ""}`;
   const fieldBody = `${fieldHTML ? '<div class="sub bsub">칩 숫자는 조건에 맞는 지원 건수</div>' : ""}${fieldHTML}`;
   const listInner = `<h2 class="bh">${ic("clock")}지금 받을 수 있는 것 <b class="bcnt">${nowF.length.toLocaleString()}<small>건</small></b><span class="sub">조회 많은 순</span></h2>
-    ${person ? "" : orgHTML}
+    ${person ? "" : orgHTML + `<div class="gbox" id="bLead">${leadInner}</div>`}
     ${nowF.length ? `<div class="bgrid2">${nowF.slice(0, BS.n).map(r => bnRow(r)).join("")}</div>` : "<div class='sub'>조건에 맞는 지원이 없습니다. 상황이나 가구 선택을 줄여 보세요.</div>"}
     ${nowF.length > BS.n ? `<button class="go" id="bMore" style="margin-top:12px">더 보기</button>` : ""}`;
   const soonInner = person && soonF.length ? `<h2 class="bh">${ic("soon")}곧 열리는 것 <span class="sub">나이 조건이 15년 안에 맞는 ${soonF.length}건${BS.org ? " · " + esc(BS.org) : ""} · 현재 제도 기준</span></h2>
@@ -1402,7 +1406,6 @@ function drawBenefit() {
   const m = model(), person = m.person;
   view(`
   <div class="bn">
-  <div class="blead${person ? " sticky" : ""}" id="bLead">${m.leadInner}</div>
   <div class="card${person ? " pfilter" : ""}">
     <h2>${person ? "나에게 맞는 정부 혜택" : "사업 단계에서 찾는 지원"}</h2>
     <div class="sub bdesc">${person ? "나이·가구 조건을 고르면 받을 수 있는 혜택을 보여줍니다." : "사업 단계·업종을 고르면 해당 지원을 모아 보여줍니다."} 선택 정보는 저장되지 않습니다.</div>
@@ -1428,6 +1431,7 @@ function drawBenefit() {
     <div class="fsec"><div class="fhd">5. 상황</div><div class="fbody"><div class="sub bsub">해당하는 것만 · 복수 선택</div>${SIT_GROUPS.map(([g, codes], i) => `<div class="blab">${g}</div>${chipRow("bSit" + i, B_SIT.filter(([k]) => codes.includes(k)), k => BS.sit.has(k), g)}`).join("")}</div></div>
     <div class="fsec"><div class="fhd">6. 분야</div><div class="fbody" id="bFieldBody">${m.fieldBody}</div></div>
     <div class="fsec"><div class="fhd">7. 부처/기관</div><div class="fbody" id="bOrgBody">${m.orgHTML}</div></div>
+    <div class="gbox" id="bLead">${m.leadInner}</div>
     ` : `
     <div class="bgrid bbiz" id="bBiz">${B_BIZ.map(([k, t, i]) => `<button class="${BS.biz === k ? "on" : ""}" data-k="${k}">${ic(i)}<span>${t}</span></button>`).join("")}</div>
     <div class="blab">업종</div>${chipRow("bInd", B_IND, k => k === BS.ind)}
