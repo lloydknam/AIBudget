@@ -26,7 +26,7 @@ h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
 .card .sub{color:var(--sub);font-size:13px;line-height:1.55;margin:0 0 12px}
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
 .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
-.kpi b{display:block;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em}
 .kpi span{color:var(--sub);font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
 @media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}}
 .legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:13px;color:var(--ink2)}
@@ -112,7 +112,8 @@ footer .lab-note{color:#fff;font-size:11px}
 @media (max-width:720px){.rq{grid-template-columns:1fr}}
 /* 히스토그램 */
 .hist{position:relative;height:230px;margin:8px 0 0 34px;border-left:1px solid var(--axis);border-bottom:1px solid var(--axis)}
-.hist .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:1px}
+.hist .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px}
+@media (max-width:640px){.hist .bars{gap:1px}}
 .hist .bars div{flex:1 1 0;min-width:0;border-radius:2px 2px 0 0;cursor:default}
 .hist .bars div:hover{filter:brightness(1.25)}
 .hist .gl{position:absolute;left:0;right:0;border-top:1px solid var(--grid)}
@@ -134,14 +135,77 @@ footer .lab-note{color:#fff;font-size:11px}
 .dleg .g{width:180px;height:10px;border-radius:3px}
 .kv{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
 .kv div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.kv b{display:block;font-size:21px;font-variant-numeric:tabular-nums}
+.kv b{display:block;font-size:21px}
 .kv span{font-size:12.5px;color:var(--sub);line-height:1.45;display:block}
 @media (max-width:640px){.kv{grid-template-columns:1fr}}
 td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--ink2);white-space:nowrap}
 .reg td:first-child{white-space:nowrap}
 .k7{grid-template-columns:96px 1fr 120px!important}
 @media (max-width:640px){.k7{grid-template-columns:70px 1fr 84px!important}.k7 .lb{font-size:12.5px}}
-.rate-lo{color:#f4a37a}.rate-near{color:#7fb8e6;font-weight:700}
+.rate-lo{color:#f4a37a}
+.kv4{grid-template-columns:repeat(4,1fr)}@media (max-width:640px){.kv4{grid-template-columns:repeat(2,1fr)}}
+h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
+/* 효과 크기(포리스트) */
+.fp{display:grid;grid-template-columns:230px 1fr 132px;align-items:center;column-gap:10px}
+.fp .g{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--sub);margin:10px 0 2px;letter-spacing:.02em}
+.fp .lb{font-size:13px;color:var(--ink2);text-align:right;line-height:1.3}
+.fp .tr{position:relative;height:28px}
+.fp .tr .gl{position:absolute;top:0;bottom:0;border-left:1px solid var(--grid)}
+.fp .tr .z{position:absolute;top:0;bottom:0;border-left:1px solid #8a909c}
+.fp .tr .ci{position:absolute;top:50%;height:2px;background:var(--t1);transform:translateY(-50%)}
+.fp .tr .pt{position:absolute;top:50%;width:11px;height:11px;border-radius:50%;margin:-5.5px 0 0 -5.5px;background:var(--t1);box-shadow:0 0 0 2px var(--card);cursor:default}
+.fp .tr .pt.o{background:var(--card);border:2px solid var(--t1)}
+.fp .tr .ar{position:absolute;top:50%;font-size:11px;color:var(--t1);transform:translateY(-55%)}
+.fp .vv{font-size:12.5px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fp .vv.s{color:var(--ink);font-weight:700}
+.fpx{position:relative;height:18px;margin:2px 142px 0 240px}
+.fpx span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--sub)}
+@media (max-width:640px){.fp{grid-template-columns:1fr 92px}.fp .lb{grid-column:1/-1;text-align:left;margin-top:4px}.fpx{margin:2px 102px 0 0}.fp .vv{font-size:11.5px}}
+/* 작은 그림 여러 개 */
+.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 16px;margin-top:6px}
+@media (max-width:640px){.sm{grid-template-columns:repeat(2,1fr)}}
+.sm .t{font-size:13px;color:var(--ink2);margin-bottom:4px}.sm .t span{color:var(--sub);font-size:12px}
+.mh{position:relative;height:86px;border-bottom:1px solid var(--axis)}
+.mh .bars{position:absolute;inset:0;display:flex;align-items:flex-end;gap:2px}
+.mh .bars div{flex:1 1 0;border-radius:2px 2px 0 0;min-width:0;cursor:default}
+.mh .ref{position:absolute;top:0;bottom:0;border-left:1px dashed #cfd4dc}
+.mh .mx{position:absolute;left:0;top:-2px;font-size:11px;color:var(--sub)}
+.mhx{position:relative;height:16px}.mhx span{position:absolute;transform:translateX(-50%);font-size:11px;color:var(--sub);top:2px}
+/* 산점도 */
+.sc{position:relative;height:300px;margin:8px 8px 0 44px;border-left:1px solid var(--axis);border-bottom:1px solid var(--axis)}
+.sc .gl{position:absolute;left:0;right:0;border-top:1px solid var(--grid)}
+.sc .gl span{position:absolute;left:-42px;top:-8px;width:38px;text-align:right;font-size:11.5px;color:var(--sub)}
+.sc .gv{position:absolute;top:0;bottom:0;border-left:1px solid var(--grid)}
+.sc .ref{position:absolute;border-color:#8a909c}
+.sc .d{position:absolute;width:9px;height:9px;border-radius:50%;margin:-4.5px 0 0 -4.5px;background:var(--t1);box-shadow:0 0 0 2px var(--card);cursor:default;opacity:.85}
+.sc .d:hover{opacity:1;transform:scale(1.35)}
+.sc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sc .lab{position:absolute;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.scx{position:relative;height:20px;margin:0 8px 0 44px}.scx span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--sub);top:4px;white-space:nowrap}
+.axt{font-size:11.5px;color:var(--sub);text-align:center;margin:2px 0 0 44px}
+/* 덤벨 */
+.db{display:grid;grid-template-columns:220px 1fr 64px;align-items:center;column-gap:10px}
+.db .g{grid-column:1/-1;font-size:12px;font-weight:700;color:var(--sub);margin:12px 0 2px}
+.db .lb{font-size:12.5px;color:var(--ink2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.db .tr{position:relative;height:20px}
+.db .tr .gl{position:absolute;top:0;bottom:0;border-left:1px solid var(--grid)}
+.db .tr .z{position:absolute;top:0;bottom:0;border-left:1px solid #8a909c}
+.db .tr .ln{position:absolute;top:50%;height:2px;background:var(--t1);transform:translateY(-50%)}
+.db .tr .tg{position:absolute;top:50%;width:10px;height:10px;border-radius:50%;margin:-5px 0 0 -5px;background:var(--t1);box-shadow:0 0 0 2px var(--card);cursor:default}
+.db .tr .ac{position:absolute;top:50%;width:9px;height:9px;margin:-4.5px 0 0 -4.5px;background:var(--t2);transform:rotate(45deg);box-shadow:0 0 0 2px var(--card);cursor:default}
+.db .vv{font-size:12px;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+.dbx{position:relative;height:18px;margin:2px 74px 0 230px}.dbx span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--sub)}
+@media (max-width:640px){.db{grid-template-columns:96px 1fr 44px}.dbx{margin:2px 54px 0 106px}.db .lb{font-size:11.5px}}
+.legend i.dia{transform:rotate(45deg);width:9px;height:9px;border-radius:0}
+/* 순위 막대 */
+.rk{display:grid;grid-template-columns:170px 1fr 92px;align-items:center;column-gap:10px;row-gap:5px}
+.rk .lb{font-size:13px;color:var(--ink2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rk .bw{position:relative;height:16px}
+.rk .bw div{height:100%;background:var(--t1);border-radius:0 4px 4px 0;cursor:default}
+.rk .bw em{position:absolute;top:50%;transform:translateY(-50%);font-style:normal;font-size:11.5px;color:var(--ink2);margin-left:6px;font-variant-numeric:tabular-nums}
+.rk .vv{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.rk .hd{font-size:11.5px;color:var(--sub)}
+@media (max-width:640px){.rk{grid-template-columns:110px 1fr 56px}.rk .lb{font-size:12px}}.rate-near{color:#7fb8e6;font-weight:700}
 </style>
 </head>
 <body>
@@ -173,12 +237,25 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <ul class="find" id="finds">
       <li><b>달성률은 100% 바로 위에 몰린다.</b> 실적이 숫자로 적힌 보조사업 성과지표 378개 중 95~100%는 27개, 100~105%는 169개입니다. 매끈한 분포라면 기대되는 수의 약 5.6배가 100~106% 구간에 있고, 6개 부처 모두 같은 모양입니다. 목표를 '딱 넘길 만큼' 잡거나 보고하는 행태와 맞는 결과입니다.</li>
       <li><b>목표는 실적을 따라가지만 비대칭은 없다.</b> 전년에 목표를 넘으면 다음 목표가 오르고, 못 미치면 내려가는 정도가 비슷합니다(초과분 반영 0.66, 미달분 0.62). 다만 전년 실적이 목표를 넘은 경우의 45%는 새 목표를 전년 실적보다 낮게 잡았습니다.</li>
-      <li><b>예산은 성과가 아니라 집행을 본다.</b> 2027 정부안 증감은 성과지표 달성 여부와 관계가 없고, 2025 집행률과만 약하게 함께 움직입니다. 집행률과 달성률의 상관도 사실상 0입니다. 오히려 불용이 많이 난 사업일수록 달성률이 약간 높게 보고됩니다(탐색 결과).</li>
+      <li><b>예산은 성과가 아니라 집행을 본다.</b> 2027 정부안 증감은 성과지표 달성 여부와 관계가 없고, 2025 집행률과만 약하게 함께 움직입니다. 집행률과 달성률의 상관도 사실상 0입니다. 오히려 불용이 많이 난 사업일수록 달성률이 약간 높게 보고되고(ρ = 0.27), 불용 0% 사업을 빼도 그대로입니다(탐색 결과).</li>
       <li><b>집행률은 집행구조를 반영한다.</b> 지자체·민간·출연기관으로 넘기는 사업은 돈을 넘기는 순간 '집행'으로 잡혀, 7월말 집행률이 직접 집행보다 20~32%p 높습니다.</li>
-      <li><b>지표 선택은 집행구조와 무관하다.</b> 간접 집행 사업일수록 산출·만족도 지표를 쓸 것이라는 가설은 지지되지 않았습니다.</li>
+      <li><b>지표 선택은 집행구조보다 부처를 따른다.</b> 간접 집행 사업일수록 산출·만족도 지표를 쓸 것이라는 가설은 지지되지 않았습니다(집행유형×지표 성격 p = 0.22). 대신 부처마다 지표 구성이 유의하게 다릅니다(p = 0.011).</li>
+      <li><b>목표 하향이 '달성'을 만든 경우가 있다.</b> 연중 목표를 내린 지표 14개 중 4개는 실적이 원래 목표에 못 미쳤지만 내린 목표로는 달성입니다.</li>
+      <li><b>허브 기관을 거쳐도 보고 행태는 같다.</b> 사업 10개 이상을 맡는 공공기관 27곳을 거치는 사업의 지표도 달성 비율과 100% 쏠림이 다르지 않습니다.</li>
       <li><b>결과·과정 지표는 덜 달성된다.</b> 산출지표와 비교한 달성 오즈가 과정지표 0.22배(p = 0.016), 결과지표 0.42배(p = 0.055)입니다. 만족도 지표는 96%가 달성됩니다. 부처에게는 결과보다 산출·만족도 지표를 고를 유인이 있을 수 있습니다.</li>
     </ul>
     <p class="sub" style="margin:10px 0 0">모두 한 해(2025회계연도) 자료의 기술·상관 분석이며 인과를 뜻하지 않습니다.</p>
+  </section>
+
+  <section class="card">
+    <h2>한눈에 보는 효과 크기</h2>
+    <p class="sub">지금까지 돌린 회귀의 핵심 계수와 95% 신뢰구간입니다. 채운 점은 95% 수준에서 기준선(오즈비 1, 효과 0)과 다르고, 빈 점은 구간이 기준선을 지납니다. 두 그림은 단위가 달라 눈금을 따로 씁니다.</p>
+    <div class="legend"><span><i style="background:var(--t1);border-radius:50%"></i>유의(p &lt; 0.05)</span><span><i class="ol" style="color:var(--t1);border-radius:50%"></i>유의하지 않음</span></div>
+    <h3 class="h3s">달성과 지표 선택 · 로짓 오즈비(로그 눈금)</h3>
+    <div class="fp" id="fp1"></div><div class="fpx" id="fp1x"></div>
+    <h3 class="h3s">2027 정부안 증감 · %</h3>
+    <div class="fp" id="fp2"></div><div class="fpx" id="fp2x"></div>
+    <details class="tbl"><summary>표로 보기</summary><div style="overflow-x:auto" id="fpt"></div></details>
   </section>
 
   <div class="sec">결과 1 · 어떻게 보고하나</div>
@@ -188,10 +265,14 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <div class="legend"><span><i style="background:#5b6472"></i>지표 수</span><span><i style="background:var(--t1)"></i>쏠림 구간 97~106%</span><span><i style="background:none;border-top:2px dashed #e6e9ef;border-radius:0;height:0;width:16px"></i>쏠림이 없었다면</span></div>
     <p class="unit">지표 수</p>
     <div class="hist" id="h1"></div><div class="hx" id="h1x"></div>
+    <details class="tbl"><summary>표로 보기</summary><div style="overflow-x:auto" id="h1t"></div></details>
     <div class="kv" id="h1k"></div>
     <h2 style="margin-top:14px;font-size:15.5px">부처별로 보면</h2>
     <p class="sub">100% 바로 아래(95~100%)와 바로 위(100~105%)의 지표 수. 부처마다 위쪽이 3~12배 많습니다.</p>
     <div style="overflow-x:auto"><table class="reg" id="h2"></table></div>
+    <h3 class="h3s">부처별 분포</h3>
+    <p class="sub">80~130%를 2%p 구간으로 나눴습니다. 파란 막대가 100~106%, 점선이 100%입니다. 부처마다 지표 수가 달라 세로 눈금은 따로 잡았고, 왼쪽 위 숫자가 그 부처의 최대 막대 높이입니다.</p>
+    <div class="sm" id="h3"></div>
   </section>
 
   <div class="sec">결과 2 · 목표는 어떻게 정해지나</div>
@@ -199,9 +280,17 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <h2>목표는 전년 실적을 따라 움직인다</h2>
     <p class="sub">본문 성과지표(2022~2025) 가운데 목표와 실적이 연속으로 있는 지표의 해마다 목표 변화를 전년 '실적−목표' 차이로 회귀했습니다(연도·부처 고정효과).</p>
     <div class="kv" id="g1"></div>
+    <h3 class="h3s">전년 실적과 다음 해 목표 변화</h3>
+    <p class="sub">점 하나가 지표 하나의 한 해입니다. 가로는 전년 실적이 전년 목표의 몇 %였는지, 세로는 다음 해 목표가 얼마나 바뀌었는지(로그 눈금, % 표기)입니다. 주황 실선은 회귀 기울기(0 왼쪽 0.62, 오른쪽 0.66)를 원점에 맞춰 그린 것이고, 회색 점선은 실적 차이를 그대로 목표에 반영하는 경우(기울기 1)입니다.</p>
+    <div class="legend"><span><i style="background:var(--t1);border-radius:50%"></i>지표·연도</span><span><i style="background:none;border-top:2px solid var(--t2);border-radius:0;height:0;width:16px"></i>추정 기울기</span><span><i style="background:none;border-top:2px dashed #8a909c;border-radius:0;height:0;width:16px"></i>그대로 반영(기울기 1)</span></div>
+    <div class="sc" id="g3"></div><div class="scx" id="g3x"></div><p class="axt">전년 실적 ÷ 전년 목표</p>
     <h2 style="margin-top:14px;font-size:15.5px">연중 목표 수정과 달성</h2>
     <p class="sub">성과보고서 별첨 「목표치 변경 내역」을 보조사업 지표에 붙였습니다. 목표를 내린 지표가 더 잘 달성되지는 않았습니다(로짓, 부처 고정효과, 모두 p &gt; 0.1). 하향 사유는 대부분 실적 반영, 오기·불일치·신규 지표, 예산·대상 변화였습니다.</p>
     <div style="overflow-x:auto"><table class="reg" id="g2"></table></div>
+    <h3 class="h3s">목표를 바꾼 지표 45개: 원래 목표를 100으로 놓으면</h3>
+    <p class="sub" id="g4s">선은 원래 목표(100)에서 바뀐 목표까지, 마름모는 실적입니다. 하향 지표 가운데 실적이 원래 목표에는 못 미쳤지만 내린 목표로는 '달성'이 된 지표가 있습니다. 값이 낮을수록 좋은 지표(대기 시간 등)는 방향이 반대입니다.</p>
+    <div class="legend"><span><i style="background:var(--t1);border-radius:50%"></i>바뀐 목표</span><span><i class="dia" style="background:var(--t2)"></i>실적</span><span><i style="background:none;border-left:1px solid #8a909c;border-radius:0;width:1px"></i>원래 목표 = 100</span></div>
+    <div class="db" id="g4"></div><div class="dbx" id="g4x"></div>
   </section>
 
   <div class="sec">결과 3 · 무엇이 예산으로 이어지나</div>
@@ -211,9 +300,14 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <div style="overflow-x:auto"><table class="reg" id="b1"></table></div>
     <p class="sub" style="margin-top:10px">집행률 계수 0.71은 2025 집행률이 10%p 높으면 2027 증감이 약 7% 크다는 뜻입니다. 성과지표가 있는 사업으로 좁히면 표본이 줄어 유의성이 사라집니다. 성과 변수(미달 지표 유무, 평균 달성률)는 어느 모형에서도 유의하지 않습니다.</p>
     <h2 style="margin-top:16px;font-size:15.5px">변수 사이의 순위상관</h2>
-    <p class="sub">세부사업 단위 스피어만 상관입니다. 굵은 값은 p &lt; 0.05. 칸에 손을 올리면 사업 수와 p값이 보입니다. 성과(평균 달성률)는 집행률·2027 증감과 상관이 없습니다(|ρ| &lt; 0.06). 눈에 띄는 것은 2025 불용률과의 양의 상관(ρ = 0.27, 116개)입니다. 돈을 다 못 쓴 사업도 목표는 달성했다고 보고한다는 뜻일 수 있지만, 36쌍을 한꺼번에 본 탐색 결과라 우연일 가능성도 있습니다.</p>
+    <p class="sub">세부사업 단위 스피어만 상관입니다. 같은 값이 두 번 나오지 않게 아래쪽 절반만 그렸고, 숫자는 p &lt; 0.05인 칸에만 적었습니다. 칸에 손을 올리면 ρ, p값, 사업 수가 보입니다. 성과(평균 달성률)는 집행률·2027 증감과 상관이 없습니다(|ρ| &lt; 0.06). 눈에 띄는 것은 2025 불용률과의 양의 상관(ρ = 0.27, 116개)입니다. 돈을 다 못 쓴 사업도 목표는 달성했다고 보고한다는 뜻일 수 있지만, 36쌍을 한꺼번에 본 탐색 결과라 우연일 가능성도 있습니다.</p>
     <div style="overflow-x:auto"><div class="corr" id="b2"></div></div>
-    <div class="dleg"><span>−1</span><div class="g" style="background:linear-gradient(90deg,var(--t2),#1a1f28,var(--t1))"></div><span>+1</span></div>
+    <div class="dleg"><span>−0.8 이하</span><div class="g" style="background:linear-gradient(90deg,#eb6263,#383838,#338ced)"></div><span>+0.8 이상</span><span style="margin-left:8px">숫자는 p &lt; 0.05인 칸만</span></div>
+    <details class="tbl"><summary>표로 보기</summary><div style="overflow-x:auto" id="b2t"></div></details>
+    <h3 class="h3s">불용률과 평균 달성률: 몇 개 사업이 끌고 간 것인가</h3>
+    <p class="sub" id="b3s"></p>
+    <div class="sc" id="b3"></div><div class="scx" id="b3x"></div><p class="axt">2025 불용률(예산현액 대비, 제곱근 눈금)</p>
+    <div class="kv kv4" id="b3k"></div>
   </section>
 
   <div class="sec">결과 4 · 누가 집행하고 무엇을 재나</div>
@@ -222,7 +316,7 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <p class="sub">세부사업 비목 금액을 집행 경로별로 묶어 합친 비중입니다. 기준은 2027 정부안(없으면 2026 예산), 인건비·기본경비 사업도 포함합니다. 막대에 손가락이나 마우스를 올리면 금액이 보입니다.</p>
     <div class="legend" id="lg1"></div>
     <div id="c1"></div>
-    <details class="tbl"><summary>표로 보기</summary><div id="c1t"></div></details>
+    <details class="tbl"><summary>표로 보기</summary><div style="overflow-x:auto" id="c1t"></div></details>
   </section>
 
   <section class="card">
@@ -237,6 +331,7 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <p class="sub">이전형 사업의 '집행'은 지자체·민간·출연기관에 돈을 넘긴 시점입니다. 최종 수혜자에게 쓰였는지는 이 숫자에 담기지 않습니다. 아래는 전 부처 세부사업의 2026년 7월말 집행률(예산현액 대비) 중앙값입니다.</p>
     <div class="legend"><span><i style="background:#e6e9ef;border-radius:50%"></i>사회부처 6곳</span><span><i class="ol" style="color:#9aa1ad;border-radius:50%"></i>그 외 부처</span></div>
     <div id="c5"></div><div class="daxis" id="c5x"></div>
+    <details class="tbl"><summary>표로 보기</summary><div id="c5t"></div></details>
     <h2 style="margin-top:16px;font-size:15.5px">직접 집행 사업과의 차이 (회귀)</h2>
     <p class="sub">집행유형 + log(2025 예산현액) + 신규사업 여부 + 소관 고정효과, 소관 단위 군집 표준오차. 값은 직접 집행 대비 %p(± 95% 구간), 굵은 값은 0과 다름.</p>
     <div style="overflow-x:auto"><table class="reg" id="c6"></table></div>
@@ -250,6 +345,19 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <p class="sub">달성 비율과, 그 가운데 100~105%에 걸친 지표 비율입니다. 오른쪽 값은 집행유형·규모·부처를 통제한 로짓의 달성 오즈비(산출 = 1)입니다.</p>
     <div class="legend"><span><i style="background:var(--t1)"></i>달성(100% 이상) 비율</span><span><i class="ol" style="color:var(--t1)"></i>100~105% 비율</span></div>
     <div id="c7"></div>
+    <h3 class="h3s">지표 구성을 가르는 것은 집행구조인가, 부처인가</h3>
+    <p class="sub">부처별 지표 성격 구성입니다. 집행유형과 지표 성격의 연관은 약하고 유의하지 않지만, 부처와 지표 성격은 유의하게 연관됩니다. 정책수단론 가설 대신 '부처 관행'을 다음 연구 질문으로 삼을 근거입니다.</p>
+    <div class="legend" id="c8l"></div>
+    <div id="c8"></div>
+    <div class="kv" id="c8k" style="grid-template-columns:repeat(2,1fr)"></div>
+  </section>
+
+  <section class="card">
+    <h2>누가 맡아 집행하나: 사업–시행주체 연결망</h2>
+    <p class="sub" id="n1s"></p>
+    <div class="rk" id="n1"></div>
+    <div class="kv" id="n1k"></div>
+    <p class="sub" style="margin:8px 0 0">허브 = 사회부처 세부사업 10개 이상을 맡는 기관(부처 직접 수행과 지방자치단체 일반 표기는 제외). 로짓은 지표 성격·규모·부처를 통제했습니다. 옵시디언 볼트로 같은 연결망을 노트 그래프로 열어 볼 수 있습니다.</p>
   </section>
 
   <section class="card">
@@ -291,7 +399,7 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
       <li><b>2장 측정의 행태</b>: 100% 쏠림과 목표 설정(결과 1·2)</li>
       <li><b>3장 측정의 환류</b>: 예산이 보는 정보와 보지 않는 정보(결과 3), 집행률이라는 지표의 구조적 편향(결과 4)</li>
     </ul>
-    <p style="margin:8px 0 4px">정책수단론의 핵심 가설(간접 집행 → 산출·만족도 지표)은 이 표본에서 기각되었으므로, 지표 선택을 설명하는 다른 변수(부처 관행, 측정 가능성, 사업 연령)를 찾는 것이 새 연구 질문이 됩니다.</p>
+    <p style="margin:8px 0 4px">정책수단론의 핵심 가설(간접 집행 → 산출·만족도 지표)은 이 표본에서 기각되었고, 지표 구성은 부처에 따라 달랐습니다(카이제곱 p = 0.011, 크라메르 V 0.16). 부처 관행(조직 문화, 평가 대응 방식)이 지표 선택을 설명하는지가 새 연구 질문이 됩니다. 시행주체 연결망(허브 기관)은 보고 행태와 관련이 없었습니다.</p>
     <p style="margin:12px 0 2px"><b>한계</b></p>
     <ul>
       <li>한 해(2025회계연도), 6개 부처. 문화체육관광부와 기후에너지환경부는 아직 붙이지 않았습니다.</li>
@@ -314,11 +422,12 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
     <ul>
       <li><b>자료</b>: 열린재정 공개 2025회계연도 성과보고서(HWPX) 6개 부처를 <code>scripts/perf/parse_report.py</code>로 읽고, 2027년 예산안 세부사업 설명자료(비목별 내역)에 (부처, 세부사업명)으로 붙였습니다. 공개 자료만 썼습니다.</li>
       <li><b>정합성</b>: 두 자료에 모두 있는 사업 652개의 2025 결산액은 92.8%가 1% 안에서 일치합니다(순위상관 0.98). 어긋나는 사업은 대부분 사업 범위가 다른 경우입니다.</li>
-      <li><b>파싱 검증</b>: 보고서 집행률은 결산÷현액과 2,349행 중 99.7%, 보조사업 달성률은 실적÷목표와 297개 중 99%가 맞습니다.</li>
+      <li><b>파싱 검증</b>: 보고서 집행률은 결산÷현액과 2,349행 중 99.7%, 보조사업 달성률은 실적÷목표와 297개 중 99%가 맞습니다. 분석에는 보고서에 적힌 달성률을 그대로 썼고, 계산값과 다른 5개 가운데 2개는 오기로 보입니다(예: 목표 91.0·실적 92.6인데 1,018%). 고치면 100~105% 구간이 오히려 늘어 결론은 바뀌지 않습니다.</li>
       <li><b>집행 경로</b>: 개인급여 = 310 보전금 + 320-03 연금지급금 + 320-04 보험금 + 320-06 구호및교정비 / 자치단체이전 = 330 / 민간보조·위탁 = 320-01·02·07·08 / 출연 = 350·360 / 기타 = 340 해외이전, 320-05 이차보전, 450·460·470 융자·출자·예치 / 직접 = 나머지(320-09 고용부담금 포함).</li>
       <li><b>민감도</b>: 실적이 숫자가 아닌 지표 26개를 '미달'로 넣으면 달성 비율은 81%, 결과지표 달성 오즈비는 0.38(p = 0.01)로 더 낮아집니다. 본문은 이들을 결측으로 뺀 보수적 값입니다.</li>
       <li><b>쏠림 추정</b>: 70~140% 1%p 구간 개수에 97~106%를 뺀 3차 다항식을 맞추고, 100~106% 실제와 기대의 비를 부트스트랩 500회로 구간 추정했습니다.</li>
-      <li><b>모형</b>: 톱니 OLS(연도·부처 고정효과, HC1), 목표 수정·지표 성격 로짓(부처 고정효과), 예산 증감 OLS(HC1), 집행률 OLS(소관 군집 표준오차), 비목 구성 k-평균(k = 5).</li>
+      <li><b>모형</b>: 톱니 OLS(연도·부처 고정효과, HC1), 목표 수정·지표 성격 로짓(부처 고정효과), 예산 증감 OLS(HC1), 집행률 OLS(소관 군집 표준오차), 비목 구성 k-평균(k = 5), 부처·집행유형×지표 성격 카이제곱(크라메르 V).</li>
+      <li><b>연결망</b>: 설명자료의 내역사업별 시행주체를 '/·,'로 나누고 지자체 표기는 '지방자치단체', 부처·직접수행은 '부처 직접'으로 묶어 사업–기관 이분 연결망을 만들었습니다. 허브는 사업 10개 이상을 맡는 기관입니다.</li>
       <li>재현: <code>scripts/perf/parse_report.py</code> → <code>scripts/thesis/master.py</code> → <code>scripts/thesis/analyses.py</code>(결과 <code>data/lab/thesis.json</code>), 집행률은 <code>scripts/build_lab_execution.py</code>.</li>
     </ul>
     <p class="sub" id="src" style="margin:8px 0 0"></p>
@@ -355,6 +464,7 @@ fetch("../data/lab/execution.json").then(r => r.json()).then(E => {
       <div class="pt b" style="left:${X(b)}" data-tip="<b>그 외 부처 · ${t}</b><br>7월말 집행률 중앙값 ${pct(b)}<br><span class='s'>사업 ${B[t].n.toLocaleString()}개</span>"></div>
       <div class="pt a" style="left:${X(a)}" data-tip="<b>사회부처 · ${t}</b><br>7월말 집행률 중앙값 ${pct(a)}<br><span class='s'>사업 ${A[t].n.toLocaleString()}개</span>"></div></div></div>`; }).join("");
   $("c5x").innerHTML = [.4, .6, .8, 1].map(v => `<span style="left:${X(v)}">${pct(v, 0)}</span>`).join("");
+  $("c5t").innerHTML = `<table><thead><tr><th>집행유형</th><th class="num">사회부처 중앙값</th><th class="num">사업 수</th><th class="num">그 외 부처 중앙값</th><th class="num">사업 수</th></tr></thead><tbody>${T.map(t => `<tr><td>${t}</td><td class="num">${pct(A[t].pace)}</td><td class="num">${A[t].n.toLocaleString()}</td><td class="num">${pct(B[t].pace)}</td><td class="num">${B[t].n.toLocaleString()}</td></tr>`).join("")}</tbody></table>`;
   const R = E.reg, cell = c => { const sig = Math.abs(c.b / c.se) > 1.96; return `<td class="${sig ? "sig" : "ns"}">${(c.b * 100 >= 0 ? "+" : "") + (c.b * 100).toFixed(1)}<span style="font-weight:400;color:var(--sub)"> ±${(c.se * 196).toFixed(1)}</span></td>`; };
   $("c6").innerHTML = `<thead><tr><th>집행유형</th><th>7월말 집행률<br>사회부처</th><th>7월말 집행률<br>전 부처</th><th>2025 불용률<br>사회부처</th><th>2025 불용률<br>전 부처</th></tr></thead><tbody>` +
     T.slice(1).map(t => `<tr><td>${t}</td>${cell(R.pace["사회부처"].coef[t])}${cell(R.pace["전 부처"].coef[t])}${cell(R.un["사회부처"].coef[t])}${cell(R.un["전 부처"].coef[t])}</tr>`).join("") +
@@ -385,6 +495,7 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
       `<div class="ref" style="left:${X(100)}%"><span>목표 100%</span></div>` +
       `<div class="note" style="left:${X(103.5)}%;top:${Y(70)}%">100~106%: 기대의 ${A2.excess_ratio.toFixed(1)}배</div>`;
     $("h1x").innerHTML = [70, 80, 90, 100, 110, 120, 130, 140].map(v => `<span style="left:${X(v)}%">${v}%</span>`).join("");
+    $("h1t").innerHTML = `<table><thead><tr><th>달성률 구간</th><th class="num">지표 수</th><th class="num">쏠림이 없었다면</th></tr></thead><tbody>${H.mid.map((m, i) => H.cnt[i] || H.cf[i] > .5 ? `<tr><td>${Math.floor(m)}~${Math.floor(m) + 1}%</td><td class="num">${H.cnt[i]}</td><td class="num">${Math.max(0, H.cf[i]).toFixed(1)}</td></tr>` : "").join("")}</tbody></table>`;
     $("h1k").innerHTML = [[`${A2.b95_100} : ${A2.b100_105}`, "95~100% 대 100~105% 지표 수<br>(이항검정 p < 10<sup>−25</sup>)"],
       [`${A2.excess_ratio.toFixed(2)}배`, `100~106% 실제/기대<br>(부트스트랩 95% 구간 ${A2.excess_ci[0]}~${A2.excess_ci[1]})`],
       [pct(A2.achieved, 1), `달성률 100% 이상 지표 비율<br>(${A2.n}개)`]].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
@@ -407,11 +518,14 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
       `<tr><td>2025 집행률</td>${ms.map(m => f(m, "exec25")).join("")}</tr><tr><td>미달 지표 있음</td>${ms.map(m => f(m, "miss")).join("")}</tr><tr><td>평균 달성률</td>${ms.map(m => f(m, "ach")).join("")}</tr>` +
       `<tr><td class="ns">사업 수 · R²</td>${ms.map(m => `<td class="ns">${A5[m].n} · ${A5[m].r2.toFixed(3)}</td>`).join("")}</tr></tbody>`;
     const C = S.A9, L = C.cols, n = L.length;
-    const shade = r => { const a = Math.min(1, Math.abs(r) / .8), b = [26, 31, 40], c = r >= 0 ? [51, 140, 237] : [231, 102, 36]; return `rgb(${b.map((v, i) => Math.round(v + (c[i] - v) * a)).join(",")})`; };
-    $("b2").style.gridTemplateColumns = `118px repeat(${n},1fr)`;
-    $("b2").innerHTML = `<div></div>` + L.map(l => `<div class="h">${esc(l)}</div>`).join("") + L.map((a, i) => `<div class="r">${esc(a)}</div>` + L.map((b, j) => {
-      if (i === j) return `<div class="c d"></div>`; const r = C.r[i][j], p = C.p[a][b], nn = C.n[a][b];
-      return `<div class="c${p != null && p < .05 ? " s" : ""}" style="background:${shade(r)}" data-tip="<b>${esc(a)} × ${esc(b)}</b><br>ρ = ${r.toFixed(3)}${p != null ? " · " + pv(p) : ""}<br><span class='s'>사업 ${nn}개</span>">${Math.abs(r) < .005 ? "0.00" : r.toFixed(2).replace("-", "−")}</div>`; }).join("")).join(""); }
+    const mix = (a, b, f) => `rgb(${a.map((v, i) => Math.round(v + (b[i] - v) * f)).join(",")})`;
+    const shade = r => mix([56, 56, 56], r >= 0 ? [51, 140, 237] : [235, 98, 99], Math.min(1, Math.abs(r) / .8));   // 회색 중점 #383838 → 파랑(+)/빨강(−)
+    $("b2").style.gridTemplateColumns = `118px repeat(${n - 1},1fr)`;
+    $("b2").innerHTML = `<div></div>` + L.slice(0, -1).map(l => `<div class="h">${esc(l)}</div>`).join("") + L.slice(1).map((a, ii) => { const i = ii + 1;
+      return `<div class="r">${esc(a)}</div>` + L.slice(0, -1).map((b, j) => {
+        if (j >= i) return `<div class="c d"></div>`; const r = C.r[i][j], p = C.p[a][b], nn = C.n[a][b], sig = p != null && p < .05;
+        return `<div class="c" tabindex="0" style="background:${shade(r)}" data-tip="<b>${esc(a)} × ${esc(b)}</b><br>ρ = ${r.toFixed(3)}${p != null ? " · " + pv(p) : ""}<br><span class='s'>사업 ${nn}개</span>">${sig ? r.toFixed(2).replace("-", "−") : ""}</div>`; }).join(""); }).join("");
+    $("b2t").innerHTML = `<table><thead><tr><th></th>${L.map(l => `<th class="num">${esc(l)}</th>`).join("")}</tr></thead><tbody>${L.map((a, i) => `<tr><td>${esc(a)}</td>${L.map((b, j) => i === j ? `<td class="num">·</td>` : `<td class="num"${C.p[a][b] != null && C.p[a][b] < .05 ? ' style="font-weight:700"' : ""}>${C.r[i][j].toFixed(2)}</td>`).join("")}</tr>`).join("")}</tbody></table><p class="sub" style="margin-top:6px">굵은 값은 p &lt; 0.05.</p>`; }
 
   // 결과4: 집행구조
   $("lg1").innerHTML = legend(T);
@@ -435,16 +549,91 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
   // 집행유형 × 지표성격 히트맵
   { const X6 = S.A6.crosstab, K = ["결과", "과정", "산출", "만족도"], tt = T.filter(t => X6[t]);
     const mx = Math.max(1, ...tt.flatMap(t => K.map(k => X6[t][k] || 0)));
-    const shade = v => { if (!v) return "#141a22"; const f = v / mx, c = (a, b) => Math.round(a + (b - a) * f); return `rgb(${c(42, 214)},${c(49, 219)},${c(60, 227)})`; };
+    const shade = v => { if (!v) return "#141a22"; const f = v / mx, lo = [14, 61, 126], hi = [132, 185, 243]; return `rgb(${lo.map((a, i) => Math.round(a + (hi[i] - a) * f)).join(",")})`; };   // 파랑 단색: 700(#0e3d7e) → 250(#84b9f3)
     $("c3").innerHTML = `<div class="heat" style="grid-template-columns:110px repeat(${K.length},1fr) 56px"><div></div>${K.map(k => `<div class="h">${k}</div>`).join("")}<div class="h">계</div>
       ${tt.map(t => { const tot = K.reduce((s, k) => s + (X6[t][k] || 0), 0); return `<div class="r"><span class="chip"><i style="background:${COL[t]}"></i>${t}</span></div>${K.map(k => { const v = X6[t][k] || 0;
-        return `<div class="c" style="background:${shade(v)};color:${v / mx > .45 ? "#0b0b0b" : "#fff"}" data-tip="<b>${t}</b> · ${k}<br>${v}개 지표 (행의 ${pct(v / tot, 0)})">${v || ""}</div>`; }).join("")}<div class="c" style="background:none;color:var(--ink2)">${tot}</div>`; }).join("")}</div>`;
+        return `<div class="c" style="background:${shade(v)};color:${v / mx > .55 ? "#0b0b0b" : "#fff"}" data-tip="<b>${t}</b> · ${k}<br>${v}개 지표 (행의 ${pct(v / tot, 0)})">${v || ""}</div>`; }).join("")}<div class="c" style="background:none;color:var(--ink2)">${tot}</div>`; }).join("")}</div>`;
     const A7 = S.A7, lg = A7.logit, key = k => `C(지표성격, Treatment("산출"))[T.${k}]`;
     $("c7").innerHTML = ["산출", "만족도", "결과", "과정"].map(k => { const v = A7.by_kind[k], c = lg[key(k)], orr = c ? Math.exp(c.b) : 1;
       return `<div class="prow k7"><div class="lb">${k} <span style="color:var(--sub);font-size:12px">${v.n}</span></div><div class="pbars">
         <div class="pb" style="width:${(v.ach * 66).toFixed(1)}%;background:var(--t1)" data-tip="<b>${k}</b><br>달성 ${pct(v.ach)} (지표 ${v.n}개)"><em>${pct(v.ach, 0)}</em></div>
         <div class="pb ol" style="width:${(v.near * 66).toFixed(1)}%;border-color:var(--t1)" data-tip="<b>${k}</b><br>100~105% ${pct(v.near)}"><em>${pct(v.near, 0)}</em></div></div>
         <div style="font-size:13px;color:${c && c.p < .05 ? "var(--ink)" : "var(--sub)"};font-weight:${c && c.p < .05 ? 700 : 400}">${c ? `오즈비 ${orr.toFixed(2)}<br><span style="font-weight:400;font-size:11.5px;color:var(--sub)">${pv(c.p)}</span>` : "기준(1)"}</div></div>`; }).join(""); }
+
+
+  // ---- 효과 크기 ----
+  { const E = S.A11, fpRow = (r, X, lo, hi, txt) => { const sig = r.p < .05, a = Math.max(lo, r.lo), b = Math.min(hi, r.hi);
+      return `<div class="lb">${esc(r.l)}</div><div class="tr">${GL}<div class="z" style="left:${X(Z)}%"></div><div class="ci" style="left:${X(a)}%;width:${X(b) - X(a)}%"></div>${r.lo < lo ? `<span class="ar" style="left:-2px">◂</span>` : ""}${r.hi > hi ? `<span class="ar" style="left:calc(100% - 6px)">▸</span>` : ""}<div class="pt${sig ? "" : " o"}" tabindex="0" style="left:${X(Math.min(hi, Math.max(lo, r.est)))}%" data-tip="<b>${esc(r.l)}</b><br>${txt(r)}<br><span class='s'>${pv(r.p)}</span>"></div></div><div class="vv${sig ? " s" : ""}">${txt(r)}</div>`; };
+    let GL, Z;
+    const L1 = v => (Math.log(v) - Math.log(.05)) / (Math.log(16) - Math.log(.05)) * 100, t1 = [.1, .25, .5, 1, 2, 4, 8];
+    GL = t1.map(v => `<div class="gl" style="left:${L1(v)}%"></div>`).join(""); Z = 1;
+    const or = r => `${r.est.toFixed(2)} (${r.lo.toFixed(2)}–${r.hi.toFixed(2)})`;
+    let g = ""; $("fp1").innerHTML = E.odds.map(r => { const h = r.g !== g ? `<div class="g">${esc(r.g)}</div>` : ""; g = r.g; return h + fpRow(r, L1, .05, 16, or); }).join("");
+    $("fp1x").innerHTML = t1.map(v => `<span style="left:${L1(v)}%">${v}</span>`).join("");
+    const L2 = v => (v + 15) / 40 * 100, t2 = [-10, 0, 10, 20];
+    GL = t2.map(v => `<div class="gl" style="left:${L2(v)}%"></div>`).join(""); Z = 0;
+    const pc = r => `${r.est >= 0 ? "+" : "−"}${Math.abs(r.est).toFixed(1)}% (${r.lo.toFixed(1)}~${r.hi.toFixed(1)})`;
+    $("fp2").innerHTML = E.budget.map(r => fpRow(r, L2, -15, 25, pc)).join("");
+    $("fp2x").innerHTML = t2.map(v => `<span style="left:${L2(v)}%">${v > 0 ? "+" : ""}${v}%</span>`).join("");
+    $("fpt").innerHTML = `<table><thead><tr><th>결과변수</th><th>변수</th><th class="num">추정치</th><th class="num">95% 구간</th><th class="num">p</th></tr></thead><tbody>${[...E.odds.map(r => [r, "오즈비"]), ...E.budget.map(r => [r, "%"])].map(([r, u]) => `<tr><td>${esc(r.g)}</td><td>${esc(r.l)}</td><td class="num">${r.est} ${u}</td><td class="num">${r.lo} ~ ${r.hi}</td><td class="num">${r.p}</td></tr>`).join("")}</tbody></table>`; }
+
+  // ---- 부처별 작은 히스토그램 ----
+  { const I = S.ind.filter(r => r.r != null), orgs = Object.entries(A2.by_org).sort((a, b) => b[1].n - a[1].n).map(x => x[0]);
+    const lo = 80, hi = 130, w = 2, nb = (hi - lo) / w, X = v => (v - lo) / (hi - lo) * 100;
+    $("h3").innerHTML = orgs.map(o => { const c = Array(nb).fill(0); I.filter(r => r.o === o && r.r >= lo && r.r < hi).forEach(r => c[Math.floor((r.r - lo) / w)]++);
+      const mx = Math.max(1, ...c), n = I.filter(r => r.o === o).length;
+      return `<div><div class="t">${o} <span>${n}개</span></div><div class="mh"><span class="mx">${mx}</span><div class="bars">${c.map((v, i) => { const a = lo + i * w, win = a >= 100 && a < 106;
+        return `<div style="height:${v / mx * 100}%;background:${win ? "var(--t1)" : "#5b6472"}" data-tip="<b>${o}</b> · ${a}~${a + w}%<br>지표 ${v}개"></div>`; }).join("")}</div><div class="ref" style="left:${X(100)}%"></div></div>
+        <div class="mhx">${[80, 100, 120].map(v => `<span style="left:${X(v)}%">${v}</span>`).join("")}</div></div>`; }).join(""); }
+
+  // ---- 톱니 산점도 ----
+  { const A = S.A13, R = .7, X = v => (v + R) / (2 * R) * 100, Y = v => (R - v) / (2 * R) * 100, cl = v => Math.max(-R, Math.min(R, v));
+    const tk = [-.5, -.25, 0, .25, .5], lab = v => Math.round(Math.exp(v) * 100) + "%", labd = v => { const q = Math.round((Math.exp(v) - 1) * 100); return (q > 0 ? "+" : q < 0 ? "−" : "") + Math.abs(q) + "%"; };
+    const out = A.pts.filter(([x, y]) => Math.abs(x) > R || Math.abs(y) > R).length;
+    $("g3").innerHTML = tk.map(v => `<div class="gl" style="top:${Y(v)}%"><span>${labd(v)}</span></div><div class="gv" style="left:${X(v)}%"></div>`).join("") +
+      `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="${X(-R)}" y1="${Y(-R)}" x2="${X(R)}" y2="${Y(R)}" stroke="#8a909c" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+        <polyline fill="none" stroke="#e76624" stroke-width="2.5" vector-effect="non-scaling-stroke" points="${X(-R)},${Y(-R * A.b_neg)} ${X(0)},${Y(0)} ${X(R)},${Y(R * A.b_pos)}"/></svg>` +
+      A.pts.map(([x, y, o]) => `<div class="d" style="left:${X(cl(x))}%;top:${Y(cl(y))}%" data-tip="<b>${o}</b><br>전년 실적 = 목표의 ${lab(x)}<br>다음 목표 ${labd(y)}"></div>`).join("") +
+      `<div class="lab" style="right:6px;top:${Y(R * A.b_pos) - 7}%">기울기 ${A.b_pos.toFixed(2)}</div><div class="lab" style="left:6px;top:${Y(-R * A.b_neg) + 2}%">기울기 ${A.b_neg.toFixed(2)}</div>`;
+    $("g3x").innerHTML = tk.map(v => `<span style="left:${X(v)}%">${lab(v)}</span>`).join("") + (out ? `<span style="left:auto;right:0;transform:none;top:-34px;font-size:11px">축 밖 ${out}개는 가장자리에</span>` : ""); }
+
+  // ---- 목표 수정 전→후 덤벨 ----
+  { const D14 = S.A14, lo = 50, hi = 160, X = v => (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * 100, tk = [60, 80, 100, 120, 140, 160];
+    const down = D14.filter(r => r.ch === "하향"), rescued = down.filter(r => r.ar < 100 && r.r >= 100).length;
+    $("g4s").innerHTML = `선은 원래 목표(100)에서 바뀐 목표까지, 마름모는 실적입니다. 하향 ${down.length}개 중 <b>${rescued}개</b>는 실적이 원래 목표에 못 미쳤지만 내린 목표로는 '달성'입니다. 값이 낮을수록 좋은 지표(대기 시간 등)는 방향이 반대입니다. ${hi}을 넘는 값은 오른쪽 끝에 놓았습니다.`;
+    const row = r => { const a = Math.min(100, r.tr), b = Math.max(100, r.tr);
+      return `<div class="lb" title="${esc(r.i)}">${esc(r.i)}</div><div class="tr">${tk.map(v => `<div class="gl" style="left:${X(v)}%"></div>`).join("")}<div class="z" style="left:${X(100)}%"></div>
+        <div class="ln" style="left:${X(a)}%;width:${X(b) - X(a)}%"></div><div class="tg" tabindex="0" style="left:${X(r.tr)}%" data-tip="<b>${esc(r.i)}</b><br>${esc(r.o)} · 목표 ${r.ch}<br>원래 목표 ${r.b} → ${r.t} (${r.tr})<br>실적 ${r.a} (${r.ar})${r.why ? `<br><span class='s'>${esc(r.why)}</span>` : ""}"></div>
+        <div class="ac" style="left:${X(r.ar)}%" data-tip="<b>실적</b> ${r.a} · 원래 목표 대비 ${r.ar}<br>바뀐 목표 대비 달성률 ${r.r}%"></div></div><div class="vv${r.r >= 100 && r.ar < 100 ? " rate-near" : ""}">${r.r.toFixed(0)}%</div>`; };
+    $("g4").innerHTML = `<div class="g">하향 ${down.length}개</div>` + down.map(row).join("") + `<div class="g">상향 ${D14.length - down.length}개</div>` + D14.filter(r => r.ch === "상향").map(row).join("");
+    $("g4x").innerHTML = tk.map(v => `<span style="left:${X(v)}%">${v}</span>`).join(""); }
+
+  // ---- 불용률 산점도 ----
+  { const A = S.A15, mxU = 60, X = u => Math.sqrt(Math.min(mxU, u) / mxU) * 100, ylo = 60, yhi = 200, Y = v => (yhi - Math.min(yhi, Math.max(ylo, v))) / (yhi - ylo) * 100;
+    $("b3s").innerHTML = `불용률이 있는 사업 ${A.n}개입니다. 순위상관 ρ = ${A.rho}(${pv(A.p)})이고, 불용률 0%인 사업을 빼도 ρ = ${A.rho_pos}(${pv(A.p_pos)})로 남습니다. 아래 구간별 중앙값을 보면 불용률 1% 이상 사업의 달성률(107~109%)이 1% 미만 사업(102% 안팎)보다 높습니다. 다만 구간 사이 차이는 크지 않고, 점 4개는 평균 달성률 200%(상한)에 걸려 있습니다.`;
+    $("b3").innerHTML = [80, 100, 120, 150, 200].map(v => `<div class="gl" style="top:${Y(v)}%"><span>${v}%</span></div>`).join("") + [1, 5, 10, 25, 50].map(u => `<div class="gv" style="left:${X(u)}%"></div>`).join("") +
+      `<div class="ref" style="left:0;right:0;top:${Y(100)}%;border-top:1px dashed #8a909c"></div>` +
+      A.pts.map(r => `<div class="d" style="left:${X(r.u)}%;top:${Y(r.a)}%" data-tip="<b>${esc(r.n)}</b><br>${esc(r.o)}<br>불용률 ${r.u}% · 평균 달성률 ${r.a}%<br><span class='s'>지표 ${r.k}개</span>"></div>`).join("");
+    $("b3x").innerHTML = [0, 1, 5, 10, 25, 50].map(u => `<span style="left:${X(u)}%">${u}%</span>`).join("");
+    $("b3k").innerHTML = A.bins.map(([b, n, md]) => `<div><b>${md}%</b><span>불용률 ${b} · 사업 ${n}개<br>평균 달성률 중앙값</span></div>`).join(""); }
+
+  // ---- 부처별 지표 성격 구성 ----
+  { const A = S.A12, K = ["결과", "과정", "산출", "만족도"], KC = {"결과": "var(--t1)", "과정": "var(--t2)", "산출": "var(--t3)", "만족도": "var(--t4)"}, KT = {"만족도": "#0b0b0b"};
+    $("c8l").innerHTML = K.map(k => `<span><i style="background:${KC[k]}"></i>${k}</span>`).join("");
+    const rows = Object.entries(A.by_org).map(([o, v]) => ({o, v, n: K.reduce((s, k) => s + (v[k] || 0), 0)})).sort((a, b) => b.n - a.n);
+    const tot = Object.fromEntries(K.map(k => [k, rows.reduce((s, r) => s + (r.v[k] || 0), 0)])); rows.push({o: "전체", v: tot, n: K.reduce((s, k) => s + tot[k], 0), all: true});
+    $("c8").innerHTML = rows.map(r => `<div class="srow${r.all ? " all" : ""}"><div class="lb">${r.o}</div><div class="sbar">${K.filter(k => r.v[k]).map(k => { const f = r.v[k] / r.n;
+      return `<div style="flex:${f} 1 0;background:${KC[k]};color:${KT[k] || "#fff"}" data-tip="<b>${r.o}</b><br>${k} ${r.v[k]}개 (${pct(f, 0)})">${f >= .12 ? pct(f, 0) : ""}</div>`; }).join("")}</div><div class="tot">${r.n}개</div></div>`).join("");
+    $("c8k").innerHTML = [[`V = ${A.cramer_v.toFixed(2)}`, `부처 × 지표 성격 (${Object.values(A.by_org).reduce((t, v) => t + Object.values(v).reduce((x, y) => x + y, 0), 0)}개)<br>χ²(${A.df}) = ${A.chi2}, ${pv(A.p)}`], [`V = ${A.type_cramer_v.toFixed(2)}`, `집행유형 × 지표 성격 (${A.type_n}개)<br>χ²(${A.type_df}) = ${A.type_chi2}, ${pv(A.type_p)}`]].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join(""); }
+
+  // ---- 시행주체 연결망 ----
+  { const A = S.A16, mx = A.top[0].k;
+    $("n1s").innerHTML = `설명자료의 내역사업별 시행주체로 사업 ${A.projects.toLocaleString()}개와 기관 ${A.nodes.toLocaleString()}곳을 이은 연결 ${A.edges.toLocaleString()}개입니다. '부처 직접'(${A.generic["부처 직접"]}개 사업)과 '지방자치단체'(${A.generic["지방자치단체"]}개)를 빼고, 가장 많은 사업을 맡는 기관 20곳입니다. 오른쪽은 그 기관이 맡은 사업 가운데 성과지표가 있는 사업의 평균 달성률입니다.`;
+    $("n1").innerHTML = `<div></div><div class="hd">맡은 세부사업 수</div><div class="hd">평균 달성률</div>` + A.top.map(t => `<div class="lb" title="${esc(t.n)}">${esc(t.n)}</div><div class="bw"><div style="width:${(t.k / mx * 85).toFixed(1)}%" data-tip="<b>${esc(t.n)}</b><br>세부사업 ${t.k}개<br><span class='s'>${t.orgs.map(esc).join(", ")}</span>"></div><em style="left:${(t.k / mx * 85).toFixed(1)}%">${t.k}</em></div><div class="vv">${t.ach == null ? "지표 없음" : t.ach + "%"}</div>`).join("");
+    const h0 = A.by_hub.find(r => r.hub === 0), h1 = A.by_hub.find(r => r.hub === 1), la = A.logit_ach.hub, ln = A.logit_near.hub;
+    $("n1k").innerHTML = [[`${pct(h1.ach, 0)} · ${pct(h0.ach, 0)}`, `달성 비율: 허브 경유 ${h1.n}개 · 그 외 ${h0.n}개<br>(로짓 오즈비 ${Math.exp(la.b).toFixed(2)}, ${pv(la.p)})`],
+      [`${pct(h1.near, 0)} · ${pct(h0.near, 0)}`, `100~105% 비율: 허브 경유 · 그 외<br>(로짓 오즈비 ${Math.exp(ln.b).toFixed(2)}, ${pv(ln.p)})`],
+      [`${A.hubs}곳`, `허브 기관(사업 ${A.hub_cut}개 이상)<br>지표의 ${pct(A.hub_share, 0)}가 허브 경유 사업`]].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join(""); }
 
   // 성과지표 찾아보기
   { const I = S.ind, im = $("im"), ik = $("ik"), ia = $("ia"), iq = $("iq");
