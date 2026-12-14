@@ -185,6 +185,22 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .bcnt{font-size:30px;font-weight:800;color:#ffd84d;letter-spacing:-.02em;line-height:1;margin-left:4px}.bcnt small{font-size:15px;margin-left:2px}
 .borg{margin:-2px 0 14px}.borg select{width:100%;max-width:360px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px}
 .borg select:focus{outline:none;border-color:var(--gold)}
+.borg select[hidden]{display:none}
+.borg .orgpick{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:360px;height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:14px;text-align:left;cursor:pointer}
+.bn .fsec .borg .orgpick{max-width:none;height:30px;padding:0 12px;font-size:12px;border-radius:999px}
+.borg .orgpick:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* 부처·기관 목록 (휴대폰 기본 팝업 대신 직접 그림): 글자 크기와 줄간격을 줄임 */
+.orgpop{position:fixed;inset:0;z-index:60;display:none}
+.orgpop.on{display:block}
+.og-bg{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.og-box{position:absolute;left:0;right:0;bottom:0;max-height:78dvh;overflow-y:auto;background:var(--card);border-radius:18px 18px 0 0;padding:8px 0 calc(8px + env(safe-area-inset-bottom,0px))}
+@media (min-width:641px){.og-box{left:50%;transform:translateX(-50%);width:min(420px,92vw);bottom:auto;top:12vh;border-radius:18px;max-height:70dvh}}
+.og-opt{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:6px 18px;border:0;background:none;color:var(--ink);font:inherit;font-size:14.4px;line-height:1.2;text-align:left;cursor:pointer}
+.og-opt:focus-visible{outline:2px solid var(--gold);outline-offset:-2px}
+.og-opt[aria-selected="true"]{color:var(--gold);font-weight:700}
+.og-opt .dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--line)}
+.og-opt[aria-selected="true"] .dot{border-color:var(--gold);box-shadow:inset 0 0 0 3px var(--card);background:var(--gold)}
+@media (prefers-reduced-motion:reduce){.og-opt{transition:none}}
 @media (max-width:640px){.bcnt{font-size:26px}}
 .acard{display:flex;flex-direction:column;gap:6px;padding:16px;background:var(--card)}
 .ahd{display:flex;align-items:center;gap:8px;font-size:14px}.ahd b{font-weight:700}
@@ -1315,11 +1331,41 @@ function after() {
   if (BS.mode !== "P") return drawBenefit();
   const sel = focusSel(); syncChips(); paintResults(); restoreFocus(sel);
 }
+// 부처·기관 선택: 기본 select는 숨기고, 같은 값을 가진 버튼 목록을 띄운다 (글자·줄간격을 직접 조절하려고)
+function enhanceOrgPicker(sel) {
+  document.querySelectorAll(".orgpop").forEach(n => n.remove());
+  sel.hidden = true; sel.tabIndex = -1;
+  const trig = document.createElement("button");
+  trig.type = "button"; trig.className = "orgpick"; trig.setAttribute("aria-haspopup", "listbox");
+  const label = () => { const o = sel.options[sel.selectedIndex]; trig.innerHTML = `<span>${esc(o ? o.text : "")}</span><span aria-hidden="true">▾</span>`; };
+  label();
+  sel.parentNode.insertBefore(trig, sel);
+  const pop = document.createElement("div");
+  pop.className = "orgpop"; pop.setAttribute("role", "dialog"); pop.setAttribute("aria-label", "부처·기관 선택");
+  pop.innerHTML = `<div class="og-bg"></div><div class="og-box" role="listbox">${[...sel.options].map((o, i) =>
+    `<button type="button" class="og-opt" role="option" data-i="${i}" aria-selected="${i === sel.selectedIndex}"><span>${esc(o.text)}</span><span class="dot" aria-hidden="true"></span></button>`).join("")}</div>`;
+  document.body.appendChild(pop);
+  const close = () => { pop.classList.remove("on"); trig.focus({ preventScroll: true }); };
+  trig.onclick = () => {
+    pop.classList.add("on");
+    const cur = pop.querySelector('[aria-selected="true"]') || pop.querySelector(".og-opt");
+    cur && cur.focus({ preventScroll: true });
+  };
+  pop.querySelector(".og-bg").onclick = close;
+  pop.querySelector(".og-box").onclick = e => {
+    const b = e.target.closest(".og-opt"); if (!b) return;
+    sel.selectedIndex = +b.dataset.i;
+    close(); label();
+    sel.dispatchEvent(new Event("change"));   // 기존 바꿈 처리(onchange)를 그대로 쓴다
+  };
+  pop.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+}
 function bindResults() {
   const q = s => document.querySelectorAll(s);
   q("#bField button").forEach(b => b.onclick = () => { BS.field = b.dataset.k; BS.n = 30; after(); });
   const orgSel = document.getElementById("bOrg");
   if (orgSel) orgSel.onchange = () => { BS.org = orgSel.value; BS.n = 30; after(); };
+  if (orgSel) enhanceOrgPicker(orgSel);
   const more = document.getElementById("bMore");
   if (more) more.onclick = () => { BS.n += 30; after(); };
 }
