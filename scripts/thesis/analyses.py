@@ -8,7 +8,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)
 O = os.path.join(ROOT, 'data/lab/thesis')
 m = pd.read_csv(f'{O}/master_project.csv')
 si = pd.read_csv(f'{O}/master_indicator.csv')
-body = pd.read_csv(os.path.join(ROOT, 'data/lab/perf/social_2025/indicators_body.csv')); body['기관'] = body['기관'].str.replace(r'\s', '', regex=True)
+body = pd.read_csv(os.path.join(ROOT, 'data/lab/perf/all_2025/indicators_body.csv')); body['기관'] = body['기관'].str.replace(r'\s', '', regex=True)
 RES = {}
 
 

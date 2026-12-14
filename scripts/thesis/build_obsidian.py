@@ -51,7 +51,11 @@ L = lambda n: f'[[{n}]]'
 num = lambda x, d=1: '-' if x is None or pd.isna(x) else f'{x:,.{d}f}'
 
 # ---------- 분류 노드 ----------
-MIN = {o: fname(o) for o in DL['ministries']}
+class _Min(dict):
+    def __missing__(self, k):  # 보고서 기관명(공백 없는 이름)도 같은 규칙으로 약칭, 한 번만 이름을 정한다
+        self[k] = fname(k)
+        return self[k]
+MIN = _Min({o: fname(o) for o in DL['ministries']})
 TYP = {t: fname(t, '집행유형') for t in DL['types']}
 KIND = {k: fname(k + '지표' if k != '만족도' else '만족도 지표') for k in ['결과', '과정', '산출', '만족도']}
 
@@ -133,14 +137,15 @@ id2note = {k[1]: v for k, v in PRJ.items() if k[0] == 'id'}
 hubs = {t['n'] for t in S['A16']['top']}
 for v, pids in proj_of.items():
     orgs = sorted({dmap[p]['m'] for p in pids if p in dmap})
-    body = f"# {v}\n\n- 맡은 사회부처 세부사업 {len(pids)}개 · 부처: {', '.join(L(MIN[o]) for o in orgs)}\n"
+    body = f"# {v}\n\n- 맡은 전 부처 세부사업 {len(pids)}개 · 부처: {', '.join(L(MIN[o]) for o in orgs)}\n"
     if len(pids) >= S['A16']['hub_cut'] and v not in ('부처 직접', '지방자치단체'): body += f"- 허브 기관(사업 {S['A16']['hub_cut']}개 이상) · {L('결과5 시행주체 연결망')}\n"
     body += '\n## 사업\n' + '\n'.join(f'- {L(id2note[p])}' for p in pids if p in id2note) + '\n'
     tags = ['시행주체'] + (['허브'] if len(pids) >= S['A16']['hub_cut'] and v not in ('부처 직접', '지방자치단체') else [])
     write('12 시행주체', IMP[v], dict(사업수=len(pids), tags=tags), body)
 
 # ---------- 분류 노트 ----------
-for o, nm in MIN.items():
+for o in sorted(set(MIN.keys()) | set(si['기관']) | set(dd['기관'])):
+    nm = MIN[o]
     ps = dd[dd['기관'] == o]; n_ind = int((si['기관'] == o).sum()); b = S['A2']['by_org'].get(o, {})
     kinds = S['A12']['by_org'].get(o, {})
     body = f"# {o}\n\n- 설명자료 세부사업 {len(ps)}개 · 보조사업 성과지표 {n_ind}개\n- 달성 비율 {b.get('ach', 0) * 100:.0f}% · 95~100% {b.get('b95')}개 대 100~105% {b.get('b100')}개\n"
@@ -150,7 +155,7 @@ for o, nm in MIN.items():
     write('01 부처', nm, dict(tags=['부처']), body)
 for t, nm in TYP.items():
     ps = dd[dd['집행유형'] == t]; x = S['A6']['crosstab'].get(t, {})
-    body = f"# {t}\n\n- 사회부처 세부사업 {len(ps)}개\n- 보조사업 지표 성격: " + ', '.join(f"{L(KIND[k])} {x.get(k, 0)}" for k in KIND) + f"\n\n관련: {L('가설4 간접 집행과 지표 선택')}, {L('결과4 지표 선택과 달성')}\n"
+    body = f"# {t}\n\n- 전 부처 세부사업 {len(ps)}개\n- 보조사업 지표 성격: " + ', '.join(f"{L(KIND[k])} {x.get(k, 0)}" for k in KIND) + f"\n\n관련: {L('가설4 간접 집행과 지표 선택')}, {L('결과4 지표 선택과 달성')}\n"
     write('02 집행유형', nm, dict(tags=['집행유형']), body)
 for k, nm in KIND.items():
     v = S['A7']['by_kind'][k]
@@ -161,7 +166,7 @@ for k, nm in KIND.items():
 R = '00 연구'
 write(R, '연구 지도', dict(tags=['연구']), f"""# 정부 성과관리에서 무엇을 성과로 측정하는가
 
-사회정책 과제의 집행 구조와 성과 측정 · 사회부처 8곳 2025회계연도 성과보고서 × 2027 예산안 설명자료
+사회정책 과제의 집행 구조와 성과 측정 · 전 부처 61개 기관 2025회계연도 성과보고서 × 2027 예산안 설명자료
 
 ## 이론
 - {L('이론 목표 게임과 톱니 효과')}
@@ -170,7 +175,7 @@ write(R, '연구 지도', dict(tags=['연구']), f"""# 정부 성과관리에서
 
 ## 가설 → 결과
 - {L('가설1 문턱 쏠림')} → {L('결과1 달성률 100% 쏠림')} (지지)
-- {L('가설2 목표 톱니')} → {L('결과2 목표 설정')} (부처 따라 다름: 문화체육관광부를 빼면 비대칭 사라짐)
+- {L('가설2 목표 톱니')} → {L('결과2 목표 설정')} (부처를 하나씩 빼도 비대칭은 유의하지 않음)
 - {L('가설3 성과-예산 환류')} → {L('결과3 성과와 예산')} (기각: 성과도 집행률도 2027 증감을 설명하지 못함)
 - {L('가설4 간접 집행과 지표 선택')} → {L('결과4 지표 선택과 달성')} (기각)
 - {L('가설5 부처 관행')} → {L('결과4 지표 선택과 달성')} (첫 근거)
@@ -222,7 +227,7 @@ write(R, '결과1 달성률 100% 쏠림', dict(tags=['결과']), f"""# 결과1 �
 - 지표 {A2['n']}개 중 달성 {A2['achieved'] * 100:.1f}%
 - 95~100% {A2['b95_100']}개 대 100~105% {A2['b100_105']}개 (이항검정 p < 1e-25)
 - 100~106% 구간 실제/기대 {A2['excess_ratio']}배 (부트스트랩 95% {A2['excess_ci'][0]}~{A2['excess_ci'][1]})
-- 8개 부처 모두 같은 모양: {', '.join(L(MIN[o]) for o in A2['by_org'])}
+- 부처별 달성 분포 기록: {', '.join(L(MIN[o]) for o in A2['by_org'])}
 - 가설: {L('가설1 문턱 쏠림')} → 지지
 """)
 write(R, '결과2 목표 설정', dict(tags=['결과']), f"""# 결과2 목표 설정
@@ -231,12 +236,12 @@ write(R, '결과2 목표 설정', dict(tags=['결과']), f"""# 결과2 목표 �
 - 전년 초과 {A3['n_prev_over']}건의 {A3['target_below_prev_actual'] * 100:.0f}%는 새 목표를 전년 실적보다 낮게
 - 문화체육관광부를 빼면 초과분 {A3['leave_one_out']['문화체육관광부']['pos']:.2f}, 미달분 {A3['leave_one_out']['문화체육관광부']['neg']:.2f} (비대칭 p = {A3['leave_one_out']['문화체육관광부']['asym_p']}) → 비대칭은 한 부처의 관행
 - 연중 하향 지표 {len([r for r in S['A14'] if r['ch'] == '하향'])}개 중 {sum(1 for r in S['A14'] if r['ch'] == '하향' and r['ar'] < 100 and r['r'] >= 100)}개는 원래 목표 미달인데 내린 목표로 '달성' (태그 #목표하향)
-- 가설: {L('가설2 목표 톱니')} → 부처 따라 다름 (→ {L('가설5 부처 관행')})
+- 가설: {L('가설2 목표 톱니')} → 기각(비대칭 p = {S['A3']['asym_p']}) (→ {L('가설5 부처 관행')})
 """)
 b = bud['2025 집행률 +10%p · 전 사업']; a = bud['평균 달성률 +10%p']
 write(R, '결과3 성과와 예산', dict(tags=['결과']), f"""# 결과3 성과와 예산
 
-- 2025 집행률 +10%p → 2027 정부안 {b['est']:+.1f}% (95% {b['lo']}~{b['hi']}, p = {b['p']}) — 6개 부처에서는 +7.1% (p = 0.026)였으나 8개 부처에서 사라짐
+- 2025 집행률 +10%p → 2027 정부안 {b['est']:+.1f}% (95% {b['lo']}~{b['hi']}, p = {b['p']}) (61개 기관 기준; 집행률 계수 95% 구간이 0을 포함)
 - 부처별 집행률 계수: {', '.join(f"{k} {v['b']:+.2f} (p = {v['p']})" for k, v in S['A5']['by_org'].items())}
 - 평균 달성률 +10%p → {a['est']:+.1f}% (p = {a['p']}), 미달 지표 유무도 무관
 - 집행률–달성률 순위상관 {S['A8']['spearman']} (p = {S['A8']['p']})
@@ -277,7 +282,7 @@ write('.', '읽어보기', dict(tags=['연구']), f"""# 읽어보기
 - 그래프 보기 색: 노랑 = 연구(이론·가설·결과), 빨강 = 부처, 주황 = 집행유형, 겨자 = 지표 성격, 초록 = 시행주체, 보라 = 성과지표, 파랑 = 세부사업
 - 노트 수가 많아 전체 그래프는 무겁습니다. 필터에 `path:"00 연구" OR path:"01 부처" OR path:"12 시행주체"`처럼 폴더를 골라 보거나, 노트 하나를 열고 로컬 그래프를 쓰는 편이 읽기 좋습니다.
 - 태그: #허브 #목표하향 #목표상향 #달성/미달 #달성/100-105 #성과지표있음
-- 자료: 열린재정 공개 2025회계연도 성과보고서(8개 부처), 2027년 예산안 세부사업 설명자료. 지표 성격은 자동 분류한 1차 값입니다.
+- 자료: 열린재정 공개 2025회계연도 성과보고서(61개 기관), 2027년 예산안 세부사업 설명자료. 지표 성격은 자동 분류한 1차 값입니다.
 - 다시 만들기: AIBudget 레포 `python3 scripts/thesis/build_obsidian.py <폴더>`
 """)
 n = sum(len(fs) for _, _, fs in os.walk(OUT))
