@@ -141,6 +141,8 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .bgrid button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;word-break:keep-all}
 .bgrid button.on{border-color:var(--gold);color:var(--gold)}.bgrid button.on .bic{stroke:var(--gold)}
 .blead{font-size:16px;line-height:1.75;margin:4px 4px 14px}.blead .g{color:var(--gold)}
+/* 휴대폰: 요약 문장 글자 15% 줄이고 줄간격도 좁힘 */
+@media (max-width:640px){.blead{font-size:13.6px;line-height:1.4}}
 @media (min-width:641px){.blead.sticky{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 0 14px;padding:10px 4px;border-bottom:1px solid var(--line)}}
 .chips button:focus-visible,.bmode button:focus-visible,.bbiz button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bn>.chips{margin:0 0 14px}
