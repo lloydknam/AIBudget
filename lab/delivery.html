@@ -143,6 +143,29 @@ td .tag2{font-size:11.5px;border:1px solid var(--line);border-radius:6px;padding
 .k7{grid-template-columns:96px 1fr 120px!important}
 @media (max-width:640px){.k7{grid-template-columns:70px 1fr 84px!important}.k7 .lb{font-size:12.5px}}
 .rate-lo{color:#f4a37a}
+/* 관계망 */
+.net{position:relative;height:560px;border:1px solid var(--line);border-radius:10px;background:#0b0f14;overflow:hidden;touch-action:none}
+.net canvas{display:block;width:100%;height:100%;cursor:grab}.net canvas.hov{cursor:pointer}
+.net .ld{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--sub);font-size:13px}
+.net .zb{position:absolute;right:8px;bottom:8px;display:flex;gap:4px}
+.net .zb button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#121820;color:var(--ink2);font:inherit;font-size:15px;cursor:pointer}
+@media (max-width:640px){.net{height:440px}}
+.filters select{max-width:100%}
+.filters input[type=checkbox]{flex:none;min-width:0;padding:0;accent-color:#338ced}
+.filters label{display:inline-flex;align-items:center;gap:5px;font-size:13px;color:var(--ink2);padding:0 4px;cursor:pointer}
+.netinfo{margin-top:10px;font-size:13.5px;line-height:1.6;color:var(--ink2);min-height:46px}
+.netinfo b{color:var(--ink)}.netinfo .nb{display:inline-block;margin:3px 6px 0 0;padding:2px 8px;border:1px solid var(--line);border-radius:999px;background:none;color:var(--ink2);font:inherit;font-size:12.5px;cursor:pointer}
+.netinfo .nb:hover{border-color:#5b6472;color:var(--ink)}
+.legend i.sq{border-radius:2px}.legend i.dm{transform:rotate(45deg);width:9px;height:9px;border-radius:1px}.legend i.ci{border-radius:50%}
+/* 트리 */
+.treewrap{overflow:auto;max-height:720px;border:1px solid var(--line);border-radius:10px;background:#0b0f14}
+.treewrap svg{display:block}
+.treewrap text{font-size:12px;fill:var(--ink2);font-family:inherit}
+.treewrap .nd{cursor:pointer}.treewrap .nd:hover text{fill:var(--ink)}
+.treewrap .lk{fill:none;stroke:#3a4456;stroke-width:1.5}
+.btn{background:#0b0f14;color:var(--ink2);border:1px solid var(--line);border-radius:9px;padding:8px 12px;font:inherit;font-size:13.5px;cursor:pointer}
+.btn:hover{color:var(--ink);border-color:#5b6472}
+
 .kv4{grid-template-columns:repeat(4,1fr)}@media (max-width:640px){.kv4{grid-template-columns:repeat(2,1fr)}}
 h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
 /* 효과 크기(포리스트) */
@@ -358,6 +381,34 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div class="rk" id="n1"></div>
     <div class="kv" id="n1k"></div>
     <p class="sub" style="margin:8px 0 0">허브 = 사회부처 세부사업 10개 이상을 맡는 기관(부처 직접 수행과 지방자치단체 일반 표기는 제외). 로짓은 지표 성격·규모·부처를 통제했습니다. 옵시디언 볼트로 같은 연결망을 노트 그래프로 열어 볼 수 있습니다.</p>
+  </section>
+
+  <section class="card" id="netcard">
+    <h2>관계망: 옵시디언 그래프처럼 보기</h2>
+    <p class="sub">옵시디언 볼트의 [[링크]]를 그대로 그린 연결망입니다. 세부사업은 소관 부처·집행유형·성과지표 성격·시행주체와 이어지고, 이론→가설→결과 노드가 그 위에 얹힙니다. 노드를 끌어 옮기고, 휠·두 손가락으로 확대하고, 누르면 이웃만 남겨 강조합니다. 점의 위치는 서로 당기고 미는 힘으로 정해진 것이라 거리에 수치 의미는 없습니다.</p>
+    <div class="filters">
+      <select id="nsc" aria-label="범위"><option value="ind">성과지표 있는 사업</option><option value="all">설명자료 사업 전체</option></select>
+      <select id="nmo" aria-label="부처"><option value="">전체 부처</option></select>
+      <select id="nem" aria-label="강조"><option value="">강조 없음</option><option value="near">100~105% 지표가 있는 사업</option><option value="hub">허브 기관 경유 사업</option><option value="low">미달 지표가 있는 사업</option></select>
+      <label><input type="checkbox" id="nlr" checked>연구</label><label><input type="checkbox" id="nlc" checked>분류</label><label><input type="checkbox" id="nli" checked>시행주체</label>
+      <input id="nq" type="search" list="nql" placeholder="노드 찾기" aria-label="노드 찾기"><datalist id="nql"></datalist>
+    </div>
+    <div class="legend" id="nlg"><span><i class="ci" style="background:#338ced"></i>세부사업(크기 = 2027 예산)</span><span><i class="ci" style="background:#e76624"></i>시행주체(크기 = 맡은 사업 수)</span><span><i class="ci" style="background:#00a888"></i>부처</span><span><i class="sq" style="background:#00a888"></i>집행유형</span><span><i class="dm" style="background:#00a888"></i>지표 성격</span><span><i class="ci" style="background:#e6e9ef"></i>이론·가설·결과</span></div>
+    <div class="net" id="net"><div class="ld">관계망을 불러오는 중…</div><div class="zb"><button id="nzi" aria-label="확대">+</button><button id="nzo" aria-label="축소">−</button><button id="nzf" aria-label="전체 보기">⤢</button></div></div>
+    <div class="netinfo" id="ninfo" aria-live="polite">노드를 누르면 연결된 노드와 정보가 여기에 나옵니다.</div>
+    <details class="tbl"><summary>표로 보기 · 연결이 많은 노드</summary><div style="overflow-x:auto" id="ntb"></div></details>
+    <p class="sub" style="margin:8px 0 0">시행주체는 사업 2개 이상을 맡은 기관만 그렸고, '부처 직접'·'지방자치단체' 일반 표기는 뺐습니다. 노트 2,370개 전체는 <a href="../data/lab/obsidian_vault.zip" download>옵시디언 볼트(zip, 1.5MB)</a>로 내려받아 옵시디언의 그래프 보기로 열 수 있습니다.</p>
+  </section>
+
+  <section class="card" id="treecard">
+    <h2>트리로 보기 (Tidy Tree)</h2>
+    <p class="sub" id="tsub"></p>
+    <div class="filters">
+      <select id="tty" aria-label="트리 종류"><option value="b">예산·성과 구조: 부처 → 집행유형 → 세부사업 → 성과지표</option><option value="r">연구 구조: 질문 → 가설 → 근거</option></select>
+      <button class="btn" id="tcl">부처까지 접기</button><button class="btn" id="tex">모두 펼치기</button>
+    </div>
+    <div class="legend" id="tlg"></div>
+    <div class="treewrap" id="tree"><div class="loading">트리를 불러오는 중…</div></div>
   </section>
 
   <section class="card">
@@ -676,6 +727,154 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
   draw();
   $("src").textContent = `출처: 열린재정 공개 2025회계연도 성과보고서(6개 부처), 2027년 예산안 세부사업 설명자료(비목별 내역). 자료 생성 ${S.meta.built} · 연결 사업 ${S.meta.linked}/${S.meta.projects}, 연결 지표 ${S.meta.ind_linked}/${S.meta.indicators}`;
 }).catch(e => { $("kpis").innerHTML = `<div class="loading">자료를 불러오지 못했습니다: ${esc(e.message)}</div>`; });
+// ================= 관계망 · Tidy Tree (보일 때 d3와 자료를 불러옴) =================
+const loadD3 = () => window.d3 ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
+const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let graphP = null;
+const getGraph = () => graphP || (graphP = Promise.all([loadD3(), fetch("../data/lab/graph.json").then(r => r.json())]).then(([, g]) => g));
+const lazy = (el, fn) => { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); getGraph().then(fn).catch(e => { el.querySelector(".ld,.loading") && (el.querySelector(".ld,.loading").textContent = "불러오지 못했습니다: " + e.message); }); } }, {rootMargin: "300px"}); io.observe(el); };
+
+lazy($("net"), G => {
+  const C = {p: "#338ced", i: "#e76624", c: "#00a888", r: "#e6e9ef", g: "#5b6472", card: "#0b0f14"};
+  const N = G.nodes.map((n, i) => ({...n, i, nb: []})), E = G.edges.map(([a, b]) => ({source: a, target: b}));
+  E.forEach(({source: a, target: b}) => { N[a].nb.push(b); N[b].nb.push(a); });
+  const hubOf = n => n.t === "p" && n.nb.some(j => N[j].t === "i" && N[j].hub);
+  const rad = n => n.t === "p" ? 2.2 + 1.15 * Math.log10(1 + (n.amt || 0)) : n.t === "i" ? Math.min(13, 2.5 + 1.6 * Math.sqrt(n.d)) : n.t === "c" ? (n.sub === "부처" ? 10 : 8) : 7;
+  const wrap = $("net"), cv = document.createElement("canvas"); wrap.querySelector(".ld").remove(); wrap.prepend(cv);
+  const ctx = cv.getContext("2d"); let W = 0, H = 0, T = d3.zoomIdentity, sel = null, hov = null, vis = [], visL = [], visSet = new Set();
+  const nsc = $("nsc"), nmo = $("nmo"), nem = $("nem"), lr = $("nlr"), lc = $("nlc"), li = $("nli"), nq = $("nq");
+  nmo.innerHTML += [...new Set(N.filter(n => n.t === "p").map(n => n.m))].map(m => `<option>${m}</option>`).join("");
+  const resize = () => { const r = wrap.getBoundingClientRect(), dpr = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); draw(); };
+  const sim = d3.forceSimulation().force("link", d3.forceLink().id(d => d.i).distance(l => l.source.t === "p" && l.target.t === "p" ? 20 : (l.source.t === "r" || l.target.t === "r") ? 70 : 36).strength(l => (l.source.t === "c" || l.target.t === "c") ? .06 : .35))
+    .force("charge", d3.forceManyBody().strength(n => n.t === "p" ? -14 : n.t === "i" ? -40 : -260).distanceMax(420)).force("x", d3.forceX(0).strength(.03)).force("y", d3.forceY(0).strength(.03))
+    .force("collide", d3.forceCollide(n => rad(n) + 1.2)).alphaDecay(.035).on("tick", () => requestAnimationFrame(draw)).stop();
+  function filter() {
+    const sc = nsc.value, mo = nmo.value; visSet = new Set();
+    N.forEach(n => { if (n.t === "p" && (sc === "all" || n.f) && (!mo || n.m === mo)) visSet.add(n.i); });
+    if (lc.checked) N.forEach(n => { if (n.t === "c" && (n.sub !== "부처" || !mo || n.n === mo)) visSet.add(n.i); });
+    if (li.checked) N.forEach(n => { if (n.t === "i" && n.nb.some(j => visSet.has(j) && N[j].t === "p")) visSet.add(n.i); });
+    if (lr.checked) N.forEach(n => { if (n.t === "r") visSet.add(n.i); });
+    vis = N.filter(n => visSet.has(n.i)); visL = E.filter(l => visSet.has(l.source.i ?? l.source) && visSet.has(l.target.i ?? l.target));
+    vis.forEach(n => { if (n.x == null) { n.x = (Math.random() - .5) * 400; n.y = (Math.random() - .5) * 400; } });
+    sim.nodes(vis); sim.force("link").links(visL);
+    if (sel) { if (!visSet.has(sel.i)) select(null); else $("ninfo").innerHTML = info(sel); }
+    $("nql").innerHTML = vis.filter(n => n.t !== "p" || vis.length < 600).slice(0, 800).map(n => `<option value="${esc(n.n)}">`).join("");
+    const top = [...vis].map(n => [n, n.nb.filter(j => visSet.has(j)).length]).sort((a, b) => b[1] - a[1]).slice(0, 25);
+    $("ntb").innerHTML = `<table><thead><tr><th>노드</th><th>종류</th><th class="num">연결 수</th></tr></thead><tbody>${top.map(([n, d]) => `<tr><td>${esc(n.n)}</td><td>${n.sub}</td><td class="num">${d}</td></tr>`).join("")}</tbody></table>`;
+    if (RM) { sim.alpha(1); for (let k = 0; k < 260; k++) sim.tick(); fit(0); draw(); } else { sim.alpha(.9).restart(); setTimeout(() => fit(600), 2600); }
+  }
+  const colorOf = n => { const e = nem.value; if (!e || n.t === "r" || n.t === "c") return C[n.t];
+    if (e === "hub") return n.t === "i" ? (n.hub ? C.i : C.g) : hubOf(n) ? C.p : C.g;
+    if (n.t !== "p") return C.g; return (e === "near" ? n.near > 0 : !!n.low) ? C.p : C.g; };
+  N.forEach(n => { if (n.t === "p" && n.k) n.low = false; });
+  // 미달 지표가 있는 사업 표시(평균 달성률이 아니라 지표 단위): graph.json에는 near만 있으므로 tree 자료에서 계산
+  (G.tree.c || []).forEach(o => o.c.forEach(t => t.c.forEach(p => { if (p.id) { const n = N.find(x => x.id === p.id); if (n) n.low = p.c.some(l => l.r < 100); } })));
+  function draw() {
+    if (!W) return; ctx.save(); ctx.clearRect(0, 0, W, H); ctx.translate(W / 2 + T.x, H / 2 + T.y); ctx.scale(T.k, T.k);
+    const nbSet = sel ? new Set([sel.i, ...sel.nb]) : null, k = T.k;
+    ctx.lineWidth = 1 / k;
+    for (const l of visL) { const on = nbSet && (l.source === sel || l.target === sel);
+      ctx.strokeStyle = on ? "rgba(230,233,239,.55)" : nbSet ? "rgba(255,255,255,.025)" : "rgba(255,255,255,.07)";
+      ctx.beginPath(); ctx.moveTo(l.source.x, l.source.y); ctx.lineTo(l.target.x, l.target.y); ctx.stroke(); }
+    for (const n of vis) { const r = rad(n), dim = nbSet && !nbSet.has(n.i);
+      ctx.globalAlpha = dim ? .12 : 1; ctx.fillStyle = colorOf(n); ctx.strokeStyle = C.card; ctx.lineWidth = 1.5 / k;
+      ctx.beginPath();
+      if (n.sub === "집행유형") ctx.rect(n.x - r * .85, n.y - r * .85, r * 1.7, r * 1.7);
+      else if (n.sub === "지표성격") { ctx.moveTo(n.x, n.y - r); ctx.lineTo(n.x + r, n.y); ctx.lineTo(n.x, n.y + r); ctx.lineTo(n.x - r, n.y); ctx.closePath(); }
+      else ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+      ctx.fill(); ctx.stroke();
+      if (n === sel || n === hov) { ctx.lineWidth = 2 / k; ctx.strokeStyle = "#fff"; ctx.stroke(); } }
+    ctx.globalAlpha = 1; ctx.textBaseline = "middle";
+    const wide = W >= 640 || k >= .9;
+    for (const n of vis) { const show = (n.t === "c" && n.sub === "부처") || (wide && (n.t === "r" || n.t === "c")) || n === sel || n === hov || (nbSet && nbSet.has(n.i) && (n.t !== "p" || sel.nb.length < 40)) || (!nbSet && ((n.t === "i" && n.hub && k > 1.1) || (n.t === "i" && k > 2.2) || (n.t === "p" && k > 3.2)));
+      if (!show || (nbSet && !nbSet.has(n.i) && !((n.t === "r" || n.t === "c") && wide))) continue;
+      const fs = (n.t === "r" || n.t === "c" ? 12 : 11) / k; ctx.font = `${n.t === "c" || n.t === "r" ? 700 : 500} ${fs}px Pretendard,-apple-system,"Noto Sans KR",sans-serif`;
+      const tx = n.n.length > 22 ? n.n.slice(0, 21) + "…" : n.n, x = n.x + rad(n) + 3 / k;
+      ctx.globalAlpha = nbSet && !nbSet.has(n.i) ? .25 : 1; ctx.lineWidth = 3 / k; ctx.strokeStyle = C.card; ctx.strokeText(tx, x, n.y); ctx.fillStyle = n.t === "p" ? "#cfd4dc" : "#fff"; ctx.fillText(tx, x, n.y); }
+    ctx.restore(); ctx.globalAlpha = 1;
+  }
+  const toSim = (px, py) => [(px - W / 2 - T.x) / T.k, (py - H / 2 - T.y) / T.k];
+  const find = (px, py) => { const [x, y] = toSim(px, py); let best = null, bd = Infinity; for (const n of vis) { const d = Math.hypot(n.x - x, n.y - y); if (d < rad(n) + 6 / T.k && d < bd) { bd = d; best = n; } } return best; };
+  const info = n => { const L = [];
+    if (n.t === "p") { L.push(`<b>${esc(n.n)}</b> · ${esc(n.m)} · ${esc(n.ty)}`); L.push(`2027 정부안 ${Number(n.amt).toLocaleString()}억원${n.ex != null ? ` · 2025 집행률 ${n.ex}%` : ""}${n.k ? ` · 성과지표 ${n.k}개, 100~105% ${n.near}개${n.ach != null ? `, 평균 달성률 ${n.ach}%` : ""}` : " · 보조사업 성과지표 없음"}`);
+      L.push(`<a href="../index.html#explore/${encodeURIComponent(n.id)}">예산프리즘에서 보기 →</a>`); }
+    else if (n.t === "i") L.push(`<b>${esc(n.n)}</b> · 시행주체 · 사회부처 세부사업 ${n.d}개${n.hub ? " · 허브 기관" : ""}`);
+    else if (n.t === "r") L.push(`<b>${esc(n.n)}</b> · ${n.sub}${n.v ? ` · 판정: <b>${n.v}</b>` : ""}`);
+    else L.push(`<b>${esc(n.n)}</b> · ${n.sub}`);
+    const nb = n.nb.filter(j => visSet.has(j)).map(j => N[j]).sort((a, b) => (a.t === "p") - (b.t === "p") || (b.amt || 0) - (a.amt || 0));
+    L.push(`연결 ${nb.length}개: ` + nb.slice(0, 40).map(m => `<button class="nb" data-n="${m.i}">${esc(m.n)}</button>`).join("") + (nb.length > 40 ? ` 외 ${nb.length - 40}개` : ""));
+    return L.join("<br>"); };
+  function select(n, center) { sel = n; $("ninfo").innerHTML = n ? info(n) : "노드를 누르면 연결된 노드와 정보가 여기에 나옵니다.";
+    if (n && center) d3.select(cv).transition().duration(RM ? 0 : 500).call(zoom.transform, d3.zoomIdentity.translate(-n.x * Math.max(T.k, 1.6), -n.y * Math.max(T.k, 1.6)).scale(Math.max(T.k, 1.6)));
+    draw(); }
+  $("ninfo").addEventListener("click", e => { const b = e.target.closest(".nb"); if (b) select(N[+b.dataset.n], true); });
+  const zoom = d3.zoom().scaleExtent([.15, 10]).on("zoom", e => { T = e.transform; draw(); });
+  // 끌기 대상은 화면 좌표를 그대로 쓰는 껍데기 객체로 넘긴다(확대 배율이 섞이지 않게)
+  const drag = d3.drag().container(cv).subject(e => { const n = find(e.x, e.y); if (!n) return null; const [x, y] = toSim(e.x, e.y); return {n, x: e.x, y: e.y, ox: n.x - x, oy: n.y - y}; })
+    .on("start", e => { const n = e.subject.n; if (!RM) sim.alphaTarget(.25).restart(); n.fx = n.x; n.fy = n.y; })
+    .on("drag", e => { const n = e.subject.n, [x, y] = toSim(e.x, e.y); n.fx = x + e.subject.ox; n.fy = y + e.subject.oy; if (RM) { n.x = n.fx; n.y = n.fy; draw(); } })
+    .on("end", e => { const n = e.subject.n; sim.alphaTarget(0); n.fx = null; n.fy = null; });
+  d3.select(cv).call(drag).call(zoom).on("dblclick.zoom", null);
+  cv.addEventListener("click", e => { const r = cv.getBoundingClientRect(); const n = find(e.clientX - r.left, e.clientY - r.top); select(n === sel ? null : n); });
+  cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); const n = find(e.clientX - r.left, e.clientY - r.top);
+    if (n !== hov) { hov = n; cv.classList.toggle("hov", !!n); draw(); }
+    if (n) showTip(e, `<b>${esc(n.n)}</b><br><span class='s'>${n.sub}${n.t === "p" ? " · " + esc(n.m) : ""}${n.v ? " · " + n.v : ""}</span>`); else tip.style.display = "none"; });
+  cv.addEventListener("pointerleave", () => { hov = null; tip.style.display = "none"; draw(); });
+  function fit(ms) { if (!vis.length) return; const xs = vis.map(n => n.x), ys = vis.map(n => n.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const k = Math.min(4, .9 * Math.min(W / (x1 - x0 + 40), H / (y1 - y0 + 40))); d3.select(cv).transition().duration(RM ? 0 : ms).call(zoom.transform, d3.zoomIdentity.translate(-(x0 + x1) / 2 * k, -(y0 + y1) / 2 * k).scale(k)); }
+  $("nzi").onclick = () => d3.select(cv).transition().duration(RM ? 0 : 250).call(zoom.scaleBy, 1.5);
+  $("nzo").onclick = () => d3.select(cv).transition().duration(RM ? 0 : 250).call(zoom.scaleBy, 1 / 1.5);
+  $("nzf").onclick = () => fit(400);
+  [nsc, nmo, lr, lc, li].forEach(x => x.onchange = filter); nem.onchange = draw;
+  nq.onchange = () => { const q = nq.value.trim(); const n = vis.find(x => x.n === q) || vis.find(x => x.n.includes(q)); if (n) select(n, true); };
+  new ResizeObserver(resize).observe(wrap); resize(); filter();
+});
+
+lazy($("tree"), G => {
+  const box = $("tree"), tty = $("tty");
+  const band = r => r < 100 ? "lo" : r < 105 ? "near" : "hi", BC = {near: "#338ced", hi: "#9aa1ad", lo: "#9aa1ad"};
+  const VC = {"지지": "#338ced", "부분 지지": "#338ced", "첫 근거": "#338ced", "기각": "#9aa1ad", "탐색": "#9aa1ad"};
+  let root, kind;
+  function stats(d) { const ls = d.leaves().filter(l => l.data.r != null); d.nL = ls.length; d.nNear = ls.filter(l => band(l.data.r) === "near").length; d.nLo = ls.filter(l => l.data.r < 100).length; }
+  function build() {
+    kind = tty.value; root = d3.hierarchy(kind === "b" ? G.tree : G.rtree, d => d.c); root.each(stats);
+    root.descendants().forEach(d => { d.id = Math.random().toString(36).slice(2); d._c = d.children; if (kind === "b" && d.depth >= 1) d.children = null; });
+    $("tsub").innerHTML = kind === "b"
+      ? "성과지표가 있는 세부사업만 담았습니다. 이름을 누르면 펼치거나 접습니다. 가지 옆 숫자는 그 아래 지표 수와 100~105%에 걸린 지표 수입니다. 어느 가지를 펼쳐도 100~105% 지표가 많다는 것이 쏠림이 특정 부처·집행유형의 일이 아니라는 뜻입니다."
+      : "연구 질문 아래에 가설과 이를 판정한 근거 수치를 달았습니다. 판정이 지지·부분 지지·첫 근거면 파란 점, 기각·탐색이면 회색 점입니다.";
+    $("tlg").innerHTML = kind === "b"
+      ? `<span><i class="ci" style="background:#338ced"></i>100~105% 지표</span><span><i class="ci" style="background:#9aa1ad"></i>105% 이상</span><span><i class="ci ol" style="color:#9aa1ad"></i>미달</span><span><i class="ci" style="background:#e6e9ef"></i>접힌 가지(누르면 펼침)</span>`
+      : `<span><i class="ci" style="background:#338ced"></i>지지·부분 지지·첫 근거</span><span><i class="ci" style="background:#9aa1ad"></i>기각·탐색</span>`;
+    render();
+  }
+  function render() {
+    const mob = innerWidth < 640, dy = kind === "b" ? (mob ? 215 : 250) : (mob ? 170 : 215), dx = kind === "b" ? 21 : 24;
+    d3.tree().nodeSize([dx, dy]).separation((a, b) => a.parent === b.parent ? 1 : 1.15)(root);
+    let x0 = Infinity, x1 = -Infinity, yMax = 0; root.each(d => { x0 = Math.min(x0, d.x); x1 = Math.max(x1, d.x); yMax = Math.max(yMax, d.y); });
+    const labW = kind === "b" ? 330 : 360, w = yMax + labW + 24, h = x1 - x0 + 40;
+    const svg = d3.create("svg").attr("width", w).attr("height", h).attr("viewBox", [-14, x0 - 20, w, h]).attr("role", "img").attr("aria-label", "트리");
+    svg.append("g").selectAll("path").data(root.links()).join("path").attr("class", "lk").attr("d", d3.linkHorizontal().x(d => d.y).y(d => d.x));
+    const g = svg.append("g").selectAll("g").data(root.descendants()).join("g").attr("class", "nd").attr("transform", d => `translate(${d.y},${d.x})`).attr("tabindex", d => d._c ? 0 : null)
+      .on("click", (e, d) => { if (!d._c) return; d.children = d.children ? null : d._c; render(); })
+      .on("keydown", (e, d) => { if ((e.key === "Enter" || e.key === " ") && d._c) { e.preventDefault(); d.children = d.children ? null : d._c; render(); } });
+    g.append("circle").attr("r", d => d._c ? 4.5 : 4).attr("fill", d => { const v = d.data;
+        if (kind === "r" && v.v) return VC[v.v] || "#9aa1ad";
+        if (!d._c && v.r != null) return band(v.r) === "lo" ? "#0b0f14" : BC[band(v.r)];
+        return d._c && !d.children ? "#e6e9ef" : "#0b0f14"; })
+      .attr("stroke", d => (!d._c && d.data.r != null && band(d.data.r) === "lo") ? "#9aa1ad" : d._c ? "#e6e9ef" : "#0b0f14").attr("stroke-width", 1.6);
+    const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+    g.append("text").attr("x", d => d.children ? 6 : 9).attr("dy", d => d.children ? "-0.55em" : "0.32em").text(d => { const v = d.data;
+        if (kind === "b") { if (v.r != null) return `${cut(v.n, 30)} · ${v.r}%`; return `${cut(v.n, 26)}  ·  지표 ${d.nL} · 100~105% ${d.nNear}`; }
+        return v.v ? `${cut(v.n, 30)} · ${v.v}` : cut(v.n, 44); })
+      .attr("font-weight", d => d.depth <= 1 || (kind === "r" && d.data.v) ? 700 : 400).attr("fill", d => d.depth <= 1 ? "#fff" : null)
+      .clone(true).lower().attr("stroke", "#0b0f14").attr("stroke-width", 3);
+    g.append("title").text(d => d.data.n + (d.data.th ? ` (이론: ${d.data.th})` : "") + (d.nL ? ` · 지표 ${d.nL}, 100~105% ${d.nNear}, 미달 ${d.nLo}` : ""));
+    box.replaceChildren(svg.node());
+  }
+  $("tcl").onclick = () => { root.descendants().forEach(d => { if (d._c) d.children = d.depth >= 1 ? null : d._c; }); render(); };
+  $("tex").onclick = () => { root.descendants().forEach(d => { if (d._c) d.children = d._c; }); render(); };
+  tty.onchange = build; addEventListener("resize", () => root && render()); build();
+});
 </script>
 </body>
 </html>
