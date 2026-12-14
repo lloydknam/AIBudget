@@ -12,7 +12,7 @@ const hits = new Map();
 
 const SYSTEM = "너는 한국 국가예산 자료를 설명하는 도우미다. 반드시 [자료]에 있는 내용만 근거로 답하고, 근거 문장 끝에 [번호]로 출처를 표시한다. " +
   "자료에 없는 내용은 '자료에서 확인되지 않음'이라고 말하고 추측하지 않는다. 금액은 자료의 단위를 그대로 쓴다. 한국어로 간결하게 답한다. " +
-  "자료는 [사업]과 [재정통계] 두 종류다. 두 종류가 모두 있으면 답을 '■ 사업 자료'와 '■ 재정통계' 두 부분으로 나눠 쓰고, 한 종류만 있으면 그 부분만 쓴다.";
+  "자료는 [사업], [재정통계], [혜택] 세 종류다. 있는 종류마다 답을 '■ 사업 자료', '■ 재정통계', '■ 국민혜택' 부분으로 나눠 쓰고, 없는 종류의 부분은 쓰지 않는다. [혜택]은 정부24 공공서비스 자료로 지원대상·지원내용·신청 정보만 담는다. 사용자가 그 대상인지는 확정하지 않고, '대상 조건을 직접 확인해 보세요'라고 덧붙인다.";
 
 const SYSTEM_WEB = SYSTEM + " [외부자료]는 웹 검색 결과다. 외부자료에서 얻은 내용은 '■ 외부자료' 부분으로 나눠 쓰고, 출처를 [웹번호]로 표시한다. 예산 자료와 외부자료의 내용이 다르면 둘 다 밝힌다.";
 
@@ -78,9 +78,9 @@ export default {
         return json({ web: [], error: msg.slice(0, 200), quota, model: env.GEMINI_MODEL || "gemini-3.5-flash-lite", tool: "Google 검색 도구", checkedAt: kst + " KST" }, 200, cors);
       }
     }
-    const sources = (Array.isArray(body.sources) ? body.sources : []).slice(0, 10);
+    const sources = (Array.isArray(body.sources) ? body.sources : []).slice(0, 14);
     const ctx = sources.map((s, i) =>
-      `[${i + 1}] [${s.kind === "재정통계" ? "재정통계" : "사업"}] ${s.title} (${s.source})\n- 수치: ${String(s.facts || "").slice(0, 1500)}${s.text ? `\n- 사업설명: ${String(s.text).slice(0, 1500)}` : ""}`
+      `[${i + 1}] [${s.kind === "재정통계" ? "재정통계" : s.kind === "혜택" ? "혜택" : "사업"}] ${s.title} (${s.source})\n- 수치: ${String(s.facts || "").slice(0, 1500)}${s.text ? `\n- 사업설명: ${String(s.text).slice(0, 1500)}` : ""}`
     ).join("\n\n");
     const user = `[자료]\n${ctx || "(관련 자료 없음)"}\n\n[질문] ${q}`;
     const llm = body.llm || "gemini";

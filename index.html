@@ -1857,6 +1857,20 @@ async function expandQuery(q) {
     return String(j.keywords || "").slice(0, 120);
   } catch (e) { return ""; }
 }
+/* AI 질문과 관련된 국민혜택 찾기: 질문(+키워드)의 낱말을 이름·요약·대상·지원내용에서 세어 점수 순으로 3건 */
+const BEN_STOP = new Set(["지원", "받을", "받을수", "받나요", "있나요", "어떤", "얼마나", "제도", "혜택", "사업", "정부", "국민", "힘들어요", "부담되는데", "있는", "하고", "싶어요", "알려줘", "어떻게", "대한", "관련"]);
+async function benefitHits(qx) {
+  if (!BN) await loadBenefits().catch(() => {});
+  const terms = [...new Set(String(qx || "").split(/[\s,·/]+/).filter(t => t.length >= 2 && !BEN_STOP.has(t)))];
+  if (!terms.length) return [];
+  const scored = bnPool().map(r => {
+    const name = r.n || "", rest = [r.s, r.g, r.c].filter(Boolean).join(" ");
+    let sc = 0;
+    terms.forEach(t => { if (name.includes(t)) sc += 3; else if (rest.includes(t)) sc += 1; });
+    return { r, sc };
+  }).filter(x => x.sc >= 2);   // 이름 일치 1건, 또는 설명 낱말 2개 이상
+  return scored.sort((a, b) => b.sc - a.sc).slice(0, 3).map(x => x.r);
+}
 async function ask() {
   const q = (document.getElementById("aq").value || "").trim(); if (!q) return;
   const box = document.getElementById("ans");
@@ -1868,7 +1882,8 @@ async function ask() {
   const extra = (await termHits(qx)).filter(p => !got.some(h => h.p === p)).slice(0, 3).map(p => ({ p, score: 0 }));
   const hits = [...got, ...extra].slice(0, 6);
   const stats = await statHits(q); STAT_HITS = stats;
-  if (!hits.length && !stats.length) { box.innerHTML = "<div class='card sub'>관련 사업이나 재정통계를 찾지 못했습니다.</div>"; return; }
+  const bens = await benefitHits(qx);
+  if (!hits.length && !stats.length && !bens.length) { box.innerHTML = "<div class='card sub'>관련 사업이나 재정통계를 찾지 못했습니다.</div>"; return; }
   const DI = (await loadDescIdx()) || {};
   const texts = await Promise.all(hits.map(async ({ p }) => {
     const id = DI[p.ministry + "|" + p.name];
@@ -1900,7 +1915,8 @@ async function ask() {
       // 예산 총액(정부안·국회 확정·증감)은 개별 사업 합산이 아니라 총계 자료로 먼저 제공한다
       const totSrc = CONF ? [{ kind: "예산 총계", title: `${CUR}년 예산 총액 (정부안 · 국회 확정)`, source: "열린재정 총지출 · 예산편성 합계", facts: `${CUR}년 정부안 총지출 ${won(total(CUR, "gov"))}억원(약 ${(total(CUR, "gov") / 1e4).toFixed(1)}조원), 국회 확정 ${won(total(CUR, "na"))}억원(약 ${(total(CUR, "na") / 1e4).toFixed(1)}조원), 국회 증감(확정 − 정부안) ${won(total(CUR, "na") - total(CUR, "gov"))}억원(약 ${((total(CUR, "na") - total(CUR, "gov")) / 1e4).toFixed(1)}조원). 예산 전체의 총액·증액·감액 질문은 이 총계 값을 기준으로 답하고, 개별 사업을 합산해 전체를 추정하지 말 것.`, text: "" }] : [];
       const sources = [...totSrc, ...hits.map(({ p }, i) => ({ kind: "사업", title: `${p.ministry} · ${p.name}`, source: "열린재정 총지출 세부사업", facts: fact(p), text: (texts[i] || "").slice(0, 1500) })),
-        ...statFx.filter(Boolean).map(x => ({ kind: "재정통계", ...x }))];
+        ...statFx.filter(Boolean).map(x => ({ kind: "재정통계", ...x })),
+        ...bens.map(b => ({ kind: "혜택", title: `${b.n} (${b.o})`, source: "정부24 공공서비스 · 국민혜택 탭", facts: [b.c && `지원내용: ${b.c}`, b.g && `지원대상: ${b.g}`, b.d && `신청: ${b.d}`].filter(Boolean).join(" / ").slice(0, 1500), text: b.s || "" }))];
       const r = await fetch(AI_API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ q, llm: pick, sources }) });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error || `HTTP ${r.status}`);
@@ -1930,6 +1946,7 @@ async function ask() {
   box.innerHTML = (answer ? `<div class="card"><div class="rhd">1. 예산 프리즘 검색결과</div><div class="ansrow"><img class="ansav" src="assets/clerk.jpg" alt="클사무관" width="44" height="44"><div class="ansbody">${mdLite(answer)}</div></div>${switched ? `<div class="sub" style="margin-top:8px">${switched}</div>` : ""}<div class="sub" style="margin-top:8px">${usedModel ? `답변 모델: ${esc(usedModel)}${elapsed ? ` (${elapsed.toFixed(1)}초)` : ""} · ` : ""}AI 답변은 아래 자료를 근거로 만들었습니다. 원자료와 함께 확인해 주세요.</div></div>` : "")
     + (note ? `<div class="doc">${note}</div>` : "")
     + list + statList
+    + (bens.length ? `<div class="card"><div class="sub">관련 국민혜택</div>${bens.map(b => bnRow(b)).join("")}</div>` : "")
     + (webList.length ? `<div class="card"><div class="rhd">3. 외부 검색결과</div>${webList.map((w, i) => `<div class="doc"><a href="${esc(w.url)}" target="_blank" rel="noopener">[웹${i + 1}] ${esc(w.title)}</a><br><span class="sub">${esc(w.domain || "")}</span></div>`).join("")}</div>` : (quotaLine || webNote));
 }
 
