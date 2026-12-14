@@ -1319,15 +1319,33 @@ applyUrl(); syncUrl(false);
     const ok = listTop() || (inHead && !!document.querySelector("#stage .tree"));
     y0 = e.touches.length === 1 && ok ? e.touches[0].clientY : null; armed = false;
   }, { passive: true });
+  // 끄는 만큼 표시가 손가락을 따라 내려오고, 저항이 점점 커진다. 놓으면 제자리로 튕겨 돌아오거나(새로고침 확정 시 그 자리에서 머문다)
+  const restY = () => -(ptr.offsetHeight + 24);            // 숨은 자리 (CSS의 -180%와 같은 위치)
+  const rubber = (x, dim) => (x * dim * 0.55) / (dim + 0.55 * x);
   addEventListener("touchmove", e => {
     if (y0 == null) return;
     const dy = e.touches[0].clientY - y0;
-    if (dy < 0) { y0 = null; ptr.classList.remove("on"); return; }
+    if (dy < 0) { y0 = null; ptr.classList.remove("on"); ptr.style.transform = ""; return; }
     armed = dy > 90;
     ptr.classList.toggle("on", dy > 24);
+    ptr.style.transition = "none";
+    ptr.style.transform = `translate(-50%, ${restY() + rubber(dy, 160)}px)`;
     ptr.textContent = armed ? "놓으면 새로고침" : "↓ 당겨서 새로고침";
   }, { passive: true });
-  addEventListener("touchend", () => { if (armed) location.reload(); ptr.classList.remove("on"); y0 = null; armed = false; }, { passive: true });
+  addEventListener("touchend", () => {
+    if (y0 == null && !armed) return;
+    if (armed) {
+      ptr.textContent = "새로고침 중…";
+      ptr.style.transition = "transform .45s cubic-bezier(.34,1.4,.64,1), opacity .2s";
+      ptr.style.transform = "translate(-50%, 0px)";
+      setTimeout(() => location.reload(), 420);
+    } else {
+      ptr.style.transition = "transform .35s cubic-bezier(.2,.8,.2,1), opacity .2s";
+      ptr.style.transform = `translate(-50%, ${restY()}px)`;
+      setTimeout(() => { ptr.classList.remove("on"); ptr.style.transform = ""; ptr.style.transition = ""; }, 360);
+    }
+    y0 = null; armed = false;
+  }, { passive: true });
 })();
 // 방문 수: 이 페이지를 열 때마다 +1 (사이트 전체 누적, 하단 배지 숫자도 함께 갱신)
 const HITS_BASE = "https://hits.sh/lloydknam.github.io/AIBudget.svg?view=today-total&style=flat-square&label=%EC%98%A4%EB%8A%98%20%2F%20%EC%A0%84%EC%B2%B4%20%EB%B0%A9%EB%AC%B8&color=%23135f8c&labelColor=%234a5057";
