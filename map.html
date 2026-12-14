@@ -83,7 +83,7 @@ button{font:inherit;color:inherit}
 /* 상단: 연도 + 합계 */
 .top{flex:none;display:flex;align-items:center;gap:8px;padding:8px 0 6px}
 .top .t{flex:1;min-width:0}
-.top .t b{font-size:13.8px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.top .t b{font-size:20.7px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
 .top .t span{display:block;font-size:12px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .years{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;background:var(--card);padding:2px}
 .years button{border:0;background:none;padding:5px 8px;border-radius:999px;font-size:12.5px;color:var(--sub);cursor:pointer;line-height:1.2;font-variant-numeric:tabular-nums}
@@ -695,7 +695,7 @@ function render() {
 
   // 상단 요약
   $("total").textContent = path.length === 0
-    ? `${num(total / 10000)}조원`
+    ? `${(total / 10000).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}조원`
     : `${money(total)}원`;
   $("sub").textContent = [path.length ? "" : `${year}년 ${conf} 총지출`, ch != null ? `전년 대비 ${pctTxt(ch)}` : ""].filter(Boolean).join(" · ");
 
