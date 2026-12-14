@@ -287,6 +287,11 @@ td{padding:9px 8px}
 @media (max-width:1099px){.toc{max-height:112px;overflow-y:auto;-webkit-overflow-scrolling:touch}}
 /* 본문 섹션 번호 라벨 초록 (목차와 통일) */
 .sec{color:#0aac23}
+/* 본문 목차 (섹션 제목) 초록 + 번호 1, 2, 3 */
+body{counter-reset:bsec}
+section[id^="s"]{counter-increment:bsec}
+section[id^="s"]>h2{color:#0aac23}
+section[id^="s"]>h2::before{content:counter(bsec)". ";color:#0aac23;font-variant-numeric:tabular-nums}
 /* 목차 번호 */
 .toc{counter-reset:toc}
 .toc a{counter-increment:toc}
