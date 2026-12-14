@@ -287,11 +287,9 @@ td{padding:9px 8px}
 @media (max-width:1099px){.toc{max-height:112px;overflow-y:auto;-webkit-overflow-scrolling:touch}}
 /* 본문 섹션 번호 라벨 초록 (목차와 통일) */
 .sec{color:#0aac23}
-/* 본문 목차 (섹션 제목) 초록 + 번호 1, 2, 3 */
-body{counter-reset:bsec}
-section[id^="s"]{counter-increment:bsec}
-section[id^="s"]>h2{color:#0aac23}
-section[id^="s"]>h2::before{content:counter(bsec)". ";color:#0aac23;font-variant-numeric:tabular-nums}
+/* 본문 섹션 제목: 목차와 같은 번호·글씨 (스크립트가 목차 순서로 번호를 붙임) */
+h2.tochead{color:#0aac23}
+h2.tochead[data-n]::before{content:attr(data-n)". ";color:#0aac23;font-variant-numeric:tabular-nums}
 /* 목차 번호 */
 .toc{counter-reset:toc}
 .toc a{counter-increment:toc}
@@ -309,7 +307,7 @@ section[id^="s"]>h2::before{content:counter(bsec)". ";color:#0aac23;font-variant
     <div class="bc"><a href="../map.html">클사무관의 예산프리즘</a> › 실험실 › 누가 집행하고 무엇을 재나</div>
   </div>
 
-  <nav class="toc" aria-label="목차"><a href="#s1">연구 노트</a><a href="#s2">지금까지 확인된 것</a><a href="#s3">한눈에 보는 효과 크기</a><a href="#s4">달성률은 목표 100% 바로 위에 몰린다</a><a href="#s5">목표는 전년 실적을 따라 움직인다</a><a href="#s6">2027 예산 증감은 성과도 집행률도 설명하지 못한다</a><a href="#s7">부처별 집행구조</a><a href="#s8">사업 수와 돈의 크기는 다르다</a><a href="#s9">집행률은 무엇을 재나</a><a href="#s10">집행구조와 성과지표 성격</a><a href="#s11">누가 맡아 집행하나: 사업–시행주체 연결망</a><a href="#netcard">관계망: 옵시디언 그래프처럼 보기</a><a href="#treecard">트리로 보기 (Tidy Tree)</a><a href="#s12">성과지표 찾아보기</a><a href="#s13">세부사업 찾아보기</a><a href="#s14">논문으로 가져가면</a><a href="#deep">전 부처 분석 결과 정리</a><a href="#s15">부처별 쏠림: 어디서 100%에 몰리나</a><a href="#s16">목표 변경과 달성, 그리고 경계에서의 점프</a><a href="#s17">예산 증감과 집행률: 추정 방법을 바꾸면</a><a href="#s18">베니포드 법칙 검정: 쓰면 안 되는 이유까지</a><a href="#s19">경험적 베이즈 수축: 기관 순위가 바뀌나</a><a href="#s20">추가 분석 방법 요약</a><a href="#s21">변수와 정의 (부록)</a><a href="#s22">선행연구와 맥락 (조사)</a><a href="#s23">측정의 조직: 4장 초안 (Docs 내용 통합)</a><a href="#s24">목표 하향 사유: 분류 틀 (Docs 내용 통합)</a><a href="#s25">한계와 다음 단계 (추가)</a><a href="#s26">방법과 한계</a></nav>
+  <nav class="toc" aria-label="목차"><a href="#s1">연구 노트</a><a href="#s2">지금까지 확인된 것</a><a href="#s3">한눈에 보는 효과 크기</a><a href="#s4">달성률은 목표 100% 바로 위에 몰린다</a><a href="#s5">목표는 전년 실적을 따라 움직인다</a><a href="#s6">2027 예산 증감은 성과도 집행률도 설명하지 못한다</a><a href="#s7">부처별 집행구조</a><a href="#s8">사업 수와 돈의 크기는 다르다</a><a href="#s9">집행률은 무엇을 재나</a><a href="#s10">집행구조와 성과지표 성격</a><a href="#s11">누가 맡아 집행하나: 사업–시행주체 연결망</a><a href="#netcard">관계망: 옵시디언 그래프처럼 보기</a><a href="#treecard">트리로 보기 (Tidy Tree)</a><a href="#s12">성과지표 찾아보기</a><a href="#s13">세부사업 찾아보기</a><a href="#s14">논문으로 가져가면</a><a href="#deep">전 부처 분석 결과 정리</a><a href="#s15">부처별 쏠림: 어디서 100%에 몰리나</a><a href="#s16">목표 변경과 달성, 그리고 경계에서의 점프</a><a href="#s17">예산 증감과 집행률: 추정 방법을 바꾸면</a><a href="#s18">베니포드 법칙 검정: 쓰면 안 되는 이유까지</a><a href="#s19">경험적 베이즈 수축: 기관 순위가 바뀌나</a><a href="#x2">추가 검정</a><a href="#s20">추가 분석 방법 요약</a><a href="#s21">변수와 정의 (부록)</a><a href="#s22">선행연구와 맥락 (조사)</a><a href="#s23">측정의 조직: 4장 초안 (Docs 내용 통합)</a><a href="#s24">목표 하향 사유: 분류 틀 (Docs 내용 통합)</a><a href="#s25">한계와 다음 단계 (추가)</a><a href="#s26">방법과 한계</a></nav>
   <h1>누가 집행하고, 무엇을 성과로 재나</h1>
   <p class="lead"><span class="tag">실험 중</span>전 부처 61개 기관의 <b>2025회계연도 성과보고서</b>를 모두 읽어 성과지표·목표·집행 실적을 뽑고, 예산프리즘의 <b>2027 예산안 세부사업 설명자료</b>(비목·집행·증감)에 사업 단위로 붙였습니다. 사회부처 8곳은 비교군으로 따로 표시합니다. 상관·회귀·쏠림 추정·군집 분석으로 본 박사논문 준비 노트입니다.</p>
 
@@ -598,6 +596,19 @@ section[id^="s"]>h2::before{content:counter(bsec)". ";color:#0aac23;font-variant
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>기관</th><th>지표 수</th><th>원자료 달성 비율</th><th>수축 후 비율</th></tr></thead><tbody><tr><td>통일부</td><td>15</td><td>60.0%</td><td>61.6%</td></tr><tr><td>국가보훈부</td><td>20</td><td>70.0%</td><td>70.8%</td></tr><tr><td>국토교통부</td><td>97</td><td>73.2%</td><td>73.3%</td></tr><tr><td>국가유산청</td><td>45</td><td>73.3%</td><td>73.6%</td></tr><tr><td>행정안전부</td><td>67</td><td>74.6%</td><td>74.8%</td></tr><tr><td>소방청</td><td>6</td><td>100.0%</td><td>98.0%</td></tr><tr><td>국방부</td><td>7</td><td>100.0%</td><td>98.2%</td></tr><tr><td>방송미디어통신위원회</td><td>9</td><td>100.0%</td><td>98.6%</td></tr><tr><td>지식재산처</td><td>9</td><td>100.0%</td><td>98.6%</td></tr><tr><td>식품의약품안전처</td><td>17</td><td>100.0%</td><td>99.2%</td></tr></tbody></table></div>
   </section>
 
+  <section class="card notes" id="x2">
+    <h2>추가 검정: 위약·집중도·둥근 수·3개년 추세</h2>
+    <p class="sub">앞의 결과가 100%에만 해당하는지, 다른 기준선에서도 같은 일이 생기는지 확인했습니다. 1%p 구간 지표 수를 이웃 구간(±5%p) 평균과 비교했고, 검정은 포아송 단측 검정입니다. 기준선이 7개라 다중비교를 고려하면 p 0.05 미만은 110%에서만 나타나며, 보정 후에는 유의하지 않습니다.</p>
+    <div class="table-wrap"><table class="reg"><thead><tr><th>기준선</th><th class="num">해당 구간 지표</th><th class="num">이웃 구간 평균</th><th class="num">비율</th><th class="num">p</th></tr></thead><tbody><tr><td>85%</td><td class='num'>5</td><td class='num'>2.9</td><td class='num'>1.72배</td><td class='num'>0.168</td></tr><tr><td>90%</td><td class='num'>6</td><td class='num'>6.3</td><td class='num'>0.95배</td><td class='num'>0.601</td></tr><tr><td>95%</td><td class='num'>9</td><td class='num'>56.1</td><td class='num'>0.16배</td><td class='num'>1.000</td></tr><tr><td>100%</td><td class='num'>434</td><td class='num'>47.3</td><td class='num'>9.18배</td><td class='num'>&lt;0.001</td></tr><tr><td>105%</td><td class='num'>57</td><td class='num'>94.7</td><td class='num'>0.6배</td><td class='num'>1.000</td></tr><tr><td>110%</td><td class='num'>43</td><td class='num'>31.0</td><td class='num'>1.39배</td><td class='num'>0.024</td></tr><tr><td>115%</td><td class='num'>17</td><td class='num'>20.3</td><td class='num'>0.84배</td><td class='num'>0.798</td></tr></tbody></table></div>
+    <ul class="find">
+      <li><b>위약 검정</b>: 100%에서만 9.2배 쏠림이 있습니다. 85~95%와 105~115%의 다른 기준선은 같은 식으로 튀지 않습니다. 110% 구간의 1.4배는 다중비교를 보정하면 우연과 구분되지 않습니다.</li>
+      <li><b>부처 집중도</b>: 지표 수 기준 HHI 0.0708(균등 배분 시 0.0217), 상위 5개 기관이 지표의 51.6%를 보유합니다. 예산(2025, 설명자료 연결 56개 부처) 기준 HHI 0.7628, 지니 0.966, 상위 5개 부처 97.5%입니다. 예산 집중은 몇 개 부처에 강하게 몰려 있습니다.</li>
+      <li><b>둥근 수 쏠림</b>: 정수 목표 1,141개 중 10의 배수는 37.5%(무작위 기대 10%, p &lt;0.001), 50의 배수는 17.4%(기대 2%)입니다. 실적도 10의 배수가 20.8%(기대 10%)라, 목표 설정뿐 아니라 보고 관행에서도 둥근 수가 나타납니다.</li>
+      <li><b>3개년 추세</b>: 사업별 집행률 중앙값은 2023년 98.1%, 2024년 99.1%, 2025년 99.7%로 올라갑니다(사업 5,794개). 2024년 집행률 80% 미만 사업 중 31%가 2025년에도 80% 미만이라, 저집행은 일시적이지 않은 부분이 있습니다. 2024↔2025 상관은 0.17입니다.</li>
+      <li><b>2027 증감과의 관계</b>: 설명자료 연결 사업에서 2027년 로그 증감을 2024·2025년 집행률로 회귀하면, 2025년 집행률 1%p당 증감 0.19%p(p 0.008), 2024년 집행률의 계수는 0에 가깝고 유의하지 않습니다(p 0.99). 설명력은 R² 0.0057로 매우 낮습니다. 최근 집행만 증감과 약하게 이어집니다.</li>
+    </ul>
+    <p class="sub">한계: 3개년 표는 2025 보고서에 실린 수치라 2023·2024 값은 당시 결산 기준입니다. 2026 실적 없이 2027 증감을 2025 집행과 연결한 것은 관계의 방향만 보여줍니다. 시계열 인과로 읽으면 안 됩니다.</p>
+  </section>
   <section class="card notes" id="s20">
     <h2>추가 분석 방법 요약</h2>
     <p class="sub">이번 재분석에 추가로 쓴 방법입니다. 앞 절의 방법(쏠림 추정, 톱니 OLS, 로짓, 집행률 OLS, k-평균, 카이제곱, 연결망)과 함께 쓰며, 결과 파일은 <code>data/lab/thesis_extra.json</code>입니다.</p>
@@ -1092,6 +1103,12 @@ function openForHash(){var h=location.hash.slice(1);if(!h)return;var t=document.
 window.addEventListener('hashchange',openForHash);openForHash();
 // 현재 보고 있는 섹션을 목차에 표시 (Wayfinding: 여기가 어디인지)
 (function(){var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));if(!('IntersectionObserver' in window)||!links.length)return;var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(a){a.removeAttribute('aria-current');});var a=map[e.target.id];if(a)a.setAttribute('aria-current','true');});},{rootMargin:'-20% 0px -70% 0px'});Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
+</script>
+<script>
+// 목차와 본문 섹션 제목을 하나로 맞춘다: 목차 문구 = 섹션 제목, 번호 = 목차 순서
+(function(){var toc=document.querySelector('nav.toc');if(!toc)return;var n=0;
+toc.querySelectorAll('a[href^="#"]').forEach(function(a){var t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;var h=t.querySelector('h2');if(!h)return;n++;
+var title=h.textContent.replace(/^\s*\d+\.\s*/,'').trim();a.textContent=title;h.classList.add('tochead');h.setAttribute('data-n',n);});})();
 </script>
 </body>
 </html>
