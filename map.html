@@ -356,7 +356,7 @@ body.tree-mode .crumb{display:none}
   <a href="index.html#benefit">국민혜택</a>
   <a href="index.html#ask">AI분석<sup class="flask" role="img" aria-label="실험 중"><svg viewBox="0 0 24 24" width="9" height="10" aria-hidden="true"><path d="M9 2h6M10 2v6L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 8V2" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sup></a>
 </nav>
-<div class="caution" role="note">ℹ️ 2027년 <b>국회확정</b> 예산으로 업데이트되었습니다. 세부사업 설명자료는 정부안 기준입니다.('27.2월 업데이트예정)</div>
+<div class="caution" role="note" id="cau">ℹ️ 2027년 <b>국회확정</b> 예산으로 업데이트되었습니다. 세부사업 설명자료는 정부안 기준입니다.('27.2월 업데이트예정)</div>
 <script>(function(){var c=document.querySelector('.caution');if(!c)return;try{if(localStorage.getItem('cautionHide2027')){c.remove();return}}catch(e){}var b=document.createElement('button');b.type='button';b.className='caution-x';b.textContent='닫기';b.setAttribute('aria-label','주의 안내 닫기');b.onclick=function(){try{localStorage.setItem('cautionHide2027','1')}catch(e){}c.remove()};c.insertBefore(b,c.firstChild)})();</script>
 
 <div class="top">
@@ -391,6 +391,11 @@ const YEARS = PK.years;
 // 국회 확정 합계가 있는 연도는 확정액만, 없는 연도(심의 중)는 정부안
 const CONFIRMED = {};
 YEARS.forEach(y => CONFIRMED[y] = !!(D.totals[y] && D.totals[y].na > 0));
+// 최신 연도가 정부안과 확정안을 모두 가지면 두 기준을 따로 고른다 ('27정부안 · '27확정안)
+const LAST_Y = YEARS[YEARS.length - 1];
+const DUAL_Y = D.totals[LAST_Y] && D.totals[LAST_Y].gov > 0 && D.totals[LAST_Y].na > 0 ? LAST_Y : null;
+let BASIS = "na";   // 두 기준이 있는 연도에서 지금 보는 기준: na = 확정안, gov = 정부안
+const isNA = y => y === DUAL_Y ? BASIS === "na" : CONFIRMED[y];
 const LEVELS_FIELD = ["분야", "부문", "프로그램", "단위사업", "세부사업", "내역사업"];
 const LEVELS_MIN = ["부처", "분야", "부문", "프로그램", "단위사업", "세부사업", "내역사업"];
 let view = "field";   // field: 분야별로 시작 | ministry: 부처별로 시작
@@ -414,7 +419,7 @@ function buildTree(kind) {
     let any = false;
     YEARS.forEach((y, j) => {
       const g = r[nk + 1 + j * 2], n = r[nk + 2 + j * 2];
-      const v = CONFIRMED[y] ? (n || 0) : (g || 0);
+      const v = isNA(y) ? (n || 0) : (g || 0);
       if (v > 0) { amt[y] = v; any = true; }
     });
     if (!any) continue;
@@ -447,6 +452,19 @@ function buildTree(kind) {
 }
 const ROOTS = { field: buildTree("field"), ministry: buildTree("ministry"), fund: buildTree("fund") };
 let ROOT = ROOTS.field;
+// 기준(정부안·확정안)을 바꾸면 트리를 다시 만든다. 지금 내려간 경로는 이름으로 찾아 이어 간다
+function rebuildRoots() {
+  for (const v of ["field", "ministry", "fund"]) ROOTS[v] = buildTree(v);
+  ROOT = ROOTS[view];
+  for (const k in IDX) delete IDX[k];
+  let node = ROOT; const out = [];
+  for (const o of path) {
+    const nx = [...node.kids.values()].find(k => k.name === o.name && k.sub === o.sub);
+    if (!nx) break;
+    out.push(nx); node = nx;
+  }
+  path = out;
+}
 
 /* ---------- 검색: 모든 단계의 사업·부처를 한 번에 찾아 그 자리로 이동 ---------- */
 let q = "";
@@ -573,6 +591,7 @@ const SEG = n => encodeURIComponent(n.name + (n.sub ? "\u0001" + n.sub : ""));
 function urlFor() {
   const sp = new URLSearchParams();
   if (year !== YEARS[YEARS.length - 1]) sp.set("y", year);
+  if (year === DUAL_Y && BASIS === "gov") sp.set("b", "gov");
   if (view !== "field") sp.set("v", view);
   const qs = sp.toString(), seg = path.map(SEG).join("/");
   return location.pathname + (qs ? "?" + qs : "") + (seg ? "#" + seg : "");
@@ -596,6 +615,8 @@ function applyUrl() {
   const sp = new URLSearchParams(location.search);
   view = ["ministry", "fund"].includes(sp.get("v")) ? sp.get("v") : "field"; ROOT = ROOTS[view];
   const y = +sp.get("y"); year = YEARS.includes(y) ? y : YEARS[YEARS.length - 1];
+  const wantB = year === DUAL_Y && sp.get("b") === "gov" ? "gov" : "na";
+  if (DUAL_Y && wantB !== BASIS) { BASIS = wantB; rebuildRoots(); }
   path = restorePath(location.hash.slice(1));
 }
 function setMode(m) { mode = m; try { localStorage.setItem("budgetMapMode", m); } catch (e) { /* 저장 불가 환경은 무시 */ } }
@@ -659,7 +680,8 @@ function jump(i) {
   path = path.slice(0, i); enterAnim = true; syncUrl(true); render();
 }
 
-function setYear(y) {
+function setYear(y, b) {
+  if (b && y === DUAL_Y && b !== BASIS) { BASIS = b; rebuildRoots(); }
   year = y;
   while (path.length && !(path[path.length - 1].v[year] > 0)) path = path.slice(0, -1);
   syncUrl(false); render();
@@ -667,7 +689,7 @@ function setYear(y) {
 
 function render() {
   const node = cur(), total = node.v[year] || 0, rootTot = ROOT.v[year] || 0;
-  const conf = CONFIRMED[year] ? "국회 확정" : "정부안";
+  const conf = isNA(year) ? "국회 확정" : "정부안";
   const prevTot = node.v[year - 1];
   const ch = change(node, year);
 
@@ -677,9 +699,16 @@ function render() {
     : `${money(total)}원`;
   $("sub").textContent = [path.length ? "" : `${year}년 ${conf} 총지출`, ch != null ? `전년 대비 ${pctTxt(ch)}` : ""].filter(Boolean).join(" · ");
 
-  // 연도
-  $("years").innerHTML = YEARS.map(y =>
-    `<button class="${y === year ? "on" : ""}" aria-pressed="${y === year}" data-y="${y}" aria-label="${y}년${CONFIRMED[y] ? "" : " 정부안"}">'${String(y).slice(2)}${CONFIRMED[y] ? "" : "안"}</button>`).join("");
+  // 연도 · 안내 문구 (정부안을 보고 있을 때는 그 사실을 적는다)
+  if ($("cau")) $("cau").innerHTML = DUAL_Y && year === DUAL_Y && BASIS === "gov"
+    ? "ℹ️ 지금은 2027년 <b>정부안</b>을 보고 있습니다. 국회 확정 금액은 '27확정안에서 볼 수 있습니다."
+    : "ℹ️ 2027년 <b>국회확정</b> 예산으로 업데이트되었습니다. 세부사업 설명자료는 정부안 기준입니다.('27.2월 업데이트예정)";
+  $("years").innerHTML = YEARS.flatMap(y => y === DUAL_Y
+    ? [["gov", "정부안"], ["na", "확정안"]].map(([b, t]) => {
+        const on = y === year && BASIS === b;
+        return `<button class="${on ? "on" : ""}" aria-pressed="${on}" data-y="${y}" data-b="${b}" aria-label="${y}년 ${t}">'${String(y).slice(2)}${t}</button>`;
+      })
+    : [`<button class="${y === year ? "on" : ""}" aria-pressed="${y === year}" data-y="${y}" aria-label="${y}년${CONFIRMED[y] ? "" : " 정부안"}">'${String(y).slice(2)}${CONFIRMED[y] ? "" : "안"}</button>`]).join("");
 
   // 경로
   // 경로: 1줄 단계명(작은 초록) · 2줄 사업명(흰색) · 3줄 금액(작은 회색). 말줄임 없이 칸을 벌려 전부 보여준다
@@ -1126,7 +1155,7 @@ function drawDetail(n) {
   const r = n.raw, box = document.createElement("div");
   box.className = "detail" + (enterAnim ? " enter" : "");
   const rows = YEARS.map(y => {
-    const rep = CONFIRMED[y] ? r.na[y] : r.gov[y], mx = Math.max(...YEARS.map(z => Math.max(r.gov[z] || 0, r.na[z] || 0)));
+    const rep = isNA(y) ? r.na[y] : r.gov[y], mx = Math.max(...YEARS.map(z => Math.max(r.gov[z] || 0, r.na[z] || 0)));
     return `<tr><td>${y}</td><td>${r.gov[y] ? num(r.gov[y]) : "-"}</td><td>${CONFIRMED[y] ? (r.na[y] ? num(r.na[y]) : "-") : "심의 중"}</td>
       <td class="b"><i style="width:${rep > 0 ? Math.max(1, rep / mx * 100) : 0}%"></i></td></tr>`;
   }).join("");
@@ -1282,7 +1311,7 @@ $("qrecent").addEventListener("click", e => {
   if (e.target.closest(".rq-clr")) { try { localStorage.removeItem(RECENT_KEY); } catch (err) {} $("qrecent").hidden = true; }
 });
 document.addEventListener("click", e => { if (!e.target.closest(".hsearch")) $("qrecent").hidden = true; });
-$("years").onclick = e => { const b = e.target.closest("button"); if (b) setYear(+b.dataset.y); };
+$("years").onclick = e => { const b = e.target.closest("button"); if (b) setYear(+b.dataset.y, b.dataset.b); };
 $("back").onclick = () => { if (path.length) jump(path.length - 1); };
 $("trail").onclick = e => { const b = e.target.closest("button"); if (b && b.dataset.i != null) jump(+b.dataset.i); };
 $("tabField").onclick = () => setView("field");      // 이미 보고 있던 기준을 누르면 맨 처음으로
