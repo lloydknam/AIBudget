@@ -151,6 +151,23 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .gbox{margin:12px 0 4px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--gold);background:linear-gradient(135deg,rgba(230,211,163,.18),rgba(201,168,103,.06));font-size:14.5px;line-height:1.5;color:var(--ink);word-break:keep-all}
 .gbox .g{color:var(--gold)}
 @media (max-width:640px){.gbox{font-size:13.6px;line-height:1.4;padding:10px 12px}}
+/* 국민혜택 상단 검색: 이름·상황 입력 + 빠른 칩 */
+.bq-card{padding:14px 16px}
+.bq-lab{display:block;font-weight:700;font-size:14px;margin:0 0 8px}
+#bq{width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:rgba(255,255,255,.05);color:inherit;-webkit-appearance:none;appearance:none}
+#bq::placeholder{color:inherit;opacity:.5}
+#bq:focus{outline:none;border-color:var(--gold)}
+.bq-chips{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 0;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.bq-chips::-webkit-scrollbar{display:none}
+.bq-chips button{flex:none;min-height:34px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px;color:inherit;cursor:pointer}
+.bq-chips button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
+#bqRes:not(:empty){margin-top:12px}
+.bq-cnt{margin:0 0 6px}
+.bq-item{margin-bottom:8px}
+.bq-item .btag{display:inline-block;margin:0 0 4px;font-size:11.5px;padding:2px 8px;border-radius:999px}
+.bq-item .btag.mine{background:#E8F3EC;color:#1F6B4F}
+.bq-item .btag.out{background:rgba(255,255,255,.08);color:inherit;opacity:.75}
+.bq-none{padding:8px 0}
 @media (min-width:641px){.blead.sticky{position:sticky;top:0;z-index:4;background:var(--bg);margin:0 0 14px;padding:10px 4px;border-bottom:1px solid var(--line)}}
 .chips button:focus-visible,.bmode button:focus-visible,.bbiz button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .bn>.chips{margin:0 0 14px}
@@ -1162,7 +1179,7 @@ function showProject(id) {
 let BN = null, BLX = null;
 const BL = {};   // 시도 파일 캐시
 const BS = { mode: "P", age: 30, sex: "", inc: "", hh: new Set(), sit: new Set(), field: "", org: "", n: 30,
-             biz: "1102", ind: "", sido: "", sgg: "" };
+             biz: "1102", ind: "", sido: "", sgg: "", q: "" };
 const getJ = u => fetch(u).then(r => r.ok ? r.json() : Promise.reject()).catch(() => null);
 async function loadBenefits() {
   if (!BN) [BN, BLX] = await Promise.all([getJ("data/benefits.json"), getJ("data/benefits_local/index.json")]);
@@ -1372,6 +1389,34 @@ function enhanceOrgPicker(sel) {
   };
   pop.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 }
+// 이름·요약·기관에서 찾는다. 필터(나이·가구 등)와 무관하게 전체 자료에서 찾고, 결과마다 내 조건 해당 여부를 표시한다.
+const BQ_CHIPS = [["식사", "식사 지원"], ["병원", "병원 동행"], ["월세", "주거·월세"], ["이동", "이동 지원"], ["돌봄", "가사·돌봄"], ["안전", "안전 확인"], ["일자리", "일자리"]];
+function bqHTML() {
+  const terms = (BS.q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (!terms.length) return "";
+  const hits = bnPool().filter(r => {
+    const hay = (r.n + " " + (r.s || "") + " " + (r.o || "")).toLowerCase();
+    return terms.every(t => hay.includes(t));
+  });
+  if (!hits.length) return `<div class="sub bq-none">"${esc(BS.q)}"에 맞는 혜택이 없습니다. 다른 단어로 찾아보세요.</div>`;
+  const mine = new Set(model().now.map(r => r.i));
+  const top = hits.slice(0, 8).map(r => `<div class="bq-item">${mine.has(r.i) ? '<span class="btag mine">내 조건 해당</span>' : '<span class="btag out">조건 밖</span>'}${bnRow(r)}</div>`).join("");
+  return `<div class="sub bq-cnt">${hits.length.toLocaleString()}건${hits.length > 8 ? " 중 상위 8건" : ""}</div>${top}`;
+}
+function bqPaint() {
+  const el = document.getElementById("bqRes"); if (el) el.innerHTML = bqHTML();
+}
+function bindSearch() {
+  const inp = document.getElementById("bq"); if (!inp) return;
+  inp.oninput = () => { BS.q = inp.value; bqPaint(); };
+  inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } };
+  document.querySelectorAll(".bq-chips button").forEach(b => b.onclick = () => {
+    BS.q = BS.q === b.dataset.q ? "" : b.dataset.q;   // 같은 칩을 다시 누르면 해제
+    inp.value = BS.q; document.querySelectorAll(".bq-chips button").forEach(x => x.classList.toggle("on", x.dataset.q === BS.q));
+    bqPaint();
+  });
+  document.querySelectorAll(".bq-chips button").forEach(x => x.classList.toggle("on", x.dataset.q === BS.q));
+}
 function bindResults() {
   const q = s => document.querySelectorAll(s);
   q("#bField button").forEach(b => b.onclick = () => { BS.field = b.dataset.k; BS.n = 30; after(); });
@@ -1382,6 +1427,7 @@ function bindResults() {
   if (more) more.onclick = () => { BS.n += 30; after(); };
 }
 function bindFilters() {
+  bindSearch();
   const q = s => document.querySelectorAll(s);
   q(".bmode button").forEach(b => b.onclick = () => { BS.mode = b.dataset.m; BS.field = ""; BS.n = 30; drawBenefit(); });
   const age = document.getElementById("bAge");
@@ -1406,6 +1452,12 @@ function drawBenefit() {
   const m = model(), person = m.person;
   view(`
   <div class="bn">
+  <div class="card bq-card">
+    <label class="bq-lab" for="bq">혜택 이름이나 상황으로 찾기</label>
+    <input id="bq" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 기초연금, 월세, 혼자 사는데 밥 챙기기" value="${esc(BS.q || "")}">
+    <div class="bq-chips" role="group" aria-label="빠른 검색">${BQ_CHIPS.map(([k, l]) => `<button type="button" data-q="${esc(k)}">${esc(l)}</button>`).join("")}</div>
+    <div id="bqRes">${bqHTML()}</div>
+  </div>
   <div class="card${person ? " pfilter" : ""}">
     <h2>${person ? "나에게 맞는 정부 혜택" : "사업 단계에서 찾는 지원"}</h2>
     <div class="sub bdesc">${person ? "나이·가구 조건을 고르면 받을 수 있는 혜택을 보여줍니다." : "사업 단계·업종을 고르면 해당 지원을 모아 보여줍니다."} 선택 정보는 저장되지 않습니다.</div>
