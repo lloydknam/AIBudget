@@ -86,6 +86,22 @@ details.tbl table{margin-top:6px;font-size:12.5px}
 footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 0;color:var(--sub);font-size:12px}
 footer .lab-note{color:#fff;font-size:11px}
 .loading{color:var(--sub);padding:30px 0;text-align:center}
+/* 집행률 점 그림 */
+.drow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;height:30px}
+.drow .lb{font-size:13.5px;color:var(--ink2);text-align:right}
+.dtrack{position:relative;height:100%;border-left:1px solid var(--axis)}
+.dtrack .gl{position:absolute;top:0;bottom:0;border-left:1px solid var(--grid)}
+.dtrack .ln{position:absolute;top:50%;height:2px;background:#3a4456;transform:translateY(-50%)}
+.dtrack .pt{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;margin:-6px 0 0 -6px;cursor:default}
+.dtrack .pt.a{background:#e6e9ef;box-shadow:0 0 0 2px var(--card)}
+.dtrack .pt.b{background:var(--card);border:2px solid #9aa1ad}
+.daxis{position:relative;height:20px;margin-left:106px}
+.daxis span{position:absolute;transform:translateX(-50%);font-size:11.5px;color:var(--sub)}
+.reg td,.reg th{text-align:right}.reg td:first-child,.reg th:first-child{text-align:left}
+.reg .sig{color:#e6e9ef;font-weight:700}.reg .ns{color:var(--sub)}
+.find{border-left:3px solid #facc15;padding:2px 0 2px 12px;margin:0}
+.find li{margin:4px 0;line-height:1.6}
+
 </style>
 </head>
 <body>
@@ -100,6 +116,17 @@ footer .lab-note{color:#fff;font-size:11px}
 
   <div class="kpis" id="kpis"><div class="loading">자료를 불러오는 중…</div></div>
 
+  <section class="card notes">
+    <h2>지금까지 확인된 것</h2>
+    <ul class="find">
+      <li><b>돈은 개인급여와 지자체를 통해 나간다.</b> 사회부처 비목 합계의 52%는 연금·보험금·보전금처럼 개인에게 바로 가는 현금, 36%는 지자체 이전입니다. 민간보조·위탁은 사업 수 13%에 금액 1%뿐입니다.</li>
+      <li><b>집행률은 집행구조를 반영한다.</b> 지자체·민간·출연기관으로 넘기는 사업은 돈을 넘기는 순간 '집행'으로 잡혀, 부처·규모·신규 여부를 통제해도 2026년 7월말 집행률이 직접 집행 사업보다 20~32%p 높습니다. 집행률을 성과로 읽으면 측정 방식이 결과를 만듭니다.</li>
+      <li><b>개인급여 사업은 불용이 더 난다.</b> 사회부처에서 2025년 불용률이 직접 사업보다 3%p 높습니다(수요 추계 오차 가능성).</li>
+      <li><b>성과지표와의 관계는 아직 판단할 수 없다.</b> 성과보고서는 한 부처(지표 37개)만 붙였고, 이 표본에서는 달성률 100% 이상이 37개 중 36개입니다.</li>
+    </ul>
+    <p class="sub" style="margin:10px 0 0">모두 기술·상관 분석이며 인과를 뜻하지 않습니다.</p>
+  </section>
+
   <section class="card">
     <h2>부처별 집행구조</h2>
     <p class="sub">세부사업 비목 금액을 집행 경로별로 묶어 합친 비중입니다. 기준은 2027 정부안(없으면 2026 예산), 인건비·기본경비 사업도 포함합니다. 막대에 손가락이나 마우스를 올리면 금액이 보입니다.</p>
@@ -113,6 +140,16 @@ footer .lab-note{color:#fff;font-size:11px}
     <p class="sub">집행유형은 사업마다 비목 금액이 가장 큰 경로로 정했습니다. 사업 개수로는 직접 집행이 가장 많지만, 돈은 소수의 현금급여·지자체 보조 사업에 몰려 있습니다. 민간보조·위탁은 사업 수에 비해 금액이 아주 작습니다.</p>
     <div class="legend"><span><i class="ol" style="color:#9aa1ad"></i>사업 수 비중</span><span><i style="background:#9aa1ad"></i>금액 비중</span></div>
     <div id="c2"></div>
+  </section>
+
+  <section class="card">
+    <h2>집행률은 무엇을 재나</h2>
+    <p class="sub">이전형 사업의 '집행'은 지자체·민간·출연기관에 돈을 넘긴 시점입니다. 최종 수혜자에게 쓰였는지는 이 숫자에 담기지 않습니다. 아래는 전 부처 세부사업의 2026년 7월말 집행률(예산현액 대비) 중앙값입니다.</p>
+    <div class="legend"><span><i style="background:#e6e9ef;border-radius:50%"></i>사회부처 6곳</span><span><i class="ol" style="color:#9aa1ad;border-radius:50%"></i>그 외 부처</span></div>
+    <div id="c5"></div><div class="daxis" id="c5x"></div>
+    <h2 style="margin-top:16px;font-size:15.5px">직접 집행 사업과의 차이 (회귀)</h2>
+    <p class="sub">집행유형 + log(2025 예산현액) + 신규사업 여부 + 소관 고정효과, 소관 단위 군집 표준오차. 값은 직접 집행 대비 %p, 굵은 값은 95% 수준에서 0과 다름.</p>
+    <div style="overflow-x:auto"><table class="reg" id="c6"></table></div>
   </section>
 
   <section class="card">
@@ -147,6 +184,7 @@ footer .lab-note{color:#fff;font-size:11px}
       <li><b>집행 경로</b>: 개인급여 = 310 보전금 + 320-03 연금지급금 + 320-04 보험금 + 320-06 구호및교정비 / 자치단체이전 = 330 / 민간보조·위탁 = 320-01 민간경상보조, 320-02 민간위탁사업비, 320-07 민간자본보조, 320-08 법정민간대행사업비 / 출연 = 350·360 / 기타 = 340 해외이전, 320-05 이차보전, 450·460·470 융자·출자·예치 / 직접 = 나머지(인건비·운영비·자산취득, 320-09 고용부담금 포함).</li><li>320 민간이전을 통째로 "민간 경유"로 보면 연금·보험 급여가 섞여 왜곡되므로 세목(5자리)으로 나눴습니다.</li>
       <li><b>지표 성격</b>은 지표명 낱말로 자동 분류한 1차 값입니다. 부처가 스스로 적은 지표유형(투입·과정·산출·결과)과 다를 수 있고, 본 분석에서는 2인 코딩으로 다시 검증할 예정입니다.</li>
       <li>성과보고서(2025회계연도)와 설명자료(2027 정부안)는 연도가 달라, 그사이 개편된 사업은 이름으로 연결되지 않습니다.</li>
+      <li>집행률 분석은 전 부처 설명자료 중 2025 예산현액이 있는 사업(비목 합계 기준)입니다. 이전형 사업의 최종 집행(지자체·민간 실집행)은 이 자료에 없습니다. e나라도움·지방재정 실집행 자료를 붙이면 검증할 수 있습니다(<code>scripts/build_lab_execution.py</code>).</li>
       <li>다음 단계: 사회부처 성과보고서 전량을 같은 파서(<code>scripts/perf/parse_report.py</code>)로 읽어 지표 수천 개 규모로 키웁니다.</li>
     </ul>
     <p class="sub" id="src" style="margin:8px 0 0"></p>
@@ -170,6 +208,21 @@ function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; c
 document.addEventListener("pointermove", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.dataset.tip); else tip.style.display = "none"; });
 document.addEventListener("pointerleave", () => tip.style.display = "none");
 const legend = (types) => types.map(t => `<span><i style="background:${COL[t]}"></i>${t}</span>`).join("");
+
+fetch("../data/lab/execution.json").then(r => r.json()).then(E => {
+  const T = ["직접", "개인급여", "자치단체이전", "민간보조·위탁", "출연", "기타"], lo = .4, hi = 1, X = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
+  const A = E.median["사회부처"], B = E.median["그 외 부처"];
+  document.getElementById("c5").innerHTML = T.map(t => { const a = A[t].pace, b = B[t].pace, l = Math.min(a, b), r = Math.max(a, b);
+    return `<div class="drow"><div class="lb">${t}</div><div class="dtrack">${[.4, .6, .8, 1].map(v => `<div class="gl" style="left:${X(v)}"></div>`).join("")}
+      <div class="ln" style="left:${X(l)};width:calc(${X(r)} - ${X(l)})"></div>
+      <div class="pt b" style="left:${X(b)}" data-tip="<b>그 외 부처 · ${t}</b><br>7월말 집행률 중앙값 ${pct(b)}<br><span class='s'>사업 ${B[t].n.toLocaleString()}개</span>"></div>
+      <div class="pt a" style="left:${X(a)}" data-tip="<b>사회부처 · ${t}</b><br>7월말 집행률 중앙값 ${pct(a)}<br><span class='s'>사업 ${A[t].n.toLocaleString()}개</span>"></div></div></div>`; }).join("");
+  document.getElementById("c5x").innerHTML = [.4, .6, .8, 1].map(v => `<span style="left:${X(v)}">${pct(v, 0)}</span>`).join("");
+  const R = E.reg, cell = c => { const sig = Math.abs(c.b / c.se) > 1.96; return `<td class="${sig ? "sig" : "ns"}">${(c.b * 100 >= 0 ? "+" : "") + (c.b * 100).toFixed(1)}<span style="font-weight:400;color:var(--sub)"> ±${(c.se * 196).toFixed(1)}</span></td>`; };
+  document.getElementById("c6").innerHTML = `<thead><tr><th>집행유형</th><th>7월말 집행률<br>사회부처</th><th>7월말 집행률<br>전 부처</th><th>2025 불용률<br>사회부처</th><th>2025 불용률<br>전 부처</th></tr></thead><tbody>` +
+    T.slice(1).map(t => `<tr><td>${t}</td>${cell(R.pace["사회부처"].coef[t])}${cell(R.pace["전 부처"].coef[t])}${cell(R.un["사회부처"].coef[t])}${cell(R.un["전 부처"].coef[t])}</tr>`).join("") +
+    `<tr><td class="ns">사업 수</td><td class="ns">${R.pace["사회부처"].n.toLocaleString()}</td><td class="ns">${R.pace["전 부처"].n.toLocaleString()}</td><td class="ns">${R.un["사회부처"].n.toLocaleString()}</td><td class="ns">${R.un["전 부처"].n.toLocaleString()}</td></tr></tbody>`;
+}).catch(() => {});
 
 fetch("../data/lab/delivery.json").then(r => r.json()).then(D => {
   const P = D.projects, T = D.types, M = D.ministries;
