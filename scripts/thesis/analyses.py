@@ -73,6 +73,13 @@ pv['below_prev_actual'] = (pv['목표'] < pv['A_prev']).astype(int)
 RES['A3'] = dict(n=int(len(pv)), indicators=int(pv['ik'].nunique()), coef=coef_table(f3, 'gap'), asym_p=round(float(wt.pvalue), 4),
                  target_below_prev_actual=round(float(pv.loc[pv['gap'] > 0, 'below_prev_actual'].mean()), 3),
                  n_prev_over=int((pv['gap'] > 0).sum()))
+# 강건성: 부처 하나씩 빼고 다시 추정
+_loo = {}
+for _o in sorted(pv['기관'].unique()):
+    _d = pv[pv['기관'] != _o]; _f = smf.ols('dT ~ gap_pos + gap_neg + C(연도) + C(기관)', data=_d).fit(cov_type='HC1')
+    _loo[_o] = dict(n=int(len(_d)), pos=round(float(_f.params['gap_pos']), 3), neg=round(float(_f.params['gap_neg']), 3),
+                    asym_p=round(float(_f.wald_test('gap_pos = gap_neg', scalar=True).pvalue), 4))
+RES['A3']['leave_one_out'] = _loo
 
 # ---------- A4. 성과계획서 목표치 변경과 달성 ----------
 c = si[si['목표변경'].notna()].copy()
@@ -100,6 +107,17 @@ RES['A5'] = dict(all=dict(n=int(f5a.nobs), r2=round(f5a.rsquared, 3), coef=coef_
                  with_perf_ach=dict(n=int(f5c.nobs), r2=round(f5c.rsquared, 3), coef=coef_table(f5c, 'exec25') | coef_table(f5c, 'ach')),
                  median_dln27=round(float(p['dln27'].median()), 4))
 # 집행률 구간별 2027 증감 중앙값
+# 강건성: 부처 하나씩 뺀 추정과 부처별 추정
+_loo, _by = {}, {}
+for _o in sorted(p['기관'].unique()):
+    _d = p[p['기관'] != _o].dropna(subset=['exec25'])
+    _f = smf.ols('dln27 ~ exec25 + lsize + C(집행유형) + C(기관)', data=_d).fit(cov_type='HC1')
+    _loo[_o] = dict(n=int(_f.nobs), b=round(float(_f.params['exec25']), 3), p=round(float(_f.pvalues['exec25']), 4))
+    _e = p[p['기관'] == _o].dropna(subset=['exec25'])
+    if len(_e) >= 30:
+        _g = smf.ols('dln27 ~ exec25 + lsize + C(집행유형)', data=_e).fit(cov_type='HC1')
+        _by[_o] = dict(n=int(_g.nobs), b=round(float(_g.params['exec25']), 3), p=round(float(_g.pvalues['exec25']), 4))
+RES['A5']['leave_one_out'] = _loo; RES['A5']['by_org'] = _by
 p['exec_bin'] = pd.cut(p['exec25'], [0, .8, .9, .95, .99, 2], labels=['<80%', '80–90%', '90–95%', '95–99%', '99%+'])
 RES['A5']['by_exec'] = p.groupby('exec_bin')['dln27'].agg(n='size', med='median').round(4).reset_index().astype({'exec_bin': str}).to_dict('records')
 q['miss_l'] = q['miss'].map({0.0: '전 지표 달성', 1.0: '미달 지표 있음'})

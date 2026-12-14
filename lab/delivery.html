@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>누가 집행하고 무엇을 재나 · 실험실 · 클사무관의 예산프리즘</title>
-<meta name="description" content="사회부처 6곳 2025 성과보고서와 2027 예산안 비목·집행 데이터를 이어 본 실험 분석 (박사논문 준비 노트)">
+<meta name="description" content="사회부처 8곳 2025 성과보고서와 2027 예산안 비목·집행 데이터를 이어 본 실험 분석 (박사논문 준비 노트)">
 <meta name="theme-color" content="#0a0c10">
 <link rel="icon" href="../assets/icon-192.png">
 <style>
@@ -239,7 +239,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   </div>
 
   <h1>누가 집행하고, 무엇을 성과로 재나</h1>
-  <p class="lead"><span class="tag">실험 중</span>사회부처 6곳(보건복지부·고용노동부·교육부·성평등가족부·국가보훈부·질병관리청)의 <b>2025회계연도 성과보고서</b>를 모두 읽어 성과지표·목표·집행 실적을 뽑고, 예산프리즘의 <b>2027 예산안 세부사업 설명자료</b>(비목·집행·증감)에 사업 단위로 붙였습니다. 예산 데이터와 성과 데이터가 서로 어떤 관계인지, 상관·회귀·쏠림 추정·군집 분석으로 살펴본 박사논문 준비 노트입니다.</p>
+  <p class="lead"><span class="tag">실험 중</span>사회부처 8곳(보건복지부·고용노동부·교육부·성평등가족부·국가보훈부·질병관리청·문화체육관광부·기후에너지환경부)의 <b>2025회계연도 성과보고서</b>를 모두 읽어 성과지표·목표·집행 실적을 뽑고, 예산프리즘의 <b>2027 예산안 세부사업 설명자료</b>(비목·집행·증감)에 사업 단위로 붙였습니다. 예산 데이터와 성과 데이터가 서로 어떤 관계인지, 상관·회귀·쏠림 추정·군집 분석으로 살펴본 박사논문 준비 노트입니다.</p>
 
   <div class="kpis" id="kpis"><div class="loading">자료를 불러오는 중…</div></div>
 
@@ -258,14 +258,14 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   <section class="card notes">
     <h2>지금까지 확인된 것</h2>
     <ul class="find" id="finds">
-      <li><b>달성률은 100% 바로 위에 몰린다.</b> 실적이 숫자로 적힌 보조사업 성과지표 378개 중 95~100%는 27개, 100~105%는 169개입니다. 매끈한 분포라면 기대되는 수의 약 5.6배가 100~106% 구간에 있고, 6개 부처 모두 같은 모양입니다. 목표를 '딱 넘길 만큼' 잡거나 보고하는 행태와 맞는 결과입니다.</li>
-      <li><b>목표는 실적을 따라가지만 비대칭은 없다.</b> 전년에 목표를 넘으면 다음 목표가 오르고, 못 미치면 내려가는 정도가 비슷합니다(초과분 반영 0.66, 미달분 0.62). 다만 전년 실적이 목표를 넘은 경우의 45%는 새 목표를 전년 실적보다 낮게 잡았습니다.</li>
-      <li><b>예산은 성과가 아니라 집행을 본다.</b> 2027 정부안 증감은 성과지표 달성 여부와 관계가 없고, 2025 집행률과만 약하게 함께 움직입니다. 집행률과 달성률의 상관도 사실상 0입니다. 오히려 불용이 많이 난 사업일수록 달성률이 약간 높게 보고되고(ρ = 0.27), 불용 0% 사업을 빼도 그대로입니다(탐색 결과).</li>
-      <li><b>집행률은 집행구조를 반영한다.</b> 지자체·민간·출연기관으로 넘기는 사업은 돈을 넘기는 순간 '집행'으로 잡혀, 7월말 집행률이 직접 집행보다 20~32%p 높습니다.</li>
-      <li><b>지표 선택은 집행구조보다 부처를 따른다.</b> 간접 집행 사업일수록 산출·만족도 지표를 쓸 것이라는 가설은 지지되지 않았습니다(집행유형×지표 성격 p = 0.22). 대신 부처마다 지표 구성이 유의하게 다릅니다(p = 0.011).</li>
-      <li><b>목표 하향이 '달성'을 만든 경우가 있다.</b> 연중 목표를 내린 지표 14개 중 4개는 실적이 원래 목표에 못 미쳤지만 내린 목표로는 달성입니다.</li>
-      <li><b>허브 기관을 거쳐도 보고 행태는 같다.</b> 사업 10개 이상을 맡는 공공기관 27곳을 거치는 사업의 지표도 달성 비율과 100% 쏠림이 다르지 않습니다.</li>
-      <li><b>결과·과정 지표는 덜 달성된다.</b> 산출지표와 비교한 달성 오즈가 과정지표 0.22배(p = 0.016), 결과지표 0.42배(p = 0.055)입니다. 만족도 지표는 96%가 달성됩니다. 부처에게는 결과보다 산출·만족도 지표를 고를 유인이 있을 수 있습니다.</li>
+      <li><b>달성률은 100% 바로 위에 몰린다.</b> 실적이 숫자로 적힌 보조사업 성과지표 745개 중 95~100%는 44개, 100~105%는 309개입니다. 매끈한 분포라면 기대되는 수의 약 5.2배가 100~106% 구간에 있고, 8개 부처 모두 같은 모양입니다. 목표를 '딱 넘길 만큼' 잡거나 보고하는 행태와 맞는 결과입니다.</li>
+      <li><b>목표 톱니의 비대칭은 부처 관행이다.</b> 8개 부처를 합치면 전년 초과분은 다음 목표에 0.88, 미달분은 0.33만 반영되어 비대칭이 뚜렷합니다(p &lt; 0.001). 그러나 문화체육관광부를 빼면 0.66과 0.44로 차이가 사라집니다(p = 0.35). 전년 실적이 목표를 넘은 경우의 42%는 새 목표를 전년 실적보다 낮게 잡았습니다.</li>
+      <li><b>2027 예산 증감은 성과도 집행률도 설명하지 못한다.</b> 성과지표 달성 여부와는 관계가 없고, 6개 부처에서 보였던 집행률과의 관계(p = 0.026)도 8개 부처를 합치면 사라집니다(p = 0.47). 복지부·문체부·기후부는 각각 봐도 0에 가깝습니다. 불용이 많이 난 사업일수록 달성률이 약간 높게 보고되는 경향은 약해졌지만 남아 있습니다(ρ = 0.14, 탐색 결과).</li>
+      <li><b>집행률은 집행구조를 반영한다.</b> 지자체·민간·출연기관으로 넘기는 사업은 돈을 넘기는 순간 '집행'으로 잡혀, 7월말 집행률이 직접 집행보다 22~33%p 높습니다.</li>
+      <li><b>지표 선택은 집행구조보다 부처를 따른다.</b> 간접 집행 사업일수록 결과지표를 피할 것이라는 가설은 지지되지 않았습니다(로짓, 모두 p &gt; 0.1). 집행유형과 지표 성격의 연관은 표본이 늘며 유의해졌지만 약하고(크라메르 V 0.12), 부처와의 연관이 더 강합니다(V 0.20, p &lt; 0.001).</li>
+      <li><b>목표 하향이 '달성'을 만든 경우가 있다.</b> 연중 목표를 내린 지표 23개 중 10개는 실적이 원래 목표에 못 미쳤지만 내린 목표로는 달성입니다. 그래도 하향 지표 전체의 달성 오즈는 유지 지표의 0.34배(p = 0.048)로 낮습니다.</li>
+      <li><b>허브 기관을 거쳐도 보고 행태는 같다.</b> 사업 10개 이상을 맡는 공공기관 46곳을 거치는 사업의 지표도 달성 비율과 100% 쏠림이 다르지 않습니다.</li>
+      <li><b>결과·과정 지표는 덜 달성된다.</b> 산출지표와 비교한 달성 오즈가 과정지표 0.28배(p = 0.004), 결과지표 0.48배(p = 0.042)입니다. 만족도·산출 지표는 93%가 달성됩니다. 부처에게는 결과보다 산출·만족도 지표를 고를 유인이 있을 수 있습니다.</li>
     </ul>
     <p class="sub" style="margin:10px 0 0">모두 한 해(2025회계연도) 자료의 기술·상관 분석이며 인과를 뜻하지 않습니다.</p>
   </section>
@@ -284,14 +284,14 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   <div class="sec">결과 1 · 어떻게 보고하나</div>
   <section class="card">
     <h2>달성률은 목표 100% 바로 위에 몰린다</h2>
-    <p class="sub">보조사업 성과지표의 2025년 달성률(실적÷목표) 분포입니다. 막대 하나가 1%p 구간의 지표 수, 선은 97~106% 구간을 빼고 3차 다항식으로 그린 '쏠림이 없었다면' 분포입니다. 70~140% 밖의 지표는 그리지 않았습니다. 실적이 '집계중·정산중·이관' 등 숫자가 아닌 26개는 보고서에 달성률 0으로 적혀 있어도 미달이 아니라 결측으로 뺐습니다.</p>
+    <p class="sub">보조사업 성과지표의 2025년 달성률(실적÷목표) 분포입니다. 막대 하나가 1%p 구간의 지표 수, 선은 97~106% 구간을 빼고 3차 다항식으로 그린 '쏠림이 없었다면' 분포입니다. 70~140% 밖의 지표는 그리지 않았습니다. 실적이 '집계중·정산중·이관' 등 숫자가 아닌 41개는 보고서에 달성률 0으로 적혀 있어도 미달이 아니라 결측으로 뺐습니다.</p>
     <div class="legend"><span><i style="background:#5b6472"></i>지표 수</span><span><i style="background:var(--t1)"></i>쏠림 구간 97~106%</span><span><i style="background:none;border-top:2px dashed #e6e9ef;border-radius:0;height:0;width:16px"></i>쏠림이 없었다면</span></div>
     <p class="unit">지표 수</p>
     <div class="hist" id="h1"></div><div class="hx" id="h1x"></div>
     <details class="tbl"><summary>표로 보기</summary><div style="overflow-x:auto" id="h1t"></div></details>
     <div class="kv" id="h1k"></div>
     <h2 style="margin-top:14px;font-size:15.5px">부처별로 보면</h2>
-    <p class="sub">100% 바로 아래(95~100%)와 바로 위(100~105%)의 지표 수. 부처마다 위쪽이 3~12배 많습니다.</p>
+    <p class="sub">100% 바로 아래(95~100%)와 바로 위(100~105%)의 지표 수. 부처마다 위쪽이 3.5~24배 많고, 성평등가족부는 아래쪽이 0개입니다.</p>
     <div style="overflow-x:auto"><table class="reg" id="h2"></table></div>
     <h3 class="h3s">부처별 분포</h3>
     <p class="sub">80~130%를 2%p 구간으로 나눴습니다. 파란 막대가 100~106%, 점선이 100%입니다. 부처마다 지표 수가 달라 세로 눈금은 따로 잡았고, 왼쪽 위 숫자가 그 부처의 최대 막대 높이입니다.</p>
@@ -304,13 +304,13 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <p class="sub">본문 성과지표(2022~2025) 가운데 목표와 실적이 연속으로 있는 지표의 해마다 목표 변화를 전년 '실적−목표' 차이로 회귀했습니다(연도·부처 고정효과).</p>
     <div class="kv" id="g1"></div>
     <h3 class="h3s">전년 실적과 다음 해 목표 변화</h3>
-    <p class="sub">점 하나가 지표 하나의 한 해입니다. 가로는 전년 실적이 전년 목표의 몇 %였는지, 세로는 다음 해 목표가 얼마나 바뀌었는지(로그 눈금, % 표기)입니다. 주황 실선은 회귀 기울기(0 왼쪽 0.62, 오른쪽 0.66)를 원점에 맞춰 그린 것이고, 회색 점선은 실적 차이를 그대로 목표에 반영하는 경우(기울기 1)입니다.</p>
+    <p class="sub">점 하나가 지표 하나의 한 해입니다. 가로는 전년 실적이 전년 목표의 몇 %였는지, 세로는 다음 해 목표가 얼마나 바뀌었는지(로그 눈금, % 표기)입니다. 주황 실선은 회귀 기울기(0 왼쪽 0.33, 오른쪽 0.88)를 원점에 맞춰 그린 것이고, 회색 점선은 실적 차이를 그대로 목표에 반영하는 경우(기울기 1)입니다.</p>
     <div class="legend"><span><i style="background:var(--t1);border-radius:50%"></i>지표·연도</span><span><i style="background:none;border-top:2px solid var(--t2);border-radius:0;height:0;width:16px"></i>추정 기울기</span><span><i style="background:none;border-top:2px dashed #8a909c;border-radius:0;height:0;width:16px"></i>그대로 반영(기울기 1)</span></div>
     <div class="sc" id="g3"></div><div class="scx" id="g3x"></div><p class="axt">전년 실적 ÷ 전년 목표</p>
     <h2 style="margin-top:14px;font-size:15.5px">연중 목표 수정과 달성</h2>
-    <p class="sub">성과보고서 별첨 「목표치 변경 내역」을 보조사업 지표에 붙였습니다. 목표를 내린 지표가 더 잘 달성되지는 않았습니다(로짓, 부처 고정효과, 모두 p &gt; 0.1). 하향 사유는 대부분 실적 반영, 오기·불일치·신규 지표, 예산·대상 변화였습니다.</p>
+    <p class="sub">성과보고서 별첨 「목표치 변경 내역」을 보조사업 지표에 붙였습니다. 목표를 내린 지표는 오히려 덜 달성됐습니다(로짓, 부처 고정효과, 하향 오즈비 0.34, p = 0.048). 목표를 올린 지표는 차이가 없습니다(p = 0.13). 하향 사유는 대부분 실적 반영, 오기·불일치·신규 지표, 예산·대상 변화였습니다.</p>
     <div style="overflow-x:auto"><table class="reg" id="g2"></table></div>
-    <h3 class="h3s">목표를 바꾼 지표 45개: 원래 목표를 100으로 놓으면</h3>
+    <h3 class="h3s">목표를 바꾼 지표 83개: 원래 목표를 100으로 놓으면</h3>
     <p class="sub" id="g4s">선은 원래 목표(100)에서 바뀐 목표까지, 마름모는 실적입니다. 하향 지표 가운데 실적이 원래 목표에는 못 미쳤지만 내린 목표로는 '달성'이 된 지표가 있습니다. 값이 낮을수록 좋은 지표(대기 시간 등)는 방향이 반대입니다.</p>
     <div class="legend"><span><i style="background:var(--t1);border-radius:50%"></i>바뀐 목표</span><span><i class="dia" style="background:var(--t2)"></i>실적</span><span><i style="background:none;border-left:1px solid #8a909c;border-radius:0;width:1px"></i>원래 목표 = 100</span></div>
     <div class="db" id="g4"></div><div class="dbx" id="g4x"></div>
@@ -318,12 +318,12 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
 
   <div class="sec">결과 3 · 무엇이 예산으로 이어지나</div>
   <section class="card">
-    <h2>2027 예산 증감은 성과보다 집행을 본다</h2>
+    <h2>2027 예산 증감은 성과도 집행률도 설명하지 못한다</h2>
     <p class="sub">세부사업의 log(2027 정부안) − log(2026 예산)을 성과와 집행 변수로 회귀했습니다. 규모·집행유형·부처 고정효과를 통제하고 강건 표준오차(HC1)를 썼습니다. 굵은 값은 95% 수준에서 0과 다릅니다.</p>
     <div style="overflow-x:auto"><table class="reg" id="b1"></table></div>
-    <p class="sub" style="margin-top:10px">집행률 계수 0.71은 2025 집행률이 10%p 높으면 2027 증감이 약 7% 크다는 뜻입니다. 성과지표가 있는 사업으로 좁히면 표본이 줄어 유의성이 사라집니다. 성과 변수(미달 지표 유무, 평균 달성률)는 어느 모형에서도 유의하지 않습니다.</p>
+    <p class="sub" style="margin-top:10px">6개 부처만 볼 때 집행률 계수는 0.71(p = 0.026)이었지만, 8개 부처에서는 0.12(p = 0.47)입니다. 부처별로 따로 돌리면 고용노동부·국가보훈부·성평등가족부는 양(+), 질병관리청은 음(−)이고, 사업이 많은 보건복지부·문화체육관광부·기후에너지환경부는 0에 가깝습니다. 어느 부처를 하나 빼도 8개 부처 계수는 유의하지 않습니다(p ≥ 0.23). 성과 변수(미달 지표 유무, 평균 달성률)는 어느 모형에서도 유의하지 않습니다.</p>
     <h2 style="margin-top:16px;font-size:15.5px">변수 사이의 순위상관</h2>
-    <p class="sub">세부사업 단위 스피어만 상관입니다. 같은 값이 두 번 나오지 않게 아래쪽 절반만 그렸고, 숫자는 p &lt; 0.05인 칸에만 적었습니다. 칸에 손을 올리면 ρ, p값, 사업 수가 보입니다. 성과(평균 달성률)는 집행률·2027 증감과 상관이 없습니다(|ρ| &lt; 0.06). 눈에 띄는 것은 2025 불용률과의 양의 상관(ρ = 0.27, 116개)입니다. 돈을 다 못 쓴 사업도 목표는 달성했다고 보고한다는 뜻일 수 있지만, 36쌍을 한꺼번에 본 탐색 결과라 우연일 가능성도 있습니다.</p>
+    <p class="sub">세부사업 단위 스피어만 상관입니다. 같은 값이 두 번 나오지 않게 아래쪽 절반만 그렸고, 숫자는 p &lt; 0.05인 칸에만 적었습니다. 칸에 손을 올리면 ρ, p값, 사업 수가 보입니다. 성과(평균 달성률)는 집행률·2027 증감과 상관이 거의 없습니다(|ρ| ≤ 0.09). 눈에 띄는 것은 2025 불용률과의 약한 양의 상관(ρ = 0.14, 241개)입니다. 돈을 다 못 쓴 사업도 목표는 달성했다고 보고한다는 뜻일 수 있지만, 36쌍을 한꺼번에 본 탐색 결과라 우연일 가능성도 있습니다.</p>
     <div style="overflow-x:auto"><div class="corr" id="b2"></div></div>
     <div class="dleg"><span>−0.8 이하</span><div class="g" style="background:linear-gradient(90deg,#eb6263,#383838,#338ced)"></div><span>+0.8 이상</span><span style="margin-left:8px">숫자는 p &lt; 0.05인 칸만</span></div>
     <details class="tbl"><summary>표로 보기</summary><div style="overflow-x:auto" id="b2t"></div></details>
@@ -352,7 +352,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   <section class="card">
     <h2>집행률은 무엇을 재나</h2>
     <p class="sub">이전형 사업의 '집행'은 지자체·민간·출연기관에 돈을 넘긴 시점입니다. 최종 수혜자에게 쓰였는지는 이 숫자에 담기지 않습니다. 아래는 전 부처 세부사업의 2026년 7월말 집행률(예산현액 대비) 중앙값입니다.</p>
-    <div class="legend"><span><i style="background:#e6e9ef;border-radius:50%"></i>사회부처 6곳</span><span><i class="ol" style="color:#9aa1ad;border-radius:50%"></i>그 외 부처</span></div>
+    <div class="legend"><span><i style="background:#e6e9ef;border-radius:50%"></i>사회부처 8곳</span><span><i class="ol" style="color:#9aa1ad;border-radius:50%"></i>그 외 부처</span></div>
     <div id="c5"></div><div class="daxis" id="c5x"></div>
     <details class="tbl"><summary>표로 보기</summary><div id="c5t"></div></details>
     <h2 style="margin-top:16px;font-size:15.5px">직접 집행 사업과의 차이 (회귀)</h2>
@@ -362,14 +362,14 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
 
   <section class="card">
     <h2>집행구조와 성과지표 성격</h2>
-    <p class="sub">보조사업 지표 378개를 지표명 낱말로 결과·과정·산출·만족도로 나누고, 사업명으로 집행유형을 붙인 282개를 셌습니다. 칸이 진할수록 지표가 많습니다. 자치단체이전·민간보조 사업이 결과지표를 덜 쓰거나 만족도를 더 쓴다는 근거는 없었습니다(로짓, 부처 고정효과·규모 통제, p ≥ 0.10).</p>
+    <p class="sub">보조사업 지표 745개를 지표명 낱말로 결과·과정·산출·만족도로 나누고, 사업명으로 집행유형을 붙인 542개를 셌습니다. 칸이 진할수록 지표가 많습니다. 자치단체이전·민간보조 사업이 결과지표를 덜 쓰거나 만족도를 더 쓴다는 근거는 없었습니다(로짓, 부처 고정효과·규모 통제, p ≥ 0.10).</p>
     <div id="c3"></div>
     <h2 style="margin-top:18px;font-size:15.5px">지표 성격별 달성</h2>
     <p class="sub">달성 비율과, 그 가운데 100~105%에 걸친 지표 비율입니다. 오른쪽 값은 집행유형·규모·부처를 통제한 로짓의 달성 오즈비(산출 = 1)입니다.</p>
     <div class="legend"><span><i style="background:var(--t1)"></i>달성(100% 이상) 비율</span><span><i class="ol" style="color:var(--t1)"></i>100~105% 비율</span></div>
     <div id="c7"></div>
     <h3 class="h3s">지표 구성을 가르는 것은 집행구조인가, 부처인가</h3>
-    <p class="sub">부처별 지표 성격 구성입니다. 집행유형과 지표 성격의 연관은 약하고 유의하지 않지만, 부처와 지표 성격은 유의하게 연관됩니다. 정책수단론 가설 대신 '부처 관행'을 다음 연구 질문으로 삼을 근거입니다.</p>
+    <p class="sub">부처별 지표 성격 구성입니다. 집행유형과 지표 성격도 유의하게 연관되지만(p = 0.014) 크기는 작고, 부처와의 연관이 더 강합니다. 문화체육관광부는 산출·만족도가 79%, 질병관리청은 결과가 55%입니다. 정책수단론 가설 대신 '부처 관행'을 다음 연구 질문으로 삼을 근거입니다.</p>
     <div class="legend" id="c8l"></div>
     <div id="c8"></div>
     <div class="kv" id="c8k" style="grid-template-columns:repeat(2,1fr)"></div>
@@ -397,7 +397,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div class="net" id="net"><div class="ld">관계망을 불러오는 중…</div><div class="zb"><button id="nzi" aria-label="확대">+</button><button id="nzo" aria-label="축소">−</button><button id="nzf" aria-label="전체 보기">⤢</button></div></div>
     <div class="netinfo" id="ninfo" aria-live="polite">노드를 누르면 연결된 노드와 정보가 여기에 나옵니다.</div>
     <details class="tbl"><summary>표로 보기 · 연결이 많은 노드</summary><div style="overflow-x:auto" id="ntb"></div></details>
-    <p class="sub" style="margin:8px 0 0">시행주체는 사업 2개 이상을 맡은 기관만 그렸고, '부처 직접'·'지방자치단체' 일반 표기는 뺐습니다. 노트 2,370개 전체는 <a href="../data/lab/obsidian_vault.zip" download>옵시디언 볼트(zip, 1.5MB)</a>로 내려받아 옵시디언의 그래프 보기로 열 수 있습니다.</p>
+    <p class="sub" style="margin:8px 0 0">시행주체는 사업 2개 이상을 맡은 기관만 그렸고, '부처 직접'·'지방자치단체' 일반 표기는 뺐습니다. 노트 4,388개 전체는 <a href="../data/lab/obsidian_vault.zip" download>옵시디언 볼트(zip, 2.8MB)</a>로 내려받아 옵시디언의 그래프 보기로 열 수 있습니다.</p>
   </section>
 
   <section class="card" id="treecard">
@@ -413,7 +413,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
 
   <section class="card">
     <h2>성과지표 찾아보기</h2>
-    <p class="sub">6개 부처 2025 성과보고서 별첨 「보조사업 성과달성 현황」에서 실적이 숫자로 적힌 지표 378개입니다. 달성률이 <span class="rate-near">파란 굵은 글씨</span>면 100~105%, <span class="rate-lo">주황</span>이면 미달입니다.</p>
+    <p class="sub">8개 부처 2025 성과보고서 별첨 「보조사업 성과달성 현황」에서 실적이 숫자로 적힌 지표 745개입니다. 달성률이 <span class="rate-near">파란 굵은 글씨</span>면 100~105%, <span class="rate-lo">주황</span>이면 미달입니다.</p>
     <div class="filters">
       <select id="im" aria-label="부처"><option value="">전체 부처</option></select>
       <select id="ik" aria-label="지표 성격"><option value="">전체 지표 성격</option></select>
@@ -444,25 +444,24 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
 
   <section class="card thesis notes">
     <h2>논문으로 가져가면</h2>
-    <p style="margin:4px 0 8px">네 결과를 묶으면, 사회부처 성과관리는 성과를 '측정'하기보다 목표를 '충족했다고 보고'하는 방식으로 작동하고, 예산은 그 보고가 아니라 집행 실적을 본다는 가설에 이릅니다.</p>
+    <p style="margin:4px 0 8px">네 결과를 묶으면, 사회부처 성과관리는 성과를 '측정'하기보다 목표를 '충족했다고 보고'하는 방식으로 작동하고, 예산 편성은 그 보고도 집행 실적도 체계적으로 보지 않는다는 가설에 이릅니다. 그리고 목표 톱니·지표 구성처럼 부처마다 다른 관행이 반복해서 나타납니다.</p>
     <ul>
       <li><b>1장 측정의 지도</b>: 지표 성격 분포와 집행구조 유형(결과 4)</li>
       <li><b>2장 측정의 행태</b>: 100% 쏠림과 목표 설정(결과 1·2)</li>
       <li><b>3장 측정의 환류</b>: 예산이 보는 정보와 보지 않는 정보(결과 3), 집행률이라는 지표의 구조적 편향(결과 4)</li>
     </ul>
-    <p style="margin:8px 0 4px">정책수단론의 핵심 가설(간접 집행 → 산출·만족도 지표)은 이 표본에서 기각되었고, 지표 구성은 부처에 따라 달랐습니다(카이제곱 p = 0.011, 크라메르 V 0.16). 부처 관행(조직 문화, 평가 대응 방식)이 지표 선택을 설명하는지가 새 연구 질문이 됩니다. 시행주체 연결망(허브 기관)은 보고 행태와 관련이 없었습니다.</p>
+    <p style="margin:8px 0 4px">정책수단론의 핵심 가설(간접 집행 → 결과지표 회피)은 이 표본에서 지지되지 않았고, 지표 구성은 집행유형(V 0.12)보다 부처(χ²(21) = 86.4, p &lt; 0.001, V 0.20)를 더 따랐습니다. 목표 톱니의 비대칭도 문화체육관광부 한 곳이 만듭니다. 부처 관행(조직 문화, 평가 대응 방식)이 지표 선택을 설명하는지가 새 연구 질문이 됩니다. 시행주체 연결망(허브 기관)은 보고 행태와 관련이 없었습니다.</p>
     <p style="margin:12px 0 2px"><b>한계</b></p>
     <ul>
-      <li>한 해(2025회계연도), 6개 부처. 문화체육관광부와 기후에너지환경부는 아직 붙이지 않았습니다.</li>
+      <li>한 해(2025회계연도), 8개 부처. 6개 부처에서 8개 부처로 넓히자 예산–집행률 관계와 목표 톱니 결과가 바뀌었습니다. 부처 구성에 민감한 결과라는 뜻입니다.</li>
       <li>지표 성격은 자동 분류한 1차 값이라 2인 코딩과 일치도 검증이 필요합니다.</li>
-      <li>사업명 일치로 연결해 사업의 77%, 지표의 75%만 이어졌습니다. 실적이 집계되지 않은 지표 26개는 뺐습니다.</li>
+      <li>사업명 일치로 연결해 사업의 76%, 지표의 73%만 이어졌습니다. 실적이 집계되지 않은 지표 41개는 뺐습니다.</li>
       <li>성과보고서(2025)와 설명자료(2027 정부안)의 시점이 다르고, 2026 통합 재정사업 성과평가 등급은 아직 붙이지 못했습니다.</li>
       <li>모든 추정치는 상관관계입니다. 성과를 재기 어려운 사업이 처음부터 이전형으로 설계되는 선택 편의를 배제하지 못했습니다.</li>
     </ul>
     <p style="margin:12px 0 2px"><b>다음 단계</b></p>
     <ul>
-      <li>문체부·기후에너지환경부 보고서 추가</li>
-      <li>2016~2024회계연도 PDF 보고서로 패널을 만들어 톱니 효과의 연도별 변화, 2026 통합평가 전후 비교</li>
+            <li>2016~2024회계연도 PDF 보고서로 패널을 만들어 톱니 효과의 연도별 변화, 2026 통합평가 전후 비교</li>
       <li>2026 통합평가 사업별 등급 연결: 자기보고 달성률과 외부 평가 등급 비교</li>
       <li>지표 성격 수작업 코딩, 이전형 사업의 최종 집행(e나라도움·지방재정 실집행) 연결</li>
     </ul>
@@ -471,11 +470,11 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   <section class="card notes">
     <h2>방법과 한계</h2>
     <ul>
-      <li><b>자료</b>: 열린재정 공개 2025회계연도 성과보고서(HWPX) 6개 부처를 <code>scripts/perf/parse_report.py</code>로 읽고, 2027년 예산안 세부사업 설명자료(비목별 내역)에 (부처, 세부사업명)으로 붙였습니다. 공개 자료만 썼습니다.</li>
-      <li><b>정합성</b>: 두 자료에 모두 있는 사업 652개의 2025 결산액은 92.8%가 1% 안에서 일치합니다(순위상관 0.98). 어긋나는 사업은 대부분 사업 범위가 다른 경우입니다.</li>
-      <li><b>파싱 검증</b>: 보고서 집행률은 결산÷현액과 2,349행 중 99.7%, 보조사업 달성률은 실적÷목표와 297개 중 99%가 맞습니다. 분석에는 보고서에 적힌 달성률을 그대로 썼고, 계산값과 다른 5개 가운데 2개는 오기로 보입니다(예: 목표 91.0·실적 92.6인데 1,018%). 고치면 100~105% 구간이 오히려 늘어 결론은 바뀌지 않습니다.</li>
+      <li><b>자료</b>: 열린재정 공개 2025회계연도 성과보고서(HWPX) 8개 부처를 <code>scripts/perf/parse_report.py</code>로 읽고, 2027년 예산안 세부사업 설명자료(비목별 내역)에 (부처, 세부사업명)으로 붙였습니다. 공개 자료만 썼습니다.</li>
+      <li><b>정합성</b>: 두 자료에 모두 있는 사업 1,082개의 2025 결산액은 91.8%가 1% 안에서 일치합니다(순위상관 0.98). 어긋나는 사업은 대부분 사업 범위가 다른 경우입니다.</li>
+      <li><b>파싱 검증</b>: 보고서 집행률은 결산÷현액과 4,081행 중 99.7%, 보조사업 달성률은 실적÷목표와 744개 중 99.3%가 맞습니다. 새로 붙인 문화체육관광부·기후에너지환경부는 두 검증 모두 99.9~100%입니다. 분석에는 보고서에 적힌 달성률을 그대로 썼고, 계산값과 다른 5개 가운데 2개는 오기로 보입니다(예: 목표 91.0·실적 92.6인데 1,018%). 고치면 100~105% 구간이 오히려 늘어 결론은 바뀌지 않습니다.</li>
       <li><b>집행 경로</b>: 개인급여 = 310 보전금 + 320-03 연금지급금 + 320-04 보험금 + 320-06 구호및교정비 / 자치단체이전 = 330 / 민간보조·위탁 = 320-01·02·07·08 / 출연 = 350·360 / 기타 = 340 해외이전, 320-05 이차보전, 450·460·470 융자·출자·예치 / 직접 = 나머지(320-09 고용부담금 포함).</li>
-      <li><b>민감도</b>: 실적이 숫자가 아닌 지표 26개를 '미달'로 넣으면 달성 비율은 81%, 결과지표 달성 오즈비는 0.38(p = 0.01)로 더 낮아집니다. 본문은 이들을 결측으로 뺀 보수적 값입니다.</li>
+      <li><b>민감도</b>: 실적이 숫자가 아닌 지표 41개를 '미달'로 넣으면 달성 비율은 84.5%, 결과지표 달성 오즈비는 0.48(p = 0.015)입니다. 본문은 이들을 결측으로 뺀 보수적 값입니다.</li>
       <li><b>쏠림 추정</b>: 70~140% 1%p 구간 개수에 97~106%를 뺀 3차 다항식을 맞추고, 100~106% 실제와 기대의 비를 부트스트랩 500회로 구간 추정했습니다.</li>
       <li><b>모형</b>: 톱니 OLS(연도·부처 고정효과, HC1), 목표 수정·지표 성격 로짓(부처 고정효과), 예산 증감 OLS(HC1), 집행률 OLS(소관 군집 표준오차), 비목 구성 k-평균(k = 5), 부처·집행유형×지표 성격 카이제곱(크라메르 V).</li>
       <li><b>연결망</b>: 설명자료의 내역사업별 시행주체를 '/·,'로 나누고 지자체 표기는 '지방자치단체', 부처·직접수행은 '부처 직접'으로 묶어 사업–기관 이분 연결망을 만들었습니다. 허브는 사업 10개 이상을 맡는 기관입니다.</li>
@@ -531,8 +530,8 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
   // KPI
   const A2 = S.A2;
   $("kpis").innerHTML = [
-    [P.length.toLocaleString(), "사회부처 6곳 세부사업<br>(비목 표가 있는 사업)"],
-    [A2.n + "개", `보조사업 성과지표<br>달성 ${pct(A2.achieved, 0)} · 6개 부처 2025`],
+    [P.length.toLocaleString(), "사회부처 8곳 세부사업<br>(비목 표가 있는 사업)"],
+    [A2.n + "개", `보조사업 성과지표<br>달성 ${pct(A2.achieved, 0)} · 8개 부처 2025`],
     [A2.excess_ratio.toFixed(1) + "배", "달성률 100~106% 구간의<br>기대 대비 지표 수"],
     ["ρ " + (Math.abs(S.A8.spearman) < .05 ? "≈ 0" : S.A8.spearman.toFixed(2)), "집행률과 성과 달성률의<br>상관 (사업 " + S.A8.n + "개)"]
   ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
@@ -651,7 +650,7 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
   // ---- 목표 수정 전→후 덤벨 ----
   { const D14 = S.A14, lo = 50, hi = 160, X = v => (Math.min(hi, Math.max(lo, v)) - lo) / (hi - lo) * 100, tk = [60, 80, 100, 120, 140, 160];
     const down = D14.filter(r => r.ch === "하향"), rescued = down.filter(r => r.ar < 100 && r.r >= 100).length;
-    $("g4s").innerHTML = `선은 원래 목표(100)에서 바뀐 목표까지, 마름모는 실적입니다. 하향 ${down.length}개 중 <b>${rescued}개</b>는 실적이 원래 목표에 못 미쳤지만 내린 목표로는 '달성'입니다. 값이 낮을수록 좋은 지표(대기 시간 등)는 방향이 반대입니다. ${hi}을 넘는 값은 오른쪽 끝에 놓았습니다.`;
+    $("g4s").innerHTML = `선은 원래 목표(100)에서 바뀐 목표까지, 마름모는 실적입니다. 하향 ${down.length}개 중 <b>${rescued}개</b>는 실적이 원래 목표에 못 미쳤지만 내린 목표로는 '달성'입니다. 값이 낮을수록 좋은 지표(대기 시간 등)는 방향이 반대입니다. ${lo} 아래와 ${hi} 위의 값은 각각 왼쪽·오른쪽 끝에 놓았습니다. 목표를 원래의 절반 아래로 내린 지표도 있어(예: 화학안전관리 검사 적합률 100 → 4.9) 왼쪽 끝에 겹칩니다.`;
     const row = r => { const a = Math.min(100, r.tr), b = Math.max(100, r.tr);
       return `<div class="lb" title="${esc(r.i)}">${esc(r.i)}</div><div class="tr">${tk.map(v => `<div class="gl" style="left:${X(v)}%"></div>`).join("")}<div class="z" style="left:${X(100)}%"></div>
         <div class="ln" style="left:${X(a)}%;width:${X(b) - X(a)}%"></div><div class="tg" tabindex="0" style="left:${X(r.tr)}%" data-tip="<b>${esc(r.i)}</b><br>${esc(r.o)} · 목표 ${r.ch}<br>원래 목표 ${r.b} → ${r.t} (${r.tr})<br>실적 ${r.a} (${r.ar})${r.why ? `<br><span class='s'>${esc(r.why)}</span>` : ""}"></div>
@@ -661,7 +660,7 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
 
   // ---- 불용률 산점도 ----
   { const A = S.A15, mxU = 60, X = u => Math.sqrt(Math.min(mxU, u) / mxU) * 100, ylo = 60, yhi = 200, Y = v => (yhi - Math.min(yhi, Math.max(ylo, v))) / (yhi - ylo) * 100;
-    $("b3s").innerHTML = `불용률이 있는 사업 ${A.n}개입니다. 순위상관 ρ = ${A.rho}(${pv(A.p)})이고, 불용률 0%인 사업을 빼도 ρ = ${A.rho_pos}(${pv(A.p_pos)})로 남습니다. 아래 구간별 중앙값을 보면 불용률 1% 이상 사업의 달성률(107~109%)이 1% 미만 사업(102% 안팎)보다 높습니다. 다만 구간 사이 차이는 크지 않고, 점 4개는 평균 달성률 200%(상한)에 걸려 있습니다.`;
+    $("b3s").innerHTML = `불용률이 있는 사업 ${A.n}개입니다. 순위상관 ρ = ${A.rho}(${pv(A.p)})이고, 불용률 0%인 사업을 빼도 ρ = ${A.rho_pos}(${pv(A.p_pos)})로 남습니다. 아래 구간별 중앙값을 보면 불용률 1% 이상 사업의 달성률(107~108%)이 1% 미만 사업(103% 안팎)보다 높습니다. 다만 구간 사이 차이는 크지 않고, 점 8개는 평균 달성률 200%(상한)에 걸려 있습니다.`;
     $("b3").innerHTML = [80, 100, 120, 150, 200].map(v => `<div class="gl" style="top:${Y(v)}%"><span>${v}%</span></div>`).join("") + [1, 5, 10, 25, 50].map(u => `<div class="gv" style="left:${X(u)}%"></div>`).join("") +
       `<div class="ref" style="left:0;right:0;top:${Y(100)}%;border-top:1px dashed #8a909c"></div>` +
       A.pts.map(r => `<div class="d" style="left:${X(r.u)}%;top:${Y(r.a)}%" data-tip="<b>${esc(r.n)}</b><br>${esc(r.o)}<br>불용률 ${r.u}% · 평균 달성률 ${r.a}%<br><span class='s'>지표 ${r.k}개</span>"></div>`).join("");
@@ -725,7 +724,7 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
   document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; dir = sortK === k ? -dir : (k === "n" || k === "t" ? 1 : -1); sortK = k;
     document.querySelectorAll("th[data-k]").forEach(h => h.textContent = h.textContent.replace(/ [▾▴]$/, "")); th.textContent += dir < 0 ? " ▾" : " ▴"; draw(); });
   draw();
-  $("src").textContent = `출처: 열린재정 공개 2025회계연도 성과보고서(6개 부처), 2027년 예산안 세부사업 설명자료(비목별 내역). 자료 생성 ${S.meta.built} · 연결 사업 ${S.meta.linked}/${S.meta.projects}, 연결 지표 ${S.meta.ind_linked}/${S.meta.indicators}`;
+  $("src").textContent = `출처: 열린재정 공개 2025회계연도 성과보고서(8개 부처), 2027년 예산안 세부사업 설명자료(비목별 내역). 자료 생성 ${S.meta.built} · 연결 사업 ${S.meta.linked}/${S.meta.projects}, 연결 지표 ${S.meta.ind_linked}/${S.meta.indicators}`;
 }).catch(e => { $("kpis").innerHTML = `<div class="loading">자료를 불러오지 못했습니다: ${esc(e.message)}</div>`; });
 // ================= 관계망 · Tidy Tree (보일 때 d3와 자료를 불러옴) =================
 const loadD3 = () => window.d3 ? Promise.resolve() : new Promise((res, rej) => { const sc = document.createElement("script"); sc.src = "https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"; sc.onload = res; sc.onerror = rej; document.head.appendChild(sc); });
