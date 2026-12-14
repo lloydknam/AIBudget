@@ -119,6 +119,8 @@ button{font:inherit;color:inherit}
 /* 트리 보기: 가로 스크롤, 베지에 곡선, 가지 굵기·그라데이션, 경로 강조 */
 .tree{position:absolute;inset:0;background:var(--card);border-radius:14px;overflow:auto;-webkit-overflow-scrolling:touch}
 .tree svg{display:block}
+/* PC(마우스): 차트 위 휠은 페이지 스크롤로 넘긴다. 트리 이동은 드래그로 한다 (스크롤바 자체 휠 이동을 끔) */
+@media (min-width:641px) and (hover:hover) and (pointer:fine){.tree{overflow:hidden}}
 .tree .lk{fill:none;stroke-linecap:round;transition:opacity .2s,stroke .2s}
 .tree .tn circle{transition:fill .2s,stroke .2s}
 .tree .tn text{font-size:13px;font-weight:600;fill:var(--ink);cursor:pointer;font-family:inherit}
