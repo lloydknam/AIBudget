@@ -153,7 +153,6 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 @media (max-width:640px){.gbox{font-size:13.6px;line-height:1.4;padding:10px 12px}}
 /* 국민혜택 상단 검색: 이름·상황 입력 + 빠른 칩 */
 .bq-card{padding:14px 16px}
-.bq-lab{display:block;font-weight:700;font-size:14px;margin:0 0 8px}
 #bq{width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:rgba(255,255,255,.05);color:inherit;-webkit-appearance:none;appearance:none}
 #bq::placeholder{color:inherit;opacity:.5}
 #bq:focus{outline:none;border-color:var(--gold)}
@@ -1453,13 +1452,13 @@ function drawBenefit() {
   view(`
   <div class="bn">
   <div class="card bq-card">
-    <label class="bq-lab" for="bq">혜택 이름이나 상황으로 찾기</label>
+    <h2><label for="bq">검색으로 찾기</label></h2>
     <input id="bq" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 기초연금, 월세, 혼자 사는데 밥 챙기기" value="${esc(BS.q || "")}">
     <div class="bq-chips" role="group" aria-label="빠른 검색">${BQ_CHIPS.map(([k, l]) => `<button type="button" data-q="${esc(k)}">${esc(l)}</button>`).join("")}</div>
     <div id="bqRes">${bqHTML()}</div>
   </div>
   <div class="card${person ? " pfilter" : ""}">
-    <h2>${person ? "나에게 맞는 정부 혜택" : "사업 단계에서 찾는 지원"}</h2>
+    <h2>${person ? "조건으로 찾기" : "사업 단계에서 찾는 지원"}</h2>
     <div class="sub bdesc">${person ? "나이·가구 조건을 고르면 받을 수 있는 혜택을 보여줍니다." : "사업 단계·업종을 고르면 해당 지원을 모아 보여줍니다."} 선택 정보는 저장되지 않습니다.</div>
     <div class="bstep"><b>1단계</b>누구를 위한 혜택인가요?</div>
     <div class="bmode">
