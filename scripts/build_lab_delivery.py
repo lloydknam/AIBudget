@@ -56,9 +56,10 @@ def projects():
     out = []
     for f in sorted(glob.glob(os.path.join(ROOT, "desc", "*.json.gz"))):
         d = json.load(gzip.open(f))
-        if d.get("ministry") not in SOC:
-            continue
+        # 전 부처 범위 (SOC는 사회부처 비교군 표시용으로만 쓴다)
         bl = d.get("blocks", [])
+        if not d.get("ministry") or "blocks" not in d:
+            continue
         p = {"id": d.get("id"), "m": d["ministry"], "n": d.get("name", "")}
         t = tbl_after(bl, ["코드·명칭"])
         if t and len(t) >= 3:
@@ -125,7 +126,7 @@ def main():
     projs = projects()
     out = {"built": datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).strftime("%Y-%m-%d"),
            "basis": "2027년 예산안 세부사업 설명자료 비목별 내역 (2027 정부안, 없으면 2026 예산)",
-           "unit": "백만원", "ministries": SOC, "types": TYPES,
+           "unit": "백만원", "ministries": sorted({p["m"] for p in projs}), "social_core": SOC, "types": TYPES,
            "projects": projs, "perf": perf_sample(projs)}
     dst = os.path.join(ROOT, "data", "lab", "delivery.json")
     json.dump(out, open(dst, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))

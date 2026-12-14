@@ -1,13 +1,15 @@
-"""사회부처 8곳 2025 성과보고서 × 예산프리즘 설명자료 → 세부사업 단위 마스터 데이터"""
+"""전 부처(성과보고서 61개 기관) 2025 성과보고서 × 예산프리즘 설명자료 → 세부사업 단위 마스터 데이터"""
 import pandas as pd, numpy as np, re, json, gzip, glob, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 from build_lab_delivery import tbl_after, kind_of, num, yn
 
-R = os.path.join(ROOT, 'data/lab/perf/social_2025')   # scripts/perf/parse_report.py 출력
+R = os.path.join(ROOT, 'data/lab/perf/all_2025')   # perfparse/parse_report.py 출력 (61개 기관)
 OUT = os.path.join(ROOT, 'data/lab/thesis')
 os.makedirs(OUT, exist_ok=True)
-SOC = ['보건복지부', '고용노동부', '교육부', '성평등가족부', '국가보훈부', '질병관리청', '문화체육관광부', '기후에너지환경부']
+SOC = None  # None = 전 부처. 보고서 기관명과 설명자료 부처명의 개편 전후 차이는 ALIAS로 맞춘다
+ALIAS = {'재정경제부': '기획재정부', '기획예산처': '기획재정부',
+         '진실·화해를위한과거사정리위원회': '진실화해를위한과거사정리위원회'}
 key = lambda x: re.sub(r'[^가-힣A-Za-z0-9]', '', str(x))
 org = lambda s: s.str.replace(r'\s', '', regex=True)
 
@@ -15,7 +17,9 @@ org = lambda s: s.str.replace(r'\s', '', regex=True)
 rows = []
 for f in sorted(glob.glob(os.path.join(ROOT, 'desc/*.json.gz'))):
     d = json.load(gzip.open(f))
-    if d.get('ministry') not in SOC:
+    if SOC is not None and d.get('ministry') not in SOC:
+        continue
+    if 'blocks' not in d:
         continue
     bl = d['blocks']
     t = tbl_after(bl, ['비목별예산내역', '비목별계획내역'])
@@ -36,7 +40,7 @@ for f in sorted(glob.glob(os.path.join(ROOT, 'desc/*.json.gz'))):
     if not mix:
         continue
     tot = sum(mix.values())
-    rec = dict(id=d['id'], 기관=d['ministry'], 사업명=d['name'], k=key(d['name']), 집행유형=max(mix, key=mix.get),
+    rec = dict(id=d['id'], 기관=re.sub(r'\s', '', ALIAS.get(d['ministry'], d['ministry'])), 설명부처=d['ministry'], 사업명=d['name'], k=key(d['name']), 집행유형=max(mix, key=mix.get),
                **{'비중_' + a: mix.get(a, 0) / tot for a in ['개인급여', '자치단체이전', '민간보조·위탁', '출연', '직접', '기타']}, **s)
     ft = tbl_after(bl, ['사업지원형태'])
     if ft and len(ft) >= 2:
