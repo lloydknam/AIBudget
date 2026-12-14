@@ -1,0 +1,113 @@
+{
+ "placebo": [
+  {
+   "cutoff": 85,
+   "inside": 5,
+   "neighbour_mean": 2.9,
+   "ratio": 1.72,
+   "p": 0.16822292368055092
+  },
+  {
+   "cutoff": 90,
+   "inside": 6,
+   "neighbour_mean": 6.3,
+   "ratio": 0.95,
+   "p": 0.6012282699271378
+  },
+  {
+   "cutoff": 95,
+   "inside": 9,
+   "neighbour_mean": 56.1,
+   "ratio": 0.16,
+   "p": 0.9999999999999988
+  },
+  {
+   "cutoff": 100,
+   "inside": 434,
+   "neighbour_mean": 47.3,
+   "ratio": 9.18,
+   "p": 3.1112082556230797e-252
+  },
+  {
+   "cutoff": 105,
+   "inside": 57,
+   "neighbour_mean": 94.7,
+   "ratio": 0.6,
+   "p": 0.9999882419031809
+  },
+  {
+   "cutoff": 110,
+   "inside": 43,
+   "neighbour_mean": 31.0,
+   "ratio": 1.39,
+   "p": 0.023705050333653298
+  },
+  {
+   "cutoff": 115,
+   "inside": 17,
+   "neighbour_mean": 20.3,
+   "ratio": 0.84,
+   "p": 0.7977134954812966
+  }
+ ],
+ "concentration": {
+  "org_n_indicator": 46,
+  "hhi_indicator": 0.0708,
+  "top5_indicator": 0.516,
+  "ministry_n_budget": 56,
+  "hhi_budget": 0.7628,
+  "gini_budget": 0.966,
+  "top5_budget": 0.975,
+  "top5_budget_names": [
+   "농림축산식품부",
+   "국토교통부",
+   "보건복지부",
+   "고용노동부",
+   "교육부"
+  ],
+  "hhi_uniform_indicator": 0.0217,
+  "hhi_uniform_budget": 0.0179
+ },
+ "round_numbers": {
+  "target_int_mult10": {
+   "n": 1141,
+   "k": 428,
+   "share": 0.375,
+   "expected": 0.1,
+   "p": 5.044598267308073e-135
+  },
+  "target_int_mult50": {
+   "n": 1141,
+   "k": 198,
+   "share": 0.174,
+   "expected": 0.02,
+   "p": 3.363037147067769e-118
+  },
+  "actual_int_mult10": {
+   "n": 830,
+   "k": 173,
+   "share": 0.208,
+   "expected": 0.1,
+   "p": 1.6473136182290748e-20
+  }
+ },
+ "timeseries": {
+  "n_projects": 5794,
+  "corr_2024_2025": 0.17,
+  "corr_2023_2025": 0.104,
+  "median_2023": 98.1,
+  "median_2024": 99.1,
+  "median_2025": 99.7,
+  "share_low_2024": 0.179,
+  "share_low_2025": 0.13,
+  "persist_low_2024_to_2025": 0.31
+ },
+ "timeseries_2027": {
+  "n": 3571,
+  "b_exec2024": -0.0,
+  "p_exec2024": 0.9871621551019818,
+  "b_exec2025": 0.0019,
+  "p_exec2025": 0.007868435873417576,
+  "r2": 0.0057
+ }
+}
