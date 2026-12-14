@@ -129,6 +129,10 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .bmode button{flex:1;min-height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--sub);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
 .bmode button.on{border-color:var(--gold);color:var(--ink);font-weight:700;box-shadow:inset 0 -2px 0 var(--gold)}
 .bmode button.on .bic{stroke:var(--gold)}
+/* 큰 선택 단계: 라벨을 달고, 아래 필터와 굵은 구분선으로 나눔 */
+.bstep{display:flex;align-items:center;gap:8px;margin:14px 0 10px;font-size:13px;font-weight:600;color:var(--sub)}
+.bstep b{flex:none;padding:2px 9px;border-radius:999px;background:var(--gold);color:#14110a;font-size:12px;font-weight:800;letter-spacing:0}
+.bn .bmode{margin:0 0 16px;padding-bottom:16px;border-bottom:2px solid var(--line)}
 .bage{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
 .bage b{font-size:32px;font-weight:800;color:var(--gold)}.bage small{font-size:14px;color:var(--sub);font-weight:600}
 .bn input[type=range]{width:100%;appearance:none;-webkit-appearance:none;height:28px;padding:0;border:0;box-shadow:none;background:linear-gradient(to right,var(--gold) var(--v),var(--line) var(--v)) center / 100% 3px no-repeat;border-radius:2px;margin:6px 0 4px;outline:none}
@@ -164,6 +168,8 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .bn .chips button{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform 160ms var(--ease-out)}
 .bn button.go{background:linear-gradient(135deg,#e6d3a3 0%,#d8c28e 55%,#c9a867 100%);color:#15120a;transition:transform 160ms var(--ease-out)}
 .bn .bmode button{transition:transform 160ms var(--ease-out)}
+/* 휴대폰: 국민/사업주 선택 버튼 높이 20% 축소 (글자 크기는 그대로, 위아래 여백만) */
+@media (max-width:640px){.bn .bmode button{min-height:35px;line-height:1.2}}
 .bn .bmode button.on{border-color:var(--gold);background:rgba(216,194,142,.12);color:var(--ink);font-weight:700;box-shadow:none}
 .bn .chips button:active,.bn button.go:active,.bn .bmode button:active{transform:scale(.97)}
 .bn .breg select,.bn .borg select,.bn .fsec .breg select,.bn .fsec .borg select{border-radius:12px}
@@ -1398,6 +1404,7 @@ function drawBenefit() {
   <div class="card${person ? " pfilter" : ""}">
     <h2>${person ? "나에게 맞는 정부 혜택" : "사업 단계에서 찾는 지원"}</h2>
     <div class="sub bdesc">${person ? "나이·가구 조건을 고르면 받을 수 있는 혜택을 보여줍니다." : "사업 단계·업종을 고르면 해당 지원을 모아 보여줍니다."} 선택 정보는 저장되지 않습니다.</div>
+    <div class="bstep"><b>1단계</b>누구를 위한 혜택인가요?</div>
     <div class="bmode">
       <button class="${person ? "on" : ""}" aria-pressed="${person}" data-m="P">${ic("user")}국민 개인·가구</button>
       <button class="${person ? "" : "on"}" aria-pressed="${!person}" data-m="B">${ic("case")}사업주·창업·기업</button>
