@@ -164,6 +164,8 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .bn .chips button{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform 160ms var(--ease-out)}
 .bn button.go{background:linear-gradient(135deg,#e6d3a3 0%,#d8c28e 55%,#c9a867 100%);color:#15120a;transition:transform 160ms var(--ease-out)}
 .bn .bmode button{transition:transform 160ms var(--ease-out)}
+/* 휴대폰: 국민/사업주 선택 버튼 높이 20% 축소 (글자 크기는 그대로, 위아래 여백만) */
+@media (max-width:640px){.bn .bmode button{min-height:35px;line-height:1.2}}
 .bn .bmode button.on{border-color:var(--gold);background:rgba(216,194,142,.12);color:var(--ink);font-weight:700;box-shadow:none}
 .bn .chips button:active,.bn button.go:active,.bn .bmode button:active{transform:scale(.97)}
 .bn .breg select,.bn .borg select,.bn .fsec .breg select,.bn .fsec .borg select{border-radius:12px}
