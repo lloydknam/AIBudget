@@ -229,6 +229,63 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
 .rk .vv{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
 .rk .hd{font-size:11.5px;color:var(--sub)}
 @media (max-width:640px){.rk{grid-template-columns:110px 1fr 56px}.rk .lb{font-size:12px}}.rate-near{color:#7fb8e6;font-weight:700}
+
+/* ---- 디자인 개편 (2026-12) ---- */
+.wrap{max-width:1160px;display:grid;grid-template-columns:minmax(0,1fr);column-gap:48px;padding:18px 20px 56px}
+.wrap>*:not(nav){grid-column:1}
+.toc{display:flex;flex-wrap:wrap;gap:6px 8px;margin:14px 0 4px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.toc a{font-size:12.5px;color:var(--sub);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.toc a:hover,.toc a:focus-visible{color:var(--ink);border-color:#5b6472;outline:none}
+@media (min-width:1100px){
+  .wrap{grid-template-columns:184px minmax(0,1fr)}
+  .wrap>*:not(nav){grid-column:2}
+  .toc{grid-column:1;grid-row:1 / span 400;position:sticky;top:20px;align-self:start;flex-direction:column;flex-wrap:nowrap;gap:2px;border:0;margin:14px 0 0;padding:0}
+  .toc a{border:0;border-radius:6px;padding:5px 8px;font-size:13px;white-space:normal;line-height:1.35;color:var(--sub)}
+  .toc a:hover{background:#12171f;color:var(--ink)}
+}
+h1{font-size:28px;line-height:1.3;letter-spacing:-.025em;margin:22px 0 10px;font-weight:800}
+h2{font-size:20px;line-height:1.35;letter-spacing:-.02em;font-weight:750;margin:0 0 6px}
+h3.h3s{font-size:16px;margin:26px 0 6px;color:var(--ink)}
+.lead{font-size:16px;line-height:1.75;color:var(--ink2);max-width:66ch;margin:0 0 22px}
+.card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:30px 0 10px;margin:0}
+.card.thesis{border-top-color:#5b4b12}
+.card .sub,.sub{color:var(--sub);font-size:14px;line-height:1.7;max-width:68ch}
+.notes{font-size:15px;line-height:1.75}
+.notes p,.notes li,.notes .sub{max-width:68ch}
+.notes li{margin:6px 0}
+.notes ul{padding-left:20px}
+.find{border-left:2px solid var(--line);padding:0 0 0 16px}
+.find li{margin:10px 0;line-height:1.7}
+.find li b{color:var(--ink)}
+.sec{font-size:12.5px;font-weight:700;letter-spacing:0;color:#c9a227;margin:44px 0 0;padding-top:4px}
+.sec + .card{border-top:0;padding-top:12px}
+.kpis{gap:12px;margin:22px 0 4px}
+.kpi{border-radius:12px;background:#0d1116}
+.kpi b{font-size:28px}
+.rq div{border-radius:12px}
+.tag{font-size:11.5px;color:#c9a227;border-color:#4a3c12}
+.thesis .ttl{font-size:17px;line-height:1.55}
+fold,details.fold{margin:40px 0 0;border-top:1px solid var(--line)}
+details.fold>summary{list-style:none;cursor:pointer;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;padding:22px 0 18px;user-select:none}
+details.fold>summary::-webkit-details-marker{display:none}
+details.fold>summary::before{content:"+";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border:1px solid var(--line);border-radius:50%;color:var(--ink2);font-size:17px;line-height:1;flex:none}
+details.fold[open]>summary::before{content:"−"}
+details.fold>summary span{font-size:17px;font-weight:700;color:var(--ink)}
+details.fold>summary small{font-size:13px;color:var(--sub)}
+details.fold>summary:focus-visible{outline:2px solid #338ced;outline-offset:4px;border-radius:6px}
+details.fold .card:first-of-type{border-top:0}
+.reg td,.reg th{padding:9px 8px}
+table{font-size:14px}
+td{padding:9px 8px}
+.card .sub{margin-bottom:14px}
+@media (max-width:640px){h1{font-size:23px}h2{font-size:18px}.lead{font-size:15px}.card{padding-top:24px}.sec{margin-top:34px}}
+/* 응답성·길잡이 (Apple: respond on press, always show where I am) */
+.toc a{display:inline-block;transition:background-color 160ms ease-out,color 160ms ease-out,border-color 160ms ease-out,transform 100ms ease-out}
+.toc a:active,details.fold>summary:active,.btn:active{transform:scale(.97)}
+.toc a[aria-current="true"]{color:var(--ink);border-color:#5b6472}
+@media (min-width:1100px){.toc a[aria-current="true"]{background:#12171f;color:var(--ink);box-shadow:inset 2px 0 0 #c9a227}}
+@media (max-width:1099px){.toc{max-height:112px;overflow-y:auto;-webkit-overflow-scrolling:touch}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
@@ -238,12 +295,13 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div class="bc"><a href="../map.html">클사무관의 예산프리즘</a> › 실험실 › 누가 집행하고 무엇을 재나</div>
   </div>
 
+  <nav class="toc" aria-label="목차"><a href="#s1">연구 노트</a><a href="#s2">지금까지 확인된 것</a><a href="#s3">한눈에 보는 효과 크기</a><a href="#s4">달성률은 목표 100% 바로 위에 몰린다</a><a href="#s5">목표는 전년 실적을 따라 움직인다</a><a href="#s6">2027 예산 증감은 성과도 집행률도 설명하지 못한다</a><a href="#s7">부처별 집행구조</a><a href="#s8">사업 수와 돈의 크기는 다르다</a><a href="#s9">집행률은 무엇을 재나</a><a href="#s10">집행구조와 성과지표 성격</a><a href="#s11">누가 맡아 집행하나: 사업–시행주체 연결망</a><a href="#netcard">관계망: 옵시디언 그래프처럼 보기</a><a href="#treecard">트리로 보기 (Tidy Tree)</a><a href="#s12">성과지표 찾아보기</a><a href="#s13">세부사업 찾아보기</a><a href="#s14">논문으로 가져가면</a><a href="#deep">전 부처 분석 결과 정리</a><a href="#s15">부처별 쏠림: 어디서 100%에 몰리나</a><a href="#s16">목표 변경과 달성, 그리고 경계에서의 점프</a><a href="#s17">예산 증감과 집행률: 추정 방법을 바꾸면</a><a href="#s18">베니포드 법칙 검정: 쓰면 안 되는 이유까지</a><a href="#s19">경험적 베이즈 수축: 기관 순위가 바뀌나</a><a href="#s20">추가 분석 방법 요약</a><a href="#s21">변수와 정의 (부록)</a><a href="#s22">선행연구와 맥락 (조사)</a><a href="#s23">측정의 조직: 4장 초안 (Docs 내용 통합)</a><a href="#s24">목표 하향 사유: 분류 틀 (Docs 내용 통합)</a><a href="#s25">한계와 다음 단계 (추가)</a><a href="#s26">방법과 한계</a></nav>
   <h1>누가 집행하고, 무엇을 성과로 재나</h1>
   <p class="lead"><span class="tag">실험 중</span>전 부처 61개 기관의 <b>2025회계연도 성과보고서</b>를 모두 읽어 성과지표·목표·집행 실적을 뽑고, 예산프리즘의 <b>2027 예산안 세부사업 설명자료</b>(비목·집행·증감)에 사업 단위로 붙였습니다. 사회부처 8곳은 비교군으로 따로 표시합니다. 상관·회귀·쏠림 추정·군집 분석으로 본 박사논문 준비 노트입니다.</p>
 
   <div class="kpis" id="kpis"><div class="loading">자료를 불러오는 중…</div></div>
 
-  <section class="card thesis notes">
+  <section class="card thesis notes" id="s1">
     <h2>연구 노트</h2>
     <p class="ttl">「정부 성과관리에서 무엇을 성과로 측정하는가: 사회정책 과제의 집행 구조와 성과 측정」</p>
     <p style="margin:0">성과관리제도가 <b>성과를 재는지</b>, 아니면 <b>목표를 채웠다고 보고하는 절차</b>로 작동하는지를 공개 자료만으로 따져 보는 연구입니다. 세 질문으로 나눕니다.</p>
@@ -255,7 +313,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <p style="margin:8px 0 0">이론적으로는 주인-대리인 관계의 목표 게임(문턱·톱니 효과), 신제도주의의 탈동조화(형식적 순응과 실질의 분리), 정책수단론(집행의 간접성)을 잇습니다.</p>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s2">
     <h2>지금까지 확인된 것</h2>
     <ul class="find" id="finds">
       <li><b>달성률은 100% 바로 위에 몰린다.</b> 실적이 숫자로 적힌 보조사업 성과지표 1,699개 중 95~100%는 98개, 100~105%는 752개입니다. 매끈한 분포라면 기대되는 수의 약 6.7배(95% 구간 5.9~7.7)가 100~106%에 있습니다. 61개 기관 자료에서도 쏠림은 그대로입니다.</li>
@@ -270,7 +328,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <p class="sub" style="margin:10px 0 0">모두 한 해(2025회계연도) 자료의 기술·상관 분석이며 인과를 뜻하지 않습니다.</p>
   </section>
 
-  <section class="card">
+  <section class="card" id="s3">
     <h2>한눈에 보는 효과 크기</h2>
     <p class="sub">지금까지 돌린 회귀의 핵심 계수와 95% 신뢰구간입니다. 채운 점은 95% 수준에서 기준선(오즈비 1, 효과 0)과 다르고, 빈 점은 구간이 기준선을 지납니다. 두 그림은 단위가 달라 눈금을 따로 씁니다.</p>
     <div class="legend"><span><i style="background:var(--t1);border-radius:50%"></i>유의(p &lt; 0.05)</span><span><i class="ol" style="color:var(--t1);border-radius:50%"></i>유의하지 않음</span></div>
@@ -282,7 +340,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   </section>
 
   <div class="sec">결과 1 · 어떻게 보고하나</div>
-  <section class="card">
+  <section class="card" id="s4">
     <h2>달성률은 목표 100% 바로 위에 몰린다</h2>
     <p class="sub">보조사업 성과지표의 2025년 달성률(실적÷목표) 분포입니다. 막대 하나가 1%p 구간의 지표 수, 선은 97~106% 구간을 빼고 3차 다항식으로 그린 '쏠림이 없었다면' 분포입니다. 70~140% 밖의 지표는 그리지 않았습니다. 실적이 '집계중·정산중·이관' 등 숫자가 아닌 41개는 보고서에 달성률 0으로 적혀 있어도 미달이 아니라 결측으로 뺐습니다.</p>
     <div class="legend"><span><i style="background:#5b6472"></i>지표 수</span><span><i style="background:var(--t1)"></i>쏠림 구간 97~106%</span><span><i style="background:none;border-top:2px dashed #e6e9ef;border-radius:0;height:0;width:16px"></i>쏠림이 없었다면</span></div>
@@ -299,7 +357,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   </section>
 
   <div class="sec">결과 2 · 목표는 어떻게 정해지나</div>
-  <section class="card">
+  <section class="card" id="s5">
     <h2>목표는 전년 실적을 따라 움직인다</h2>
     <p class="sub">본문 성과지표(2022~2025) 가운데 목표와 실적이 연속으로 있는 지표의 해마다 목표 변화를 전년 '실적−목표' 차이로 회귀했습니다(연도·부처 고정효과).</p>
     <div class="kv" id="g1"></div>
@@ -317,7 +375,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   </section>
 
   <div class="sec">결과 3 · 무엇이 예산으로 이어지나</div>
-  <section class="card">
+  <section class="card" id="s6">
     <h2>2027 예산 증감은 성과도 집행률도 설명하지 못한다</h2>
     <p class="sub">세부사업의 log(2027 정부안) − log(2026 예산)을 성과와 집행 변수로 회귀했습니다. 규모·집행유형·부처 고정효과를 통제하고 강건 표준오차(HC1)를 썼습니다. 굵은 값은 95% 수준에서 0과 다릅니다.</p>
     <div style="overflow-x:auto"><table class="reg" id="b1"></table></div>
@@ -334,7 +392,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
   </section>
 
   <div class="sec">결과 4 · 누가 집행하고 무엇을 재나</div>
-  <section class="card">
+  <section class="card" id="s7">
     <h2>부처별 집행구조</h2>
     <p class="sub">세부사업 비목 금액을 집행 경로별로 묶어 합친 비중입니다. 기준은 2027 정부안(없으면 2026 예산), 인건비·기본경비 사업도 포함합니다. 막대에 손가락이나 마우스를 올리면 금액이 보입니다.</p>
     <div class="legend" id="lg1"></div>
@@ -342,14 +400,14 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <details class="tbl"><summary>표로 보기</summary><div style="overflow-x:auto" id="c1t"></div></details>
   </section>
 
-  <section class="card">
+  <section class="card" id="s8">
     <h2>사업 수와 돈의 크기는 다르다</h2>
     <p class="sub">집행유형은 사업마다 비목 금액이 가장 큰 경로로 정했습니다. 비목 구성으로 k-평균 군집(k = 5)을 돌려도 군집 네 개가 한 경로에 92~98%를 쓰므로, 이 분류는 실제 사업 구조를 잘 나눕니다. 사업 개수로는 직접 집행이 가장 많지만, 돈은 소수의 현금급여·지자체 보조 사업에 몰려 있습니다.</p>
     <div class="legend"><span><i class="ol" style="color:#9aa1ad"></i>사업 수 비중</span><span><i style="background:#9aa1ad"></i>금액 비중</span></div>
     <div id="c2"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="s9">
     <h2>집행률은 무엇을 재나</h2>
     <p class="sub">이전형 사업의 '집행'은 지자체·민간·출연기관에 돈을 넘긴 시점입니다. 최종 수혜자에게 쓰였는지는 이 숫자에 담기지 않습니다. 아래는 전 부처 세부사업의 2026년 7월말 집행률(예산현액 대비) 중앙값입니다.</p>
     <div class="legend"><span><i style="background:#e6e9ef;border-radius:50%"></i>사회부처 8곳(비교군)</span><span><i class="ol" style="color:#9aa1ad;border-radius:50%"></i>그 외 부처</span></div>
@@ -360,7 +418,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div style="overflow-x:auto"><table class="reg" id="c6"></table></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="s10">
     <h2>집행구조와 성과지표 성격</h2>
     <p class="sub">보조사업 지표 1,699개를 지표명 낱말로 결과·과정·산출·만족도로 나누고, 사업명으로 집행유형을 붙인 1,251개를 셌습니다. 칸이 진할수록 지표가 많습니다. 자치단체이전·민간보조 사업이 결과지표를 덜 쓰거나 만족도를 더 쓴다는 개별 근거는 없었습니다(로짓, 부처 고정효과·규모 통제, p ≥ 0.07). 다만 집행유형과 지표 성격의 카이제곱 연관은 유의합니다(V 0.11).</p>
     <div id="c3"></div>
@@ -375,7 +433,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div class="kv" id="c8k" style="grid-template-columns:repeat(2,1fr)"></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="s11">
     <h2>누가 맡아 집행하나: 사업–시행주체 연결망</h2>
     <p class="sub" id="n1s"></p>
     <div class="rk" id="n1"></div>
@@ -411,7 +469,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div class="treewrap" id="tree"><div class="loading">트리를 불러오는 중…</div></div>
   </section>
 
-  <section class="card">
+  <section class="card" id="s12">
     <h2>성과지표 찾아보기</h2>
     <p class="sub">61개 기관 2025 성과보고서 별첨 「보조사업 성과달성 현황」에서 실적이 숫자로 적힌 지표 1,699개입니다. 달성률이 <span class="rate-near">파란 굵은 글씨</span>면 100~105%, <span class="rate-lo">주황</span>이면 미달입니다.</p>
     <div class="filters">
@@ -427,7 +485,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <button class="more" id="imore" hidden>더 보기</button>
   </section>
 
-  <section class="card">
+  <section class="card" id="s13">
     <h2>세부사업 찾아보기</h2>
     <p class="sub">사업명을 누르면 예산프리즘의 세부사업 설명으로 이동합니다. 금액은 2027 정부안(억원).</p>
     <div class="filters">
@@ -442,7 +500,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <button class="more" id="more" hidden>더 보기</button>
   </section>
 
-  <section class="card thesis notes">
+  <section class="card thesis notes" id="s14">
     <h2>논문으로 가져가면</h2>
     <p style="margin:4px 0 8px">61개 기관 전체로 보면 보고된 달성률은 목표 100% 바로 위에 쏠려 있고, 그 쏠림은 부처를 바꿔도 사라지지 않습니다. 예산 증감은 성과 달성과 연결되지 않았고, 집행률과의 연결도 약합니다. 쏠림과 예산 단절이 함께 보이면, 성과관리는 성과를 재기보다 목표 충족을 보고하는 절차로 작동할 가능성이 있다는 가설로 이어집니다.</p>
     <ul>
@@ -485,14 +543,17 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
       <li><b>결과·과정 지표는 덜 달성된다.</b> 산출지표 대비 과정지표 0.33배(p &lt; 0.001), 결과지표 0.57배(p = 0.006). 만족도 지표와는 차이가 없습니다.</li>
     </ul>
   </section>
+  <details class="fold">
+    <summary><span>심화 분석 자료 펼치기</span><small>부처별 표 · 추정 방법 비교 · 선행연구 · 변수 부록 · Docs 통합 내용</small></summary>
 
-  <section class="card notes">
+
+  <section class="card notes" id="s15">
     <h2>부처별 쏠림: 어디서 100%에 몰리나</h2>
     <p class="sub">지표 수 10개 이상인 기관만 표시했습니다. 쏠림 비율은 100~105% 지표 수를 95~100% 지표 수로 나눈 값입니다. 앞 절 쏠림 추정과 같은 자료입니다.</p>
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>기관</th><th>지표 수</th><th>달성 비율</th><th>95~100%</th><th>100~105%</th><th>100~105 ÷ 95~100</th></tr></thead><tbody><tr><td>농림축산식품부</td><td>207</td><td>90.8%</td><td>7</td><td>120</td><td>17.1배</td></tr><tr><td>보건복지부</td><td>202</td><td>85.1%</td><td>15</td><td>76</td><td>5.1배</td></tr><tr><td>기후에너지환경부</td><td>159</td><td>93.1%</td><td>3</td><td>73</td><td>24.3배</td></tr><tr><td>문화체육관광부</td><td>208</td><td>88.9%</td><td>14</td><td>67</td><td>4.8배</td></tr><tr><td>국토교통부</td><td>97</td><td>73.2%</td><td>11</td><td>49</td><td>4.5배</td></tr><tr><td>해양수산부</td><td>100</td><td>80.0%</td><td>7</td><td>38</td><td>5.4배</td></tr><tr><td>산업통상부</td><td>85</td><td>85.9%</td><td>2</td><td>31</td><td>15.5배</td></tr><tr><td>방송통신위원회</td><td>52</td><td>98.1%</td><td>0</td><td>29</td><td>—</td></tr><tr><td>교육부</td><td>49</td><td>89.8%</td><td>4</td><td>24</td><td>6.0배</td></tr><tr><td>성평등가족부</td><td>37</td><td>97.3%</td><td>0</td><td>24</td><td>—</td></tr><tr><td>산림청</td><td>60</td><td>76.7%</td><td>2</td><td>22</td><td>11.0배</td></tr><tr><td>질병관리청</td><td>38</td><td>81.6%</td><td>6</td><td>21</td><td>3.5배</td></tr><tr><td>행정안전부</td><td>67</td><td>74.6%</td><td>6</td><td>20</td><td>3.3배</td></tr><tr><td>국가유산청</td><td>45</td><td>73.3%</td><td>8</td><td>19</td><td>2.4배</td></tr><tr><td>과학기술정보통신부</td><td>32</td><td>81.2%</td><td>2</td><td>18</td><td>9.0배</td></tr><tr><td>중소벤처기업부</td><td>58</td><td>84.5%</td><td>3</td><td>16</td><td>5.3배</td></tr><tr><td>식품의약품안전처</td><td>17</td><td>100.0%</td><td>0</td><td>13</td><td>—</td></tr><tr><td>고용노동부</td><td>32</td><td>96.9%</td><td>1</td><td>12</td><td>12.0배</td></tr><tr><td>국가보훈부</td><td>20</td><td>70.0%</td><td>1</td><td>12</td><td>12.0배</td></tr><tr><td>농촌진흥청</td><td>20</td><td>90.0%</td><td>2</td><td>12</td><td>6.0배</td></tr><tr><td>법무부</td><td>16</td><td>81.2%</td><td>1</td><td>6</td><td>6.0배</td></tr><tr><td>통일부</td><td>15</td><td>60.0%</td><td>0</td><td>5</td><td>—</td></tr></tbody></table></div>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s16">
     <h2>목표 변경과 달성, 그리고 경계에서의 점프</h2>
     <p class="sub">별첨6의 목표 변경 지표를 성과지표 표와 연결했습니다. 아래 표는 변경 방향별 달성 현황입니다.</p>
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>연중 목표 변경</th><th>지표 수</th><th>달성 비율</th><th>달성률 중앙값</th><th>100~105% 비율</th></tr></thead><tbody><tr><td>상향</td><td>93</td><td>90.3%</td><td>101.5%</td><td>57.0%</td></tr><tr><td>유지</td><td>468</td><td>81.6%</td><td>100.8%</td><td>48.5%</td></tr><tr><td>하향</td><td>54</td><td>70.4%</td><td>102.3%</td><td>31.5%</td></tr></tbody></table></div>
@@ -501,7 +562,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>대역폭(|전년 실적/목표 − 1| 상한, log)</th><th>표본</th><th>점프(다음 목표 변화율)</th><th>표준오차</th><th>p</th></tr></thead><tbody><tr><td>0.1</td><td>807</td><td>+0.027</td><td>0.013</td><td>0.038</td></tr><tr><td>0.15</td><td>872</td><td>+0.030</td><td>0.012</td><td>0.012</td></tr><tr><td>0.25</td><td>944</td><td>+0.021</td><td>0.011</td><td>0.061</td></tr></tbody></table></div>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s17">
     <h2>예산 증감과 집행률: 추정 방법을 바꾸면</h2>
     <p class="sub">2027 정부안 증감을 집행률에 회귀한 결과입니다. 기관 고정효과 OLS, 혼합효과 모형(기관 무작위절편), 분위수 회귀를 비교했습니다. 혼합효과 모형의 ICC는 기관 간 분산 비중입니다.</p>
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>추정</th><th>집행률 계수(2027 증감, log)</th><th>유의성</th><th>비고</th></tr></thead><tbody><tr><td>OLS, 기관 고정효과, HC1 (앞 절 결과)</td><td>0.15</td><td>p = 0.075</td><td>기관 수준 흩어짐을 고정효과로 흡수</td></tr><tr><td>혼합효과 모형, 기관 무작위절편</td><td>0.117 (SE 0.046)</td><td>p = 0.011</td><td>기관 간 분산 비중 ICC 1.2%</td></tr><tr><td>분위수 회귀 τ = 0.25</td><td>0.182</td><td>p &lt; 0.001</td><td>하위 분위 증감에서 집행률 효과가 가장 큼</td></tr><tr><td>분위수 회귀 τ = 0.50 (중앙값)</td><td>0.203</td><td>p &lt; 0.001</td><td></td></tr><tr><td>분위수 회귀 τ = 0.75</td><td>0.109</td><td>p = 0.002</td><td>상위 분위에서 효과가 작아짐</td></tr></tbody></table></div>
@@ -511,19 +572,19 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>변수</th><th>순열 중요도(R² 감소)</th></tr></thead><tbody><tr><td>lsize</td><td>0.3932</td></tr><tr><td>exec25</td><td>0.2000</td></tr><tr><td>비중_출연</td><td>0.0951</td></tr><tr><td>비중_민간보조·위탁</td><td>0.0599</td></tr><tr><td>비중_자치단체이전</td><td>0.0439</td></tr><tr><td>국고보조율</td><td>0.0384</td></tr><tr><td>시행주체수</td><td>0.0161</td></tr><tr><td>신규</td><td>0.0058</td></tr></tbody></table></div>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s18">
     <h2>베니포드 법칙 검정: 쓰면 안 되는 이유까지</h2>
     <p class="sub">실적 값의 첫자리 분포를 Benford 기대치와 비교했습니다. 이탈은 크지만, 비율형 지표(%, 점수)는 Benford 법칙이 원래 적용되지 않습니다. 건수·금액처럼 로그 균등하게 퍼진 값에서만 부정 탐지 도구로 쓸 수 있습니다. 이 자료에서는 참고값으로만 둡니다.</p>
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>첫자리</th><th>관측 비중</th><th>Benford 기대 비중</th></tr></thead><tbody><tr><td>1</td><td>21.0%</td><td>30.1%</td></tr><tr><td>2</td><td>9.5%</td><td>17.6%</td></tr><tr><td>3</td><td>8.5%</td><td>12.5%</td></tr><tr><td>4</td><td>6.9%</td><td>9.7%</td></tr><tr><td>5</td><td>6.0%</td><td>7.9%</td></tr><tr><td>6</td><td>5.4%</td><td>6.7%</td></tr><tr><td>7</td><td>9.8%</td><td>5.8%</td></tr><tr><td>8</td><td>15.0%</td><td>5.1%</td></tr><tr><td>9</td><td>18.0%</td><td>4.6%</td></tr></tbody></table></div>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s19">
     <h2>경험적 베이즈 수축: 기관 순위가 바뀌나</h2>
     <p class="sub">지표 5개 이상인 29개 기관의 달성 비율을 전체 평균 85.8%쪽으로 수축했습니다. 표본이 작은 기관의 100%는 수축으로 낮아집니다. 앞부분은 가장 낮은 기관, 뒷부분은 가장 높은 기관입니다.</p>
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>기관</th><th>지표 수</th><th>원자료 달성 비율</th><th>수축 후 비율</th></tr></thead><tbody><tr><td>통일부</td><td>15</td><td>60.0%</td><td>61.6%</td></tr><tr><td>국가보훈부</td><td>20</td><td>70.0%</td><td>70.8%</td></tr><tr><td>국토교통부</td><td>97</td><td>73.2%</td><td>73.3%</td></tr><tr><td>국가유산청</td><td>45</td><td>73.3%</td><td>73.6%</td></tr><tr><td>행정안전부</td><td>67</td><td>74.6%</td><td>74.8%</td></tr><tr><td>소방청</td><td>6</td><td>100.0%</td><td>98.0%</td></tr><tr><td>국방부</td><td>7</td><td>100.0%</td><td>98.2%</td></tr><tr><td>방송미디어통신위원회</td><td>9</td><td>100.0%</td><td>98.6%</td></tr><tr><td>지식재산처</td><td>9</td><td>100.0%</td><td>98.6%</td></tr><tr><td>식품의약품안전처</td><td>17</td><td>100.0%</td><td>99.2%</td></tr></tbody></table></div>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s20">
     <h2>추가 분석 방법 요약</h2>
     <p class="sub">이번 재분석에 추가로 쓴 방법입니다. 앞 절의 방법(쏠림 추정, 톱니 OLS, 로짓, 집행률 OLS, k-평균, 카이제곱, 연결망)과 함께 쓰며, 결과 파일은 <code>data/lab/thesis_extra.json</code>입니다.</p>
     <ul>
@@ -538,13 +599,13 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     </ul>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s21">
     <h2>변수와 정의 (부록)</h2>
     <p class="sub">모든 변수는 이 페이지의 데이터 파일과 분석 코드(<code>scripts/thesis/master.py</code>, <code>analyses.py</code>)에서 같은 방식으로 만들었습니다.</p>
     <div style="overflow-x:auto"><table class="reg"><thead><tr><th>변수</th><th>정의</th><th>출처 열</th></tr></thead><tbody><tr><td>달성률</td><td>보조사업 성과지표 실적 ÷ 목표 × 100 (보고서 별첨 기재값 사용)</td><td>보고서 별첨7</td></tr><tr><td>달성</td><td>달성률 ≥ 100이면 1</td><td>보고서 별첨7</td></tr><tr><td>근소초과</td><td>100 ≤ 달성률 < 105이면 1</td><td>보고서 별첨7</td></tr><tr><td>평균 달성률</td><td>사업 내 지표 달성률 평균, 200%에서 절단</td><td>보고서 별첨7</td></tr><tr><td>지표 성격</td><td>만족도 / 과정(공정률·신청률·참여율 등) / 결과(률·변화·지수 등) / 산출(나머지). 지표명 낱말 규칙</td><td>보고서 별첨7</td></tr><tr><td>목표 변경</td><td>변경 후 목표 < 변경 전 → 하향, > → 상향, 같으면 유지</td><td>보고서 별첨6</td></tr><tr><td>목표 변화율, 달성 폭</td><td>log(Tₜ/Tₜ₋₁), log(Aₜ₋₁/Tₜ₋₁)</td><td>보고서 본문 성과지표 표</td></tr><tr><td>집행률</td><td>결산 ÷ 예산현액(2023~2025)</td><td>보고서 프로그램 예산집행 현황</td></tr><tr><td>2027 증감</td><td>log(1 + 2027 정부안) − log(1 + 2026 예산) (비목 합계)</td><td>설명자료</td></tr><tr><td>집행유형</td><td>2027 정부안 비목 금액이 가장 큰 경로 (개인급여, 자치단체이전, 민간보조·위탁, 출연, 직접, 기타)</td><td>설명자료 비목별 내역</td></tr><tr><td>이전형 비중</td><td>자치단체이전 + 민간보조·위탁 + 출연 금액 비중</td><td>설명자료</td></tr><tr><td>7월말 집행률</td><td>2026 집행액(7월말) ÷ 2026 예산현액</td><td>설명자료</td></tr><tr><td>불용률 2025</td><td>2025 불용액 ÷ 2025 예산현액</td><td>설명자료</td></tr><tr><td>시행주체 수</td><td>내역사업별 시행주체의 서로 다른 개수</td><td>설명자료</td></tr><tr><td>허브 기관</td><td>사업 10개 이상을 맡는 시행주체(부처 직접·지방자치단체 일반 표기 제외)</td><td>설명자료 시행주체</td></tr></tbody></table></div>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s22">
     <h2>선행연구와 맥락 (조사)</h2>
     <p class="sub">이 분석이 놓이는 문헌은 세 갈래입니다. 목표가 행동을 바꾸는 방식(게이밍), 목표 근처에 몰리는 분포를 추정하는 방법(쏠림), 한국 재정성과관리의 보고 관행입니다.</p>
     <h3 class="h3s">① 게이밍: 목표는 행동을 바꾸고, 바뀐 행동은 측정을 왜곡한다</h3>
@@ -567,7 +628,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     </ul>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s23">
     <h2>측정의 조직: 4장 초안 (Docs 내용 통합)</h2>
     <p class="sub">앞 장들이 '무엇을 재나', '어떻게 보고하나', '예산이 무엇을 보나'를 다뤘다면, 이 장은 누가 지표를 정하는지를 다룹니다.</p>
     <ul>
@@ -577,7 +638,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     </ul>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s24">
     <h2>목표 하향 사유: 분류 틀 (Docs 내용 통합)</h2>
     <p class="sub">별첨6의 목표 변경 사유를 다음 틀로 나눕니다. 사례 수가 적어 통계 결론은 내지 않고, 목표 조정 절차를 설명하는 자료로만 씁니다.</p>
     <ul>
@@ -588,7 +649,7 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     </ul>
   </section>
 
-  <section class="card notes">
+  <section class="card notes" id="s25">
     <h2>한계와 다음 단계 (추가)</h2>
     <ul>
       <li><b>지표 성격 규칙 오류</b>: '법률', '자율'의 '률·율'에 걸려 17개 지표가 결과지표로 잘못 분류됐습니다. 규칙을 고치면 결과지표 수와 관련 로짓이 조금 바뀝니다. 규칙 수정 후 전체 재추정이 필요합니다.</li>
@@ -600,7 +661,9 @@ h3.h3s{font-size:15.5px;margin:18px 0 4px;letter-spacing:-.01em}
     </ul>
   </section>
 
-  <section class="card notes">
+  </details>
+
+  <section class="card notes" id="s26">
     <h2>방법과 한계</h2>
     <ul>
       <li><b>자료</b>: 열린재정 공개 2025회계연도 성과보고서(HWPX) 61개 기관을 <code>perfparse/parse_report.py</code>로 읽고, 2027년 예산안 세부사업 설명자료(비목별 내역)에 (부처, 세부사업명)으로 붙였습니다. 공개 자료만 썼습니다.</li>
@@ -1007,6 +1070,13 @@ lazy($("tree"), G => {
   $("tex").onclick = () => { root.descendants().forEach(d => { if (d._c) d.children = d._c; }); render(); };
   tty.onchange = build; addEventListener("resize", () => root && render()); build();
 });
+</script>
+<script>
+// 목차에서 접힌 심화 분석 섹션으로 이동하면 펼친다
+function openForHash(){var h=location.hash.slice(1);if(!h)return;var t=document.getElementById(h);for(var e=t;e;e=e.parentElement){if(e.tagName==='DETAILS')e.open=true;}}
+window.addEventListener('hashchange',openForHash);openForHash();
+// 현재 보고 있는 섹션을 목차에 표시 (Wayfinding: 여기가 어디인지)
+(function(){var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));if(!('IntersectionObserver' in window)||!links.length)return;var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;links.forEach(function(a){a.removeAttribute('aria-current');});var a=map[e.target.id];if(a)a.setAttribute('aria-current','true');});},{rootMargin:'-20% 0px -70% 0px'});Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
 </script>
 </body>
 </html>
