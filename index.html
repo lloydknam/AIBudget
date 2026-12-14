@@ -152,15 +152,12 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .gbox .g{color:var(--gold)}
 @media (max-width:640px){.gbox{font-size:13.6px;line-height:1.4;padding:10px 12px}}
 /* 국민혜택 상단 검색: 이름·상황 입력 + 빠른 칩 */
-.bq-card{padding:14px 16px}
-#bq{width:100%;box-sizing:border-box;min-height:44px;padding:10px 14px;border:1.5px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:rgba(255,255,255,.05);color:inherit;-webkit-appearance:none;appearance:none}
+.bq-card{padding:10px 16px 8px}
+.bq-card h2{margin:0 0 6px}
+#bq{width:100%;box-sizing:border-box;height:24px;min-height:24px;padding:0 10px;border:1px solid var(--line);border-radius:8px;font:inherit;font-size:16px;line-height:22px;background:rgba(255,255,255,.05);color:inherit;-webkit-appearance:none;appearance:none}
 #bq::placeholder{color:inherit;opacity:.5}
 #bq:focus{outline:none;border-color:var(--gold)}
-.bq-chips{display:flex;gap:6px;overflow-x:auto;margin:10px -2px 0;padding:2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.bq-chips::-webkit-scrollbar{display:none}
-.bq-chips button{flex:none;min-height:34px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;font:inherit;font-size:13px;color:inherit;cursor:pointer}
-.bq-chips button.on{background:var(--gold);border-color:var(--gold);color:#fff;font-weight:700}
-#bqRes:not(:empty){margin-top:12px}
+#bqRes:not(:empty){margin-top:8px}
 .bq-cnt{margin:0 0 6px}
 .bq-item{margin-bottom:8px}
 .bq-item .btag{display:inline-block;margin:0 0 4px;font-size:11.5px;padding:2px 8px;border-radius:999px}
@@ -1389,7 +1386,6 @@ function enhanceOrgPicker(sel) {
   pop.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 }
 // 이름·요약·기관에서 찾는다. 필터(나이·가구 등)와 무관하게 전체 자료에서 찾고, 결과마다 내 조건 해당 여부를 표시한다.
-const BQ_CHIPS = [["식사", "식사 지원"], ["병원", "병원 동행"], ["월세", "주거·월세"], ["이동", "이동 지원"], ["돌봄", "가사·돌봄"], ["안전", "안전 확인"], ["일자리", "일자리"]];
 function bqHTML() {
   const terms = (BS.q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
   if (!terms.length) return "";
@@ -1409,12 +1405,6 @@ function bindSearch() {
   const inp = document.getElementById("bq"); if (!inp) return;
   inp.oninput = () => { BS.q = inp.value; bqPaint(); };
   inp.onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); inp.blur(); } };
-  document.querySelectorAll(".bq-chips button").forEach(b => b.onclick = () => {
-    BS.q = BS.q === b.dataset.q ? "" : b.dataset.q;   // 같은 칩을 다시 누르면 해제
-    inp.value = BS.q; document.querySelectorAll(".bq-chips button").forEach(x => x.classList.toggle("on", x.dataset.q === BS.q));
-    bqPaint();
-  });
-  document.querySelectorAll(".bq-chips button").forEach(x => x.classList.toggle("on", x.dataset.q === BS.q));
 }
 function bindResults() {
   const q = s => document.querySelectorAll(s);
@@ -1454,7 +1444,6 @@ function drawBenefit() {
   <div class="card bq-card">
     <h2><label for="bq">검색으로 찾기</label></h2>
     <input id="bq" type="search" enterkeyhint="search" autocomplete="off" placeholder="예: 기초연금, 월세, 혼자 사는데 밥 챙기기" value="${esc(BS.q || "")}">
-    <div class="bq-chips" role="group" aria-label="빠른 검색">${BQ_CHIPS.map(([k, l]) => `<button type="button" data-q="${esc(k)}">${esc(l)}</button>`).join("")}</div>
     <div id="bqRes">${bqHTML()}</div>
   </div>
   <div class="card${person ? " pfilter" : ""}">
