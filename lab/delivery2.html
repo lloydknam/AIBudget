@@ -736,10 +736,11 @@ Promise.all([fetch("../data/lab/delivery.json").then(r => r.json()), fetch("../d
   { const H = A2.hist, top = 80, lo = 70, hi = 140, X = v => (v - lo) / (hi - lo) * 100, Y = v => 100 - v / top * 100;
     const el = $("h1");
     el.innerHTML = [20, 40, 60, 80].map(v => `<div class="gl" style="top:${Y(v)}%"><span>${v}</span></div>`).join("") + `<div class="gl" style="top:100%;border:0"><span>0</span></div>` +
-      `<div class="bars">${H.mid.map((m, i) => { const w = m >= 97 && m < 106; return `<div style="height:${H.cnt[i] / top * 100}%;background:${w ? "var(--t1)" : "#5b6472"}" data-tip="<b>${Math.floor(m)}~${Math.floor(m) + 1}%</b><br>지표 ${H.cnt[i]}개<br><span class='s'>쏠림이 없었다면 ${Math.max(0, H.cf[i]).toFixed(1)}개</span>"></div>`; }).join("")}</div>` +
+      `<div class="bars">${H.mid.map((m, i) => { const w = m >= 97 && m < 106; return `<div style="height:${Math.min(100, H.cnt[i] / top * 100)}%;background:${w ? "var(--t1)" : "#5b6472"}" data-tip="<b>${Math.floor(m)}~${Math.floor(m) + 1}%</b><br>지표 ${H.cnt[i]}개<br><span class='s'>쏠림이 없었다면 ${Math.max(0, H.cf[i]).toFixed(1)}개</span>"></div>`; }).join("")}</div>` +
       `<svg viewBox="0 0 100 100" preserveAspectRatio="none"><polyline fill="none" stroke="#e6e9ef" stroke-width="2" stroke-dasharray="5 4" vector-effect="non-scaling-stroke" points="${H.mid.map((m, i) => `${X(m).toFixed(2)},${Y(Math.max(0, H.cf[i])).toFixed(2)}`).join(" ")}"/></svg>` +
       `<div class="ref" style="left:${X(100)}%"><span>목표 100%</span></div>` +
-      `<div class="note" style="left:${X(103.5)}%;top:${Y(70)}%">100~106%: 기대의 ${A2.excess_ratio.toFixed(1)}배</div>`;
+      `<div class="note" style="left:${X(103.5)}%;top:${Y(70)}%">100~106%: 기대의 ${A2.excess_ratio.toFixed(1)}배</div>` +
+      (H.cnt.some(c => c > top) ? `<div class="note" style="left:${X(H.mid[H.cnt.findIndex(c => c > top)] + 1.5)}%;top:0">▲ ${Math.max(...H.cnt)}개 (축 잘림)</div>` : "");
     $("h1x").innerHTML = [70, 80, 90, 100, 110, 120, 130, 140].map(v => `<span style="left:${X(v)}%">${v}%</span>`).join("");
     $("h1t").innerHTML = `<table><thead><tr><th>달성률 구간</th><th class="num">지표 수</th><th class="num">쏠림이 없었다면</th></tr></thead><tbody>${H.mid.map((m, i) => H.cnt[i] || H.cf[i] > .5 ? `<tr><td>${Math.floor(m)}~${Math.floor(m) + 1}%</td><td class="num">${H.cnt[i]}</td><td class="num">${Math.max(0, H.cf[i]).toFixed(1)}</td></tr>` : "").join("")}</tbody></table>`;
     $("h1k").innerHTML = [[`${A2.b95_100} : ${A2.b100_105}`, "95~100% 대 100~105% 지표 수<br>(이항검정 p < 10<sup>−25</sup>)"],
