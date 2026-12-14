@@ -155,6 +155,98 @@ prof = dd.groupby('군집')[[c for c in dd.columns if c.startswith('비중_')]].
 prof['사업수'] = dd.groupby('군집').size()
 RES['A10'] = dict(profile=prof.reset_index().to_dict('records'), inertia=round(float(km.inertia_), 2))
 
+# ---------- A11. 효과 크기 모음 (논문 요약 그림) ----------
+def _row(fit, key, label, group, scale=1.0, kind='or'):
+    b, se, pv_ = float(fit.params[key]), float(fit.bse[key]), float(fit.pvalues[key])
+    if kind == 'or':
+        return dict(g=group, l=label, est=round(np.exp(b), 3), lo=round(np.exp(b - 1.96 * se), 3), hi=round(np.exp(b + 1.96 * se), 3), p=round(pv_, 4))
+    return dict(g=group, l=label, est=round(100 * b * scale, 2), lo=round(100 * (b - 1.96 * se) * scale, 2), hi=round(100 * (b + 1.96 * se) * scale, 2), p=round(pv_, 4))
+K7 = 'C(지표성격, Treatment("산출"))[T.{}]'
+RES['A11'] = dict(
+    odds=[_row(f7, K7.format('결과'), '결과지표 (vs 산출)', '달성 여부'), _row(f7, K7.format('과정'), '과정지표 (vs 산출)', '달성 여부'),
+          _row(f7, K7.format('만족도'), '만족도 지표 (vs 산출)', '달성 여부'),
+          _row(f4, 'down', '연중 목표 하향 (vs 유지)', '달성 여부'), _row(f4, 'up', '연중 목표 상향 (vs 유지)', '달성 여부'),
+          _row(f6a, 'C(type3)[T.자치단체이전]', '자치단체이전 (vs 그 외 유형)', '결과지표 사용'), _row(f6a, 'C(type3)[T.민간보조·위탁]', '민간보조·위탁 (vs 그 외 유형)', '결과지표 사용'),
+          _row(f6b, 'C(type3)[T.자치단체이전]', '자치단체이전 (vs 그 외 유형)', '만족도 지표 사용'), _row(f6b, 'C(type3)[T.민간보조·위탁]', '민간보조·위탁 (vs 그 외 유형)', '만족도 지표 사용')],
+    budget=[_row(f5a, 'exec25', '2025 집행률 +10%p · 전 사업', '2027 증감', .1, 'lin'), _row(f5b, 'exec25', '2025 집행률 +10%p · 지표 있는 사업', '2027 증감', .1, 'lin'),
+            _row(f5b, 'miss', '미달 지표 있음', '2027 증감', 1, 'lin'), _row(f5c, 'ach', '평균 달성률 +10%p', '2027 증감', .1, 'lin')],
+    ns=dict(a7=int(f7.nobs), a4=int(f4.nobs), a6=int(f6a.nobs), a5a=int(f5a.nobs), a5b=int(f5b.nobs)))
+
+# ---------- A12. 지표 선택: 부처 관행 vs 집행구조 ----------
+ct = pd.crosstab(si['기관'], si['지표성격'])
+chi = stats.chi2_contingency(ct)
+cv = float(np.sqrt(chi.statistic / (ct.values.sum() * (min(ct.shape) - 1))))
+ct2 = pd.crosstab(s6['type3'], s6['지표성격']); chi2_ = stats.chi2_contingency(ct2)
+cv2 = float(np.sqrt(chi2_.statistic / (ct2.values.sum() * (min(ct2.shape) - 1))))
+RES['A12'] = dict(by_org=ct.to_dict('index'), chi2=round(float(chi.statistic), 2), df=int(chi.dof), p=float(f'{chi.pvalue:.3g}'), cramer_v=round(cv, 3),
+                  type_chi2=round(float(chi2_.statistic), 2), type_df=int(chi2_.dof), type_p=round(float(chi2_.pvalue), 4), type_cramer_v=round(cv2, 3), type_n=int(ct2.values.sum()))
+
+# ---------- A13. 톱니 산점도 점 ----------
+RES['A13'] = dict(pts=[[round(float(a), 4), round(float(b_), 4), o] for a, b_, o in zip(pv['gap'], pv['dT'], pv['기관'])],
+                  b_pos=round(float(f3.params['gap_pos']), 4), b_neg=round(float(f3.params['gap_neg']), 4))
+
+# ---------- A14. 연중 목표 수정 전→후 ----------
+d14 = c[c['목표변경'].isin(['상향', '하향']) & c['변경률'].notna() & (c['변경률'] > -1)].copy()
+d14['before'] = d14['목표'] / (1 + d14['변경률'])
+d14['after_rel'] = 100 * (1 + d14['변경률']); d14['act_rel'] = 100 * d14['실적'] / d14['before']
+d14['lowbetter'] = d14['성과지표'].astype(str).str.contains('하향지표|감소|단축|간격|시간\\(분\\)', regex=True)
+RES['A14'] = [dict(o=r['기관'], i=str(r['성과지표']), ch=r['목표변경'], b=round(float(r['before']), 3), t=float(r['목표']), a=float(r['실적']),
+                   tr=round(float(r['after_rel']), 1), ar=round(float(r['act_rel']), 1), r=round(float(r['달성률']), 1), lb=bool(r['lowbetter']),
+                   why=None if pd.isna(r['수정사유']) else str(r['수정사유'])[:90]) for _, r in d14.sort_values(['목표변경', '변경률']).iterrows()]
+
+# ---------- A15. 불용률 × 평균 달성률 점검 ----------
+z15 = mm.dropna(subset=['불용률 2025', '평균 달성률']).copy()
+z15 = z15[np.isfinite(z15['불용률 2025'])]
+r_all = stats.spearmanr(z15['불용률 2025'], z15['평균 달성률'])
+pos = z15[z15['불용률 2025'] > 0]; r_pos = stats.spearmanr(pos['불용률 2025'], pos['평균 달성률'])
+z15['unbin'] = pd.cut(z15['불용률 2025'], [-1e-9, 0.0001, 0.01, 0.05, 1.01], labels=['0%', '0~1%', '1~5%', '5% 이상'])
+RES['A15'] = dict(n=int(len(z15)), rho=round(float(r_all.statistic), 3), p=round(float(r_all.pvalue), 4),
+                  n_pos=int(len(pos)), rho_pos=round(float(r_pos.statistic), 3), p_pos=round(float(r_pos.pvalue), 4),
+                  bins=z15.groupby('unbin', observed=True)['평균 달성률'].agg(['size', 'median']).round(1).reset_index().astype({'unbin': str}).values.tolist(),
+                  pts=[dict(o=r['기관'], n=str(r['세부사업']), u=round(float(r['불용률 2025']) * 100, 2), a=round(float(r['평균 달성률']), 1), k=int(r['지표수'])) for _, r in z15.iterrows()])
+
+# ---------- A16. 사업–시행주체 연결망 ----------
+import collections
+DL = json.load(open(os.path.join(ROOT, 'data/lab/delivery.json'), encoding='utf-8'))
+SOCM = set(DL['ministries'])
+def norm_impl(x):
+    x = re.sub(r'\s+', ' ', x).strip()
+    if x in ('', '-'): return None
+    if re.fullmatch(r'(지방자치단체|지자체|시·?도|시도|시·?군·?구|시군구|도|광역자치단체|기초자치단체|시·도 및 시·군·구|시도 및 시군구|특별시|광역시)', x): return '지방자치단체'
+    if x in SOCM or x in ('직접수행', '직접') or x.startswith('국가보훈부 ') and len(x) < 12: return '부처 직접'
+    return x
+impl = {}
+for pj in DL['projects']:
+    s_ = set()
+    for x in pj.get('impl') or []:
+        for y in re.split(r'[/,·]|\s및\s', x):
+            v = norm_impl(y)
+            if v: s_.add(v)
+    impl[pj['id']] = (pj['m'], s_)
+deg = collections.Counter(); orgs = collections.defaultdict(set)
+for pid, (mn, s_) in impl.items():
+    for v in s_: deg[v] += 1; orgs[v].add(mn)
+GEN = {'지방자치단체', '부처 직접'}
+HUB = 10
+hubs = {v for v, n_ in deg.items() if n_ >= HUB and v not in GEN}
+m['hub'] = m['id'].map(lambda i: None if i not in impl else int(bool(impl[i][1] & hubs)))
+si16 = si.merge(m[['id', 'hub']], on='id', how='left').dropna(subset=['hub', 'cur25'])
+si16['lsize'] = np.log1p(si16['cur25'])
+f16a = smf.logit('달성 ~ hub + C(지표성격) + lsize + C(기관)', data=si16).fit(disp=0)
+f16b = smf.logit('근소초과 ~ hub + C(지표성격) + lsize + C(기관)', data=si16).fit(disp=0)
+ex16 = m.dropna(subset=['hub', 'rep_집행률_2025'])
+top = [dict(n=v, k=n_, orgs=sorted(orgs[v]),
+            ach=(lambda q: None if q.empty else round(float(q.mean()), 1))(m.loc[m['id'].isin([i for i, (_, s_) in impl.items() if v in s_]), '평균달성률'].dropna()))
+       for v, n_ in deg.most_common() if v not in GEN][:20]
+RES['A16'] = dict(nodes=len(deg), edges=int(sum(len(s_) for _, s_ in impl.values())), projects=len(impl), hub_cut=HUB, hubs=len(hubs),
+                  generic=dict((g, deg[g]) for g in GEN), top=top,
+                  hub_share=round(float(si16['hub'].mean()), 3), n_ind=int(len(si16)),
+                  by_hub=si16.groupby('hub').agg(n=('달성', 'size'), ach=('달성', 'mean'), near=('근소초과', 'mean')).round(3).reset_index().to_dict('records'),
+                  logit_ach=coef_table(f16a, 'hub'), logit_near=coef_table(f16b, 'hub'),
+                  exec_med=ex16.groupby('hub')['rep_집행률_2025'].median().round(1).to_dict())
+# 볼트용 연결 정보(페이지에는 싣지 않음)
+json.dump({pid: sorted(s_) for pid, (_, s_) in impl.items()}, open(os.path.join(O, 'impl_network.json'), 'w', encoding='utf-8'), ensure_ascii=False)
+
 # ---------- 페이지용 지표 목록·메타 ----------
 _k = si.copy()
 RES['ind'] = [dict(o=r['기관'], b=str(r['세부사업']), i=str(r['성과지표']), tg=None if pd.isna(r['목표']) else str(r['목표']), ac=None if pd.isna(r['실적']) else str(r['실적']),
