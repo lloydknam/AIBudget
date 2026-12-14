@@ -327,7 +327,7 @@ body.tree-mode .crumb{display:none}
 .tile b + span{display:block;margin-left:0;margin-top:1px}
 /* 메뉴 정렬: 첫 메뉴가 제목의 '클' 글자 아래에 오고, 메뉴 사이는 띄어쓰기 3칸 */
 @media (min-width:641px){.gnav{padding-left:57px!important;gap:0.9em!important}}
-@media (max-width:640px){.gnav{justify-content:flex-start!important;gap:0.9em!important;padding-left:36px!important;padding-right:0!important}}
+@media (max-width:640px){.gnav{justify-content:flex-start!important;gap:0.6em!important;padding-left:36px!important;padding-right:0!important}.gnav a{font-size:clamp(12px,4.25vw,18px)!important}}
 .lab{display:inline-flex;flex-direction:column;align-items:center}
 .lab-note{display:block;text-align:center;color:#fff;text-decoration:none;font-size:11px;line-height:1.2;white-space:nowrap;margin-top:3px;letter-spacing:-.01em}
 .caution-x{float:right;margin:-2px -4px 0 10px;padding:2px 10px;border:1px solid rgba(255,138,61,.6);background:transparent;color:inherit;border-radius:999px;font:inherit;font-size:12px;line-height:1.4;cursor:pointer}
@@ -355,6 +355,7 @@ body.tree-mode .crumb{display:none}
   <a href="index.html#analysis">재정통계</a>
   <a href="index.html#benefit">국민혜택</a>
   <a href="index.html#ask">AI분석<sup class="flask" role="img" aria-label="실험 중"><svg viewBox="0 0 24 24" width="9" height="10" aria-hidden="true"><path d="M9 2h6M10 2v6L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 8V2" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sup></a>
+  <a href="index.html#lab">실험실</a>
 </nav>
 <div class="caution" role="note" id="cau">ℹ️ 2027년 <b>국회확정</b> 예산으로 업데이트되었습니다. 세부사업 설명자료는 정부안 기준입니다.('27.2월 업데이트예정)</div>
 <script>(function(){var c=document.querySelector('.caution');if(!c)return;try{if(localStorage.getItem('cautionHide2027')){c.remove();return}}catch(e){}var b=document.createElement('button');b.type='button';b.className='caution-x';b.textContent='닫기';b.setAttribute('aria-label','주의 안내 닫기');b.onclick=function(){try{localStorage.setItem('cautionHide2027','1')}catch(e){}c.remove()};c.insertBefore(b,c.firstChild)})();</script>

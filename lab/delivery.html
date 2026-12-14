@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>누가 집행하고 무엇을 재나 · 실험실 · 클사무관의 예산프리즘</title>
+<meta name="description" content="사회부처 재정사업의 집행구조(비목)와 성과지표를 잇는 실험 분석">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="../assets/icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--card:#0e1217;--ink:#fff;--ink2:#d6dae2;--sub:#8a909c;--line:#2a3140;--axis:#474747;--grid:#232a35;
+  --t1:#338ced;--t2:#e76624;--t3:#00a888;--t4:#d28e05;--t5:#e24d8b;--t6:#6b7280}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+a{color:#7fb8e6}
+.wrap{max-width:952px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.top img{border-radius:50%}
+.top .bc{font-size:13px;color:var(--sub)}
+.top .bc a{color:var(--sub);text-decoration:none}.top .bc a:hover{color:var(--ink)}
+h1{font-size:24px;margin:18px 0 6px;letter-spacing:-.02em}
+h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+.lead{color:var(--ink2);line-height:1.65;margin:0 0 14px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#facc15;border:1px solid #5b4b12;border-radius:999px;padding:2px 9px;margin-right:6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin:14px 0}
+.card .sub{color:var(--sub);font-size:13px;line-height:1.55;margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.kpi b{display:block;font-size:26px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--sub);font-size:12.5px;line-height:1.4;display:block;margin-top:2px}
+@media (max-width:640px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:21px}}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend i.ol{background:none!important;border:2px solid currentColor}
+/* 100% 막대 */
+.srow{display:grid;grid-template-columns:96px 1fr 64px;align-items:center;gap:10px;margin:7px 0}
+.srow .lb{font-size:13.5px;color:var(--ink2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .tot{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+.sbar{display:flex;gap:2px;height:26px}
+.sbar div{height:100%;min-width:0;position:relative;display:flex;align-items:center;justify-content:center;font-size:11.5px;font-weight:700;color:#fff;cursor:default;overflow:hidden;white-space:nowrap}
+.sbar div:first-child{border-radius:4px 0 0 4px}.sbar div:last-child{border-radius:0 4px 4px 0}
+.sbar div:hover{filter:brightness(1.18)}
+.srow.all .lb{color:var(--ink);font-weight:700}
+@media (max-width:640px){.srow{grid-template-columns:76px 1fr;}.srow .tot{display:none}.srow .lb{font-size:12px}}
+/* 짝 막대 */
+.prow{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;margin:9px 0}
+.prow .lb{font-size:13.5px;color:var(--ink2);text-align:right}
+.pbars{position:relative;border-left:1px solid var(--axis)}
+.pb{height:12px;margin:3px 0;border-radius:0 4px 4px 0;position:relative;cursor:default}
+.pb.ol{background:none!important;border:2px solid;border-left:0}
+.pb em{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%);font-style:normal;font-size:11.5px;color:var(--ink2);white-space:nowrap;font-variant-numeric:tabular-nums}
+/* 히트맵 */
+.heat{display:grid;gap:2px;font-size:13px;margin-top:4px}
+.heat .h{color:var(--sub);font-size:12px;text-align:center;padding:4px 2px}
+.heat .r{color:var(--ink2);text-align:right;padding-right:8px;align-self:center;font-size:13px}
+.heat .c{height:40px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-weight:700;font-variant-numeric:tabular-nums;cursor:default}
+/* 점 띠 */
+.strip{position:relative;height:150px;margin:10px 4px 26px 4px;border-bottom:1px solid var(--axis)}
+.strip .ref{position:absolute;top:0;bottom:0;border-left:1px dashed #9aa1ad}
+.strip .ref span{position:absolute;top:-2px;left:4px;font-size:11.5px;color:var(--ink2);white-space:nowrap}
+.strip .dot{position:absolute;width:11px;height:11px;border-radius:50%;margin:-5.5px 0 0 -5.5px;box-shadow:0 0 0 2px var(--card);cursor:default}
+.strip .dot.na{background:none!important;border:2px solid #9aa1ad}
+.strip .tick{position:absolute;bottom:-20px;font-size:11.5px;color:var(--sub);transform:translateX(-50%)}
+/* 툴팁 */
+#tip{position:fixed;z-index:50;pointer-events:none;background:#161b23;border:1px solid #3a4456;border-radius:10px;padding:8px 10px;font-size:12.5px;line-height:1.5;color:var(--ink);max-width:300px;box-shadow:0 6px 20px rgba(0,0,0,.45);display:none}
+#tip b{font-weight:700}#tip .s{color:var(--sub)}
+/* 탐색 표 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.filters select,.filters input{background:#0b0f14;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px}
+.filters input{flex:1;min-width:160px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{color:var(--sub);font-weight:600;text-align:left;padding:7px 6px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+td{padding:8px 6px;border-bottom:1px solid #1a202a;vertical-align:middle}
+td a{color:var(--ink);text-decoration:none}td a:hover{text-decoration:underline}
+td .m{color:var(--sub);font-size:12px}
+.mini{display:flex;gap:1px;height:10px;width:120px;border-radius:3px;overflow:hidden}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:2px;display:inline-block}
+@media (max-width:640px){.hide-s{display:none}.mini{width:70px}}
+.more{display:block;margin:10px auto 0;background:none;border:1px solid var(--line);color:var(--ink2);border-radius:9px;padding:8px 16px;font:inherit;cursor:pointer}
+details.tbl summary{cursor:pointer;color:var(--sub);font-size:13px;margin-top:8px}
+details.tbl table{margin-top:6px;font-size:12.5px}
+.notes{color:var(--ink2);font-size:13.5px;line-height:1.7}
+.notes li{margin:3px 0}
+footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:26px 0 0;color:var(--sub);font-size:12px}
+footer .lab-note{color:#fff;font-size:11px}
+.loading{color:var(--sub);padding:30px 0;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../map.html"><img src="../assets/clerk.jpg" alt="클사무관" width="40" height="40"></a>
+    <div class="bc"><a href="../map.html">클사무관의 예산프리즘</a> › <a href="../index.html#lab">실험실</a> › 누가 집행하고 무엇을 재나</div>
+  </div>
+
+  <h1>누가 집행하고, 무엇을 성과로 재나</h1>
+  <p class="lead"><span class="tag">실험 중</span>사회부처 재정사업이 어떤 경로(개인급여·지자체·민간·출연·직접)로 돈을 내보내는지 예산서 <b>비목</b>으로 나누고, 그 구조가 성과보고서의 <b>성과지표 선택</b>과 어떻게 이어지는지 살펴보는 실험입니다. 성과보고서는 아직 한 부처(성평등가족부 2025회계연도)만 붙였습니다.</p>
+
+  <div class="kpis" id="kpis"><div class="loading">자료를 불러오는 중…</div></div>
+
+  <section class="card">
+    <h2>부처별 집행구조</h2>
+    <p class="sub">세부사업 비목 금액을 집행 경로별로 묶어 합친 비중입니다. 기준은 2027 정부안(없으면 2026 예산), 인건비·기본경비 사업도 포함합니다. 막대에 손가락이나 마우스를 올리면 금액이 보입니다.</p>
+    <div class="legend" id="lg1"></div>
+    <div id="c1"></div>
+    <details class="tbl"><summary>표로 보기</summary><div id="c1t"></div></details>
+  </section>
+
+  <section class="card">
+    <h2>사업 수와 돈의 크기는 다르다</h2>
+    <p class="sub">집행유형은 사업마다 비목 금액이 가장 큰 경로로 정했습니다. 사업 개수로는 직접 집행이 가장 많지만, 돈은 소수의 현금급여·지자체 보조 사업에 몰려 있습니다. 민간보조·위탁은 사업 수에 비해 금액이 아주 작습니다.</p>
+    <div class="legend"><span><i class="ol" style="color:#9aa1ad"></i>사업 수 비중</span><span><i style="background:#9aa1ad"></i>금액 비중</span></div>
+    <div id="c2"></div>
+  </section>
+
+  <section class="card">
+    <h2>집행유형 × 성과지표 성격 <span style="color:var(--sub);font-weight:600;font-size:14px">· 성평등가족부 2025 성과보고서 표본</span></h2>
+    <p class="sub">성과보고서 별첨 「보조사업 성과달성 현황」의 지표 37개를 결과·과정/비율·산출·만족도로 나누고, 사업명으로 집행유형을 붙였습니다(34개 연결). 한 부처 표본이라 경향을 말하기엔 이릅니다. 전 사회부처 보고서를 붙이면 이 표가 연구의 출발점이 됩니다.</p>
+    <div id="c3"></div>
+    <h2 style="margin-top:18px;font-size:15.5px">달성률 분포</h2>
+    <p class="sub">점 하나가 지표 하나입니다. 점선이 목표 100%. 빈 점은 실적이 괄호로 적혀 있거나(잠정·미집계 추정) 집행유형을 못 붙인 지표입니다.</p>
+    <div class="legend" id="lg3"></div>
+    <div class="strip" id="c4"></div>
+  </section>
+
+  <section class="card">
+    <h2>세부사업 찾아보기</h2>
+    <p class="sub">사업명을 누르면 예산프리즘의 세부사업 설명으로 이동합니다. 금액은 2027 정부안(억원).</p>
+    <div class="filters">
+      <select id="fm" aria-label="부처"><option value="">전체 부처</option></select>
+      <select id="ft" aria-label="집행유형"><option value="">전체 집행유형</option></select>
+      <input id="fq" type="search" placeholder="사업명·시행주체 검색" aria-label="사업 검색">
+    </div>
+    <div style="overflow-x:auto"><table>
+      <thead><tr><th data-k="n">세부사업</th><th data-k="t">집행유형</th><th class="num" data-k="amt">금액 ▾</th><th class="hide-s">비목 구성</th><th class="num hide-s" data-k="rate">보조율</th></tr></thead>
+      <tbody id="tb"></tbody>
+    </table></div>
+    <button class="more" id="more" hidden>더 보기</button>
+  </section>
+
+  <section class="card notes">
+    <h2>방법과 한계</h2>
+    <ul>
+      <li><b>범위</b>: 보건복지부·고용노동부·교육부·성평등가족부·국가보훈부·질병관리청 세부사업 중 비목 표가 있는 사업.</li>
+      <li><b>집행 경로</b>: 개인급여 = 310 보전금 + 320-03 연금지급금 + 320-04 보험금 + 320-06 구호및교정비 / 자치단체이전 = 330 / 민간보조·위탁 = 320-01 민간경상보조, 320-02 민간위탁사업비, 320-07 민간자본보조, 320-08 법정민간대행사업비 / 출연 = 350·360 / 기타 = 340 해외이전, 320-05 이차보전, 450·460·470 융자·출자·예치 / 직접 = 나머지(인건비·운영비·자산취득, 320-09 고용부담금 포함).</li><li>320 민간이전을 통째로 "민간 경유"로 보면 연금·보험 급여가 섞여 왜곡되므로 세목(5자리)으로 나눴습니다.</li>
+      <li><b>지표 성격</b>은 지표명 낱말로 자동 분류한 1차 값입니다. 부처가 스스로 적은 지표유형(투입·과정·산출·결과)과 다를 수 있고, 본 분석에서는 2인 코딩으로 다시 검증할 예정입니다.</li>
+      <li>성과보고서(2025회계연도)와 설명자료(2027 정부안)는 연도가 달라, 그사이 개편된 사업은 이름으로 연결되지 않습니다.</li>
+      <li>다음 단계: 사회부처 성과보고서 전량을 같은 파서(<code>scripts/perf/parse_report.py</code>)로 읽어 지표 수천 개 규모로 키웁니다.</li>
+    </ul>
+    <p class="sub" id="src" style="margin:8px 0 0"></p>
+  </section>
+
+  <footer>
+    <a href="https://github.com/lloydknam" target="_blank" rel="noopener" title="GitHub(@lloydknam)"><img src="../assets/brand/lockup-dark.svg" alt="Lloyd's Balcony Lab · with claude · GitHub(@lloydknam)" height="34"></a><span class="lab-note">*Still experimenting</span>
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const COL = {"개인급여":"var(--t1)","자치단체이전":"var(--t2)","민간보조·위탁":"var(--t3)","출연":"var(--t4)","직접":"var(--t5)","기타":"var(--t6)"};   // 슬롯 순서 = 막대 인접 순서 (validate_palette 통과 순서)
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pct = (x, d = 1) => (x * 100).toFixed(d) + "%";
+const eok = m => Math.round(m / 100).toLocaleString("ko-KR");            // 백만원 → 억원
+const jo = m => (m / 1e6).toLocaleString("ko-KR", {maximumFractionDigits: 1}) + "조";
+const tip = document.getElementById("tip");
+function showTip(e, html) { tip.innerHTML = html; tip.style.display = "block"; const r = tip.getBoundingClientRect();
+  let x = e.clientX + 14, y = e.clientY + 14; if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14; if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+  tip.style.left = x + "px"; tip.style.top = y + "px"; }
+document.addEventListener("pointermove", e => { const t = e.target.closest("[data-tip]"); if (t) showTip(e, t.dataset.tip); else tip.style.display = "none"; });
+document.addEventListener("pointerleave", () => tip.style.display = "none");
+const legend = (types) => types.map(t => `<span><i style="background:${COL[t]}"></i>${t}</span>`).join("");
+
+fetch("../data/lab/delivery.json").then(r => r.json()).then(D => {
+  const P = D.projects, T = D.types, M = D.ministries;
+  const mixAmt = ps => { const a = Object.fromEntries(T.map(t => [t, 0])); let s = 0;
+    ps.forEach(p => { for (const [k, v] of Object.entries(p.mix)) a[k] += v * p.amt; s += p.amt; }); return {a, s}; };
+
+  // KPI
+  const all = mixAmt(P), third = (all.a["자치단체이전"] + all.a["민간보조·위탁"] + all.a["출연"]) / all.s, cash = all.a["개인급여"] / all.s;
+  const linked = D.perf.filter(r => r.t).length;
+  document.getElementById("kpis").innerHTML = [
+    [P.length.toLocaleString(), "사회부처 6곳 세부사업<br>(비목 표가 있는 사업)"],
+    [pct(cash, 0), "개인에게 바로 가는 현금급여<br>(연금·보험금·보전금, 합계 " + jo(all.s) + ")"],
+    [pct(third, 0), "지자체·민간·출연기관을<br>거쳐 집행되는 돈"],
+    [D.perf.length + "개", `성과지표 표본 (성평등가족부)<br>집행유형 연결 ${linked}개`]
+  ].map(([b, s]) => `<div class="kpi"><b>${b}</b><span>${s}</span></div>`).join("");
+
+  // 1. 부처별 100% 막대
+  document.getElementById("lg1").innerHTML = legend(T);
+  const rows = M.map(m => ({m, ...mixAmt(P.filter(p => p.m === m))})).sort((x, y) => y.s - x.s);
+  rows.push({m: "전체", ...all, all: true});
+  const bar = r => `<div class="srow${r.all ? " all" : ""}"><div class="lb" title="${esc(r.m)}">${esc(r.m)}</div><div class="sbar">${T.filter(t => r.a[t] > 0).map(t => {
+      const s = r.a[t] / r.s; return `<div style="flex:${s} 1 0;background:${COL[t]}" data-tip="<b>${esc(r.m)}</b><br>${t} ${pct(s)}<br><span class='s'>${eok(r.a[t])}억원</span>">${s >= .09 ? pct(s, 0) : ""}</div>`; }).join("")}</div><div class="tot">${jo(r.s)}</div></div>`;
+  document.getElementById("c1").innerHTML = rows.map(bar).join("");
+  document.getElementById("c1t").innerHTML = `<table><thead><tr><th>부처</th>${T.map(t => `<th class="num">${t}</th>`).join("")}<th class="num">합계</th></tr></thead><tbody>${rows.map(r => `<tr><td>${esc(r.m)}</td>${T.map(t => `<td class="num">${pct(r.a[t] / r.s)}</td>`).join("")}<td class="num">${jo(r.s)}</td></tr>`).join("")}</tbody></table>`;
+
+  // 2. 사업 수 vs 금액
+  const cnt = Object.fromEntries(T.map(t => [t, 0])), byT = Object.fromEntries(T.map(t => [t, 0]));
+  P.forEach(p => { cnt[p.t]++; byT[p.t] += p.amt; });
+  const maxS = Math.max(...T.map(t => Math.max(cnt[t] / P.length, byT[t] / all.s)));
+  document.getElementById("c2").innerHTML = [...T].sort((a, b) => byT[b] - byT[a]).map(t => {
+    const c = cnt[t] / P.length, a = byT[t] / all.s, w = x => (x / maxS * 82).toFixed(2) + "%";
+    return `<div class="prow"><div class="lb">${t}</div><div class="pbars">
+      <div class="pb ol" style="width:${w(c)};border-color:${COL[t]}" data-tip="<b>${t}</b><br>사업 ${cnt[t].toLocaleString()}개 (${pct(c)})"><em>사업 ${pct(c, 0)}</em></div>
+      <div class="pb" style="width:${w(a)};background:${COL[t]}" data-tip="<b>${t}</b><br>금액 ${jo(byT[t])} (${pct(a)})"><em>금액 ${pct(a, 0)}</em></div></div></div>`;
+  }).join("");
+
+  // 3. 히트맵: 집행유형 × 지표성격
+  const K = ["결과", "과정·비율", "산출", "만족도"], tt = T.filter(t => D.perf.some(r => r.t === t));
+  const n = (t, k) => D.perf.filter(r => r.t === t && r.kind === k).length;
+  const mx = Math.max(1, ...tt.flatMap(t => K.map(k => n(t, k))));
+  const shade = v => { if (v === 0) return "#141a22"; const f = v / mx, c = (a, b) => Math.round(a + (b - a) * f); return `rgb(${c(42, 214)},${c(49, 219)},${c(60, 227)})`; };   // 회색 단색 농도(분류 색과 겹치지 않게)
+  document.getElementById("c3").innerHTML = `<div class="heat" style="grid-template-columns:96px repeat(${K.length},1fr) 56px"><div></div>${K.map(k => `<div class="h">${k}</div>`).join("")}<div class="h">계</div>
+    ${tt.map(t => `<div class="r"><span class="chip"><i style="background:${COL[t]}"></i>${t}</span></div>${K.map(k => { const v = n(t, k);
+      return `<div class="c" style="background:${shade(v)};color:${v / mx > .45 ? "#0b0b0b" : "#fff"}" data-tip="<b>${t}</b> · ${k}<br>${v}개 지표">${v || ""}</div>`; }).join("")}<div class="c" style="background:none;color:var(--ink2)">${K.reduce((s, k) => s + n(t, k), 0)}</div>`).join("")}</div>`;
+
+  // 4. 달성률 점 띠
+  document.getElementById("lg3").innerHTML = legend(tt) + `<span><i class="ol" style="color:#9aa1ad;border-radius:50%"></i>괄호 실적·미연결</span>`;
+  const el = document.getElementById("c4"), lo = 80, hi = 170, X = v => ((Math.min(Math.max(v, lo), hi) - lo) / (hi - lo) * 100);
+  const pts = D.perf.filter(r => r.rate != null).sort((a, b) => a.rate - b.rate), lane = {};
+  el.innerHTML = `<div class="ref" style="left:${X(100)}%"><span>목표 100%</span></div>` + [80, 100, 120, 140, 160].map(v => `<div class="tick" style="left:${X(v)}%">${v}%</div>`).join("") +
+    pts.map(r => { const b = Math.round(X(r.rate) / 2.2); lane[b] = (lane[b] || 0) + 1; const y = 128 - (lane[b] - 1) * 13;
+      const na = !r.t || r.flag; const shown = r.rate < lo ? `${r.rate}% (축 밖)` : r.rate + "%";
+      return `<div class="dot${na ? " na" : ""}" style="left:${X(r.rate)}%;top:${y}px;background:${r.t ? COL[r.t] : "#9aa1ad"}" data-tip="<b>${esc(r.ind)}</b><br>${esc(r.biz)}<br>목표 ${r.target ?? "-"} · 실적 ${r.actual ?? "-"}${r.flag ? " (괄호)" : ""}<br>달성률 ${shown}<br><span class='s'>${r.t || "집행유형 미연결"} · ${r.kind}</span>"></div>`; }).join("");
+
+  // 5. 탐색 표
+  const fm = document.getElementById("fm"), ft = document.getElementById("ft"), fq = document.getElementById("fq");
+  fm.innerHTML += M.map(m => `<option>${m}</option>`).join(""); ft.innerHTML += T.map(t => `<option>${t}</option>`).join("");
+  let sortK = "amt", dir = -1, shown = 50;
+  const row = p => `<tr><td><a href="../index.html#explore/${encodeURIComponent(p.id)}">${esc(p.n)}</a><br><span class="m">${esc(p.m)}${p.impl && p.impl.length ? " · " + esc(p.impl.slice(0, 2).join(", ")) : ""}</span></td>
+    <td><span class="chip"><i style="background:${COL[p.t]}"></i>${p.t}</span></td><td class="num">${eok(p.amt)}</td>
+    <td class="hide-s"><div class="mini">${T.filter(t => p.mix[t]).map(t => `<div style="flex:${p.mix[t]} 1 0;background:${COL[t]}" data-tip="${t} ${pct(p.mix[t])}"></div>`).join("")}</div></td>
+    <td class="num hide-s">${p.rate != null ? p.rate + "%" : "-"}</td></tr>`;
+  function draw() {
+    const q = fq.value.trim();
+    let L = P.filter(p => (!fm.value || p.m === fm.value) && (!ft.value || p.t === ft.value) && (!q || (p.n + " " + (p.impl || []).join(" ") + " " + (p.un || "")).includes(q)));
+    L.sort((a, b) => { const x = a[sortK] ?? -1, y = b[sortK] ?? -1; return (typeof x === "string" ? x.localeCompare(y, "ko") : x - y) * dir; });
+    document.getElementById("tb").innerHTML = L.slice(0, shown).map(row).join("") || `<tr><td colspan="5" style="color:var(--sub)">조건에 맞는 사업이 없습니다.</td></tr>`;
+    const mb = document.getElementById("more"); mb.hidden = L.length <= shown; mb.textContent = `더 보기 (${(L.length - shown).toLocaleString()}개 남음)`;
+  }
+  [fm, ft].forEach(x => x.onchange = () => { shown = 50; draw(); }); fq.oninput = () => { shown = 50; draw(); };
+  document.getElementById("more").onclick = () => { shown += 100; draw(); };
+  document.querySelectorAll("th[data-k]").forEach(th => th.onclick = () => { const k = th.dataset.k; dir = sortK === k ? -dir : (k === "n" || k === "t" ? 1 : -1); sortK = k;
+    document.querySelectorAll("th[data-k]").forEach(h => h.textContent = h.textContent.replace(/ [▾▴]$/, "")); th.textContent += dir < 0 ? " ▾" : " ▴"; draw(); });
+  draw();
+  document.getElementById("src").textContent = `출처: 열린재정 공개 2027년 예산안 세부사업 설명자료(비목별 내역), 성평등가족부 2025회계연도 성과보고서(열린재정). 자료 생성 ${D.built} · scripts/build_lab_delivery.py`;
+}).catch(e => { document.getElementById("kpis").innerHTML = `<div class="loading">자료를 불러오지 못했습니다: ${esc(e.message)}</div>`; });
+</script>
+</body>
+</html>

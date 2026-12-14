@@ -313,7 +313,15 @@ footer .lab img{display:block;height:34px;width:auto;max-width:100%}
 .flask{display:inline-block;vertical-align:super;line-height:0;margin-left:1px;font-size:0}.flask svg{display:inline-block;vertical-align:baseline}
 /* 메뉴 정렬: 첫 메뉴(예산지도·재정통계 등)가 제목의 '클' 글자 아래에 오고, 메뉴 사이는 띄어쓰기 3칸 */
 @media (min-width:641px){nav{padding-left:57px!important;gap:0.9em!important}}
-@media (max-width:640px){nav{justify-content:flex-start!important;gap:0.9em!important;padding-left:41px!important;padding-right:5px!important}}
+@media (max-width:640px){nav{justify-content:flex-start!important;gap:0.6em!important;padding-left:41px!important;padding-right:5px!important}nav button,nav a{font-size:clamp(12px,4.25vw,18px)!important}}
+/* 실험실: 실험 페이지 카드 목록 */
+.labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.labcard{display:block;border:1px solid var(--line);border-radius:16px;padding:16px;text-decoration:none;color:var(--ink);background:#0b0f14;transition:border-color .15s}
+.labcard:hover{border-color:#7fb8e6}
+.labcard b{display:block;font-size:17px;letter-spacing:-.01em;margin:6px 0 6px}
+.labcard p{margin:0;color:var(--sub);font-size:13.5px;line-height:1.55}
+.labcard .lt{font-size:11.5px;font-weight:700;color:#facc15}
+.labcard .lm{margin-top:10px;font-size:12px;color:#7fb8e6}
 /* AI분석: 가운데 검색창 + 비행기 전송 버튼 + LLM 선택 */
 .askwrap{max-width:720px;margin:0 auto}
 .askcard{margin-top:6px;border:0;background:none;box-shadow:none;padding-left:0;padding-right:0}
@@ -601,7 +609,7 @@ document.getElementById("notice").innerHTML = SAMPLE
 if (!SAMPLE && matchMedia("(min-width:641px)").matches) document.getElementById("srcBox").open = true;
 
 const TABS = [["analysis", "재정통계"], ["benefit", "국민혜택"],
-  ["ask", "AI분석"]];
+  ["ask", "AI분석"], ["lab", "실험실"]];
 let cur = "analysis";
 const ALIAS = { home: "analysis", overview: "analysis", review: "analysis", filter: "analysis" };   // 예전 주소 호환
 function drawTabs() {
@@ -1953,6 +1961,14 @@ async function ask() {
 }
 
 /* ---------- 7. 삶의 질 지표 ---------- */
+/* 실험실: 정식 메뉴로 올리기 전의 분석 실험 페이지 모음 (lab/*.html) */
+const LABS = [
+  { href: "lab/delivery.html", tag: "사회부처 · 성과관리", title: "누가 집행하고, 무엇을 성과로 재나",
+    desc: "세부사업 비목으로 본 사회부처 6곳의 집행구조(개인급여·지자체·민간·출연·직접)와 성과보고서 성과지표의 연결 실험", meta: "설명자료 비목 + 성과보고서 파싱 표본" }
+];
+VIEWS.lab = () => view(`<div class="card"><h2>🧪 실험실</h2>
+  <p class="sub" style="margin:0 0 14px">정식 메뉴로 올리기 전의 분석 실험입니다. 자료와 방법이 계속 바뀔 수 있습니다.</p>
+  <div class="labs">${LABS.map(l => `<a class="labcard" href="${l.href}"><span class="lt">${esc(l.tag)}</span><b>${esc(l.title)}</b><p>${esc(l.desc)}</p><div class="lm">${esc(l.meta)} →</div></a>`).join("")}</div></div>`);
 VIEWS.quality = () => {
   view(`<div class="card"><h2>229개 시군구 삶의 질 지표</h2>
     <div class="sub">시군구 지표는 별도 프로젝트 <a href="https://lloydknam.github.io/life-stats/">클사무관의 라이프 인덱스</a>에서 볼 수 있습니다.</div></div>`);
