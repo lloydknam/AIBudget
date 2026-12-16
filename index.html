@@ -1972,7 +1972,12 @@ VIEWS.settings = () => {
           <li>하단의 공유 버튼(□에 위쪽 화살표)을 누릅니다.</li>
           <li>목록을 아래로 밀어 <b>'홈 화면에 추가'</b>를 누릅니다.</li>
           <li>이름을 확인하고 <b>'추가'</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li></ol>`
-      : `<div class="sub">아이폰에서는 사파리로 열어야 홈 화면에 추가할 수 있습니다. 지금 앱의 브라우저라면 메뉴에서 '사파리로 열기'를 선택해 주세요.</div>`;
+      : `<div class="sub" style="margin-bottom:8px">아이폰에서는 사파리로 열어야 홈 화면에 추가할 수 있습니다. 지금 보고 계신 화면은 앱 안의 브라우저라서 추가가 안 됩니다.</div>
+        <ol class="sub" style="padding-left:20px;line-height:1.8">
+          <li>화면의 <b>⋯</b> 또는 <b>⋮</b> 메뉴 버튼을 누릅니다. (화면 위쪽이나 아래쪽에 있어요)</li>
+          <li><b>'Safari에서 열기'</b> 또는 <b>'다른 브라우저로 열기'</b>를 누릅니다. (앱 버전에 따라 이름이 조금 다를 수 있어요)</li>
+          <li>사파리가 열리면 위의 3단계(공유 → 홈 화면에 추가 → 추가)를 따라 하세요.</li></ol>
+        <div class="sub" style="margin-top:8px">메뉴에 해당 항목이 없으면 <button id="copyUrl" type="button" style="border:1px solid var(--line);background:none;color:var(--ink);border-radius:999px;padding:4px 12px;font:inherit;cursor:pointer">주소 복사</button> 를 누른 뒤, 사파리를 열고 주소창을 길게 눌러 붙여넣기 하세요.</div>`;
   } else if (window.budgetInstall && budgetInstall.canPrompt()) {
     body = `<div class="sub" style="margin-bottom:10px">버튼을 누르면 홈 화면에 바로가기가 만들어집니다.</div>
       <button id="addHome" type="button" style="border:0;border-radius:999px;background:#34d399;color:#04241a;font-weight:700;padding:9px 18px;font:inherit;cursor:pointer">홈 화면에 추가</button>
@@ -1981,6 +1986,12 @@ VIEWS.settings = () => {
     body = `<div class="sub">브라우저 메뉴(⋮)에서 <b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b>를 선택해 주세요. 이미 추가했다면 홈 화면에서 아이콘을 확인해 보세요.</div>`;
   }
   view(`<div style="padding:4px 2px"><div class="sub" style="margin:6px 0 12px">홈 화면 바로가기</div>${body}</div>`);
+  const cu = document.getElementById("copyUrl");
+  if (cu) cu.onclick = () => {
+    const done = () => { cu.textContent = "복사됨"; };
+    try { navigator.clipboard.writeText(location.href).then(done, () => { window.prompt("이 주소를 복사해 사파리에 붙여넣으세요.", location.href); }); }
+    catch (e) { window.prompt("이 주소를 복사해 사파리에 붙여넣으세요.", location.href); }
+  };
   const btn = document.getElementById("addHome");
   if (btn) btn.onclick = () => {
     btn.disabled = true;
