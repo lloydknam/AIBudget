@@ -601,12 +601,12 @@ document.getElementById("notice").innerHTML = SAMPLE
 if (!SAMPLE && matchMedia("(min-width:641px)").matches) document.getElementById("srcBox").open = true;
 
 const TABS = [["analysis", "재정통계"], ["benefit", "국민혜택"],
-  ["ask", "AI분석"]];
+  ["ask", "AI분석"], ["settings", `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>`]];
 let cur = "analysis";
 const ALIAS = { home: "analysis", overview: "analysis", review: "analysis", filter: "analysis" };   // 예전 주소 호환
 function drawTabs() {
 const FLASK = '<sup class="flask" role="img" aria-label="실험 중"><svg viewBox="0 0 24 24" width="9" height="10" aria-hidden="true"><path d="M9 2h6M10 2v6L4.6 18.2A2 2 0 0 0 6.3 21h11.4a2 2 0 0 0 1.7-2.8L14 8V2" fill="none" stroke="#facc15" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></sup>';   // 심사참고 옆 실험 중 표시
-  const items = TABS.map(([k, l]) => `<button class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""} onclick="go('${k}')">${l}${k === "ask" ? FLASK : ""}</button>`);
+  const items = TABS.map(([k, l]) => `<button class="${k === cur ? "on" : ""}"${k === cur ? ' aria-current="page"' : ""} onclick="go('${k}')"${k === "settings" ? ' aria-label="환경설정" title="환경설정"' : ""}>${l}${k === "ask" ? FLASK : ""}</button>`);
   items.unshift(`<a href="map.html">예산지도</a>`);   // 가장 왼쪽: 사이트의 첫 화면
   document.getElementById("tabs").innerHTML = items.join("");
 }
@@ -1953,6 +1953,41 @@ async function ask() {
 }
 
 /* ---------- 7. 삶의 질 지표 ---------- */
+/* ---------- 환경설정: 홈 화면 바로가기 ---------- */
+VIEWS.settings = () => {
+  const ua = navigator.userAgent || "";
+  const isIOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  const inApp = /KAKAOTALK|Line|FBAN|FBAV|Instagram|Telegram/i.test(ua);
+  const iosSafari = isIOS && /Safari/.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS/.test(ua) && !inApp;
+  const standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+  let body;
+  if (standalone) {
+    body = `<div class="sub">이미 홈 화면 바로가기로 열고 계십니다.</div>`;
+  } else if (isIOS) {
+    body = iosSafari
+      ? `<ol class="sub" style="padding-left:20px;line-height:1.8">
+          <li>하단의 공유 버튼(□에 위쪽 화살표)을 누릅니다.</li>
+          <li>목록을 아래로 밀어 <b>'홈 화면에 추가'</b>를 누릅니다.</li>
+          <li>이름을 확인하고 <b>'추가'</b>를 누르면 홈 화면에 아이콘이 생깁니다.</li></ol>`
+      : `<div class="sub">아이폰에서는 사파리로 열어야 홈 화면에 추가할 수 있습니다. 지금 앱의 브라우저라면 메뉴에서 '사파리로 열기'를 선택해 주세요.</div>`;
+  } else if (window.budgetInstall && budgetInstall.canPrompt()) {
+    body = `<div class="sub" style="margin-bottom:10px">버튼을 누르면 홈 화면에 바로가기가 만들어집니다.</div>
+      <button id="addHome" type="button" style="border:0;border-radius:999px;background:#34d399;color:#04241a;font-weight:700;padding:9px 18px;font:inherit;cursor:pointer">홈 화면에 추가</button>
+      <span id="addHomeMsg" class="sub" style="margin-left:10px"></span>`;
+  } else {
+    body = `<div class="sub">브라우저 메뉴(⋮)에서 <b>'홈 화면에 추가'</b> 또는 <b>'앱 설치'</b>를 선택해 주세요. 이미 추가했다면 홈 화면에서 아이콘을 확인해 보세요.</div>`;
+  }
+  view(`<div class="card"><div class="rhd">환경설정</div>
+    <div class="sub" style="margin:6px 0 12px">홈 화면 바로가기</div>${body}</div>`);
+  const btn = document.getElementById("addHome");
+  if (btn) btn.onclick = () => {
+    btn.disabled = true;
+    budgetInstall.prompt().then(o => {
+      document.getElementById("addHomeMsg").textContent = o === "accepted" ? "추가되었습니다." : "추가하지 않았습니다.";
+      btn.hidden = o === "accepted";
+    });
+  };
+};
 VIEWS.quality = () => {
   view(`<div class="card"><h2>229개 시군구 삶의 질 지표</h2>
     <div class="sub">시군구 지표는 별도 프로젝트 <a href="https://lloydknam.github.io/life-stats/">클사무관의 라이프 인덱스</a>에서 볼 수 있습니다.</div></div>`);

@@ -1,8 +1,21 @@
-/* 홈 화면 설치 안내: 같은 기기에서 한 번 거절하거나 설치하면 다시 띄우지 않는다 */
+/* 홈 화면 설치: 안드로이드·PC 크롬은 버튼으로 바로 설치하고, 아이폰은 방법을 안내한다. 설정 화면도 window.budgetInstall 을 쓴다 */
 (function () {
   var KEY = "budgetA2HSDone";
+  var deferred = null;
   function seen() { try { return !!localStorage.getItem(KEY); } catch (e) { return false; } }
   function remember() { try { localStorage.setItem(KEY, "1"); } catch (e) { /* 저장 불가 환경은 무시 */ } }
+  // 설치 가능 신호는 이전에 거절했어도 받아 둔다 (설정 화면의 버튼용)
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", remember);
+  window.budgetInstall = {
+    canPrompt: function () { return !!deferred; },
+    prompt: function () {
+      if (!deferred) return Promise.resolve("none");
+      var p = deferred; deferred = null;
+      p.prompt();
+      return p.userChoice.then(function (c) { remember(); return c.outcome; }, function () { return "error"; });
+    }
+  };
   if (seen()) return;
   var standalone = (window.matchMedia && matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
   if (standalone) return;
@@ -47,20 +60,13 @@
     return;
   }
 
-  var deferred = null;
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); deferred = e;
+  window.addEventListener("beforeinstallprompt", function () {
     setTimeout(function () {
-      if (!deferred || seen()) return;
+      if (!window.budgetInstall.canPrompt() || seen()) return;
       card("홈 화면에 바로가기를 추가하면 바로 열 수 있어요.", [
         { label: "나중에", fn: close },
-        { label: "홈 화면에 추가", primary: true, fn: function () {
-          var p = deferred; deferred = null;
-          p.prompt();
-          p.userChoice.then(function () { close(); }, function () { close(); });
-        } }
+        { label: "홈 화면에 추가", primary: true, fn: function () { window.budgetInstall.prompt().then(close); } }
       ]);
     }, 1500);
   });
-  window.addEventListener("appinstalled", remember);
 })();
