@@ -464,6 +464,9 @@ footer .hits{display:inline-block;line-height:0;margin-top:12px}footer .hits img
 .loading-track::after{content:"";position:absolute;top:0;left:0;bottom:0;width:40%;border-radius:2px;background:var(--accent);transform:translateX(-100%);animation:loadingRun 1.3s cubic-bezier(0.77,0,0.175,1) infinite}
 @keyframes loadingRun{to{transform:translateX(250%)}}
 @media (prefers-reduced-motion:reduce){.loading-track::after{animation:none;transform:none;width:100%;opacity:.45}}
+/* 환경설정 톱니바퀴: 선택돼도 그라데이션 글자 효과 없이 보이게 */
+nav button[aria-label="환경설정"],nav button[aria-label="환경설정"].on{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);padding:4px 0 4px 2px}
+nav button[aria-label="환경설정"] svg{stroke-width:2.6;vertical-align:-2px}
 </style>
 </head>
 <body>
