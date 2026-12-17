@@ -459,7 +459,27 @@ const ROOTS = { field: buildTree("field"), ministry: buildTree("ministry"), fund
 let ROOT = ROOTS.field;
 // 기준(정부안·확정안)을 바꾸면 트리를 다시 만든다. 지금 내려간 경로는 이름으로 찾아 이어 간다
 function rebuildRoots() {
+  // 트리에서 펼쳐 둔 가지도 이름으로 새 트리의 같은 노드에 옮겨 붙인다 (정부안↔확정안을 바꿔도 펼친 모습 유지)
+  const keyOf = new Map();
+  for (const v of ["field", "ministry", "fund"]) (function walk(n, k) {
+    keyOf.set(n, k);
+    for (const c of n.kids.values()) walk(c, k + "\u0001" + c.name + "\u0002" + c.sub);
+  })(ROOTS[v], v);
   for (const v of ["field", "ministry", "fund"]) ROOTS[v] = buildTree(v);
+  const nodeOf = new Map();
+  for (const v of ["field", "ministry", "fund"]) (function walk(n, k) {
+    nodeOf.set(k, n);
+    for (const c of n.kids.values()) walk(c, k + "\u0001" + c.name + "\u0002" + c.sub);
+  })(ROOTS[v], v);
+  const mv = n => n && keyOf.has(n) ? nodeOf.get(keyOf.get(n)) || null : null;
+  treeOpen = new Map([...treeOpen].map(([n, o]) => [mv(n), o]).filter(([n]) => n));
+  treeAll = new Set([...treeAll].map(mv).filter(Boolean));
+  treeFollow = mv(treeFollow); treeFocus = mv(treeFocus);
+  if (treeLastRel) treeLastRel = treeLastRel.map(mv).filter(Boolean);
+  // 노드 번호(자리 기억용)도 넘겨서 같은 칸으로 보고 화면 위치를 그대로 둔다
+  for (const n of keyOf.keys()) { const m = mv(n); if (m && TREE_ID.has(n)) TREE_ID.set(m, TREE_ID.get(n)); }
+  treeSeen = new Set([...treeSeen].map(mv).filter(Boolean));
+  treeBase = mv(treeBase);
   ROOT = ROOTS[view];
   for (const k in IDX) delete IDX[k];
   let node = ROOT; const out = [];
@@ -689,6 +709,9 @@ function setYear(y, b) {
   if (b && y === DUAL_Y && b !== BASIS) { BASIS = b; rebuildRoots(); }
   year = y;
   while (path.length && !(path[path.length - 1].v[year] > 0)) path = path.slice(0, -1);
+  // 트리: 연도를 바꿔도 펼친 가지와 지금 보고 있던 화면 위치(세로·가로)를 그대로 둔다
+  const tb = mode === "tree" && stage.querySelector(".tree");
+  if (tb) restoreTree = { path: [...path], top: tb.scrollTop, left: tb.scrollLeft, margin: treeMargin };
   syncUrl(false); render();
 }
 
