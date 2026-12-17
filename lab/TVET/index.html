@@ -1,0 +1,636 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>국민 역량개발(TVET) 예산 지도 · 실험실 · 클사무관의 예산프리즘</title>
+<meta name="description" content="2027년 예산안 세부사업설명자료 8,333건을 모두 읽어 직업훈련·평생교육·역량개발 예산 468개 사업을 부처별·유형별로 분석한 실험 보고서">
+<meta name="theme-color" content="#0a0c10">
+<link rel="icon" href="../../assets/icon-192.png">
+<style>
+:root{color-scheme:dark;--bg:#0a0c10;--card:#0e1217;--ink:#fff;--ink2:#d6dae2;--sub:#8a909c;--line:#2a3140;--axis:#474747;--grid:#1e2530;
+  --g1:#338ced;--g2:#e76624;--g3:#00a888;--g4:#d28e05;--g5:#e24d8b;--up:#338ced;--down:#eb6263;--mid:#383838}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;-webkit-text-size-adjust:100%}
+a{color:#7fb8e6}
+.wrap{max-width:1040px;margin:0 auto;padding:14px 16px 40px}
+.top{display:flex;align-items:center;gap:12px;padding:6px 0 10px;border-bottom:1px solid var(--line)}
+.top img{border-radius:50%}
+.top .bc{font-size:13px;color:var(--sub)}
+.top .bc a{color:var(--sub);text-decoration:none}.top .bc a:hover{color:var(--ink)}
+h1{font-size:26px;margin:20px 0 6px;letter-spacing:-.02em;line-height:1.3}
+h1 small{display:block;font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.08em;margin-bottom:6px}
+h2{font-size:18px;margin:0 0 4px;letter-spacing:-.01em}
+.lead{color:var(--ink2);line-height:1.7;margin:0 0 14px;font-size:15px}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#facc15;border:1px solid #5b4b12;border-radius:999px;padding:2px 9px;margin-right:6px}
+.sec{font-size:12px;font-weight:700;letter-spacing:.08em;color:#facc15;margin:30px 0 -2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;margin:14px 0}
+.card .sub{color:var(--sub);font-size:13px;line-height:1.55;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}.grid2 .card{margin:0}
+@media (max-width:820px){.grid2{grid-template-columns:1fr}}
+/* 필터 줄 */
+.bar{position:sticky;top:0;z-index:20;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 0;background:linear-gradient(var(--bg) 80%,transparent)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--card)}
+.seg button{border:0;background:none;color:var(--sub);font:inherit;font-size:13.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:#e6e9ef;color:#0a0c10}
+.bar .hint{font-size:12px;color:var(--sub)}
+/* KPI */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;position:relative;overflow:hidden}
+.kpi b{display:block;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.15}
+.kpi b small{font-size:15px;font-weight:600;color:var(--ink2);margin-left:2px}
+.kpi span{color:var(--sub);font-size:12.5px;line-height:1.45;display:block;margin-top:4px}
+.kpi .spark{position:absolute;left:0;right:0;bottom:0;height:4px;display:flex;gap:2px}
+.kpi .spark i{display:block;height:100%}
+@media (max-width:720px){.kpis{grid-template-columns:repeat(2,1fr)}h1{font-size:22px}.kpi b{font-size:23px}}
+/* 발견 */
+.find{border-left:3px solid #facc15;padding:2px 0 2px 14px;margin:0;list-style:none}
+.find li{margin:7px 0;line-height:1.65;color:var(--ink2);font-size:14.5px}
+.find b{color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0 0 10px;font-size:13px;color:var(--ink2)}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.legend i.ol{background:none!important;border:2px solid #9aa1ad}
+.legend i.ln{height:2px;width:16px;border-radius:1px;vertical-align:3px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.chart{position:relative}
+.hit{cursor:default}
+.hit:hover,.hit:focus{filter:brightness(1.22);outline:none}
+.tm-cell{cursor:pointer}
+/* 툴팁 */
+#tip{position:fixed;z-index:60;pointer-events:none;background:#161b23;border:1px solid #3a4456;border-radius:10px;padding:9px 11px;font-size:12.5px;line-height:1.5;color:var(--ink);max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,.45);opacity:0;transition:opacity .08s}
+#tip .v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+#tip .s{color:var(--sub)}
+#tip .k{display:inline-block;width:12px;height:2px;margin-right:6px;vertical-align:3px}
+/* 표 */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px;align-items:center}
+.filters select,.filters input[type=search]{background:#0b0f14;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:8px 10px;font:inherit;font-size:14px;max-width:100%}
+.filters input[type=search]{flex:1;min-width:160px}
+.filters label{font-size:13px;color:var(--ink2);display:flex;gap:5px;align-items:center}
+.dl{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.dl a{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:9px;padding:8px 13px;color:var(--ink);text-decoration:none;font-size:13.5px;font-weight:600;background:#0b0f14}
+.dl a:hover{border-color:#5a6880}
+.tbox{max-height:640px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead th{position:sticky;top:0;background:#121821;z-index:2}
+th{color:var(--sub);font-weight:600;text-align:left;padding:8px 8px;border-bottom:1px solid var(--line);white-space:nowrap;cursor:pointer;user-select:none}
+th.num,td.num{text-align:right;font-variant-numeric:tabular-nums}
+th[aria-sort="ascending"]::after{content:" ▲";color:var(--ink2)}th[aria-sort="descending"]::after{content:" ▼";color:var(--ink2)}
+td{padding:7px 8px;border-bottom:1px solid #1a202a;vertical-align:top}
+td.w{min-width:200px}td.nw{white-space:nowrap}td.ww{min-width:280px;color:var(--ink2);font-size:12.5px}
+td .m{color:var(--sub);font-size:12px;display:block}
+tr:hover td{background:#121821}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.chip i{width:9px;height:9px;border-radius:2px;display:inline-block;flex:none}
+.pos{color:#9cc8f7}.neg{color:#f3a0a0}
+.cnt{font-size:13px;color:var(--sub);margin:0 0 8px}
+.notes{color:var(--ink2);font-size:13.5px;line-height:1.75;padding-left:18px}
+.notes li{margin:3px 0}
+footer{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:30px 0 0;color:var(--sub);font-size:12px}
+footer .lab-note{color:#fff;font-size:11px}
+.loading{color:var(--sub);padding:30px 0;text-align:center}
+.foot{font-size:12px;color:var(--sub);margin:8px 0 0;line-height:1.55}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a href="../../map.html"><img src="../../assets/clerk.jpg" alt="클사무관" width="40" height="40"></a>
+    <div class="bc"><a href="../../map.html">클사무관의 예산프리즘</a> › 실험실 › TVET</div>
+  </div>
+
+  <h1><small>LAB · TVET</small>국민 역량개발 예산 지도</h1>
+  <p class="lead"><span class="tag">실험 중</span>2027년 예산안 <b>세부사업설명자료 8,333건</b>을 모두 읽어, 국민의 직업훈련·평생교육·역량개발에 쓰이는 예산을 40개 부처에서 찾았습니다. 사업명만이 아니라 사업목적·내역사업·수혜자 문구까지 뒤져, 교육·훈련이 사업 전체인 <b>세부사업</b>과 다른 사업 안에 섞인 <b>내역사업</b>을 함께 모았습니다. 공무원 연수, 장학금, 일반 대학운영비, 초·중등교육은 넣지 않았습니다.</p>
+
+  <div class="bar" role="group" aria-label="보기 설정">
+    <div class="seg" id="scope">
+      <button aria-pressed="true" data-v="all">전체 범위</button>
+      <button aria-pressed="false" data-v="core">핵심 범위</button>
+    </div>
+    <div class="seg" id="year">
+      <button aria-pressed="true" data-v="g27">2027 정부안</button>
+      <button aria-pressed="false" data-v="b26">2026 예산</button>
+    </div>
+    <span class="hint" id="scopeHint"></span>
+  </div>
+
+  <div class="kpis" id="kpis"><div class="loading">자료를 불러오는 중…</div></div>
+
+  <section class="card">
+    <h2>한눈에 보는 발견</h2>
+    <p class="sub">전체 범위, 2027 정부안 기준. 숫자는 아래 차트와 표에서 모두 확인할 수 있습니다.</p>
+    <ul class="find" id="finds"></ul>
+  </section>
+
+  <div class="sec">01 · 유형별 구성</div>
+  <section class="card">
+    <h2>어디에 쓰이나: 14개 유형 트리맵</h2>
+    <p class="sub">칸의 넓이가 금액입니다. 색은 다섯 갈래(일자리·훈련, 인재양성, 평생·디지털, 생활·문화, 대상별 지원)입니다. 칸을 누르면 아래 전체 목록이 그 유형으로 걸러집니다.</p>
+    <div class="legend" id="lgGroups"></div>
+    <div class="chart" id="treemap"></div>
+  </section>
+
+  <section class="card">
+    <h2>유형별 2026 → 2027</h2>
+    <p class="sub">테두리 막대는 2026 예산, 채운 막대는 2027 정부안입니다. 오른쪽 숫자는 증감률입니다. 2027년에 새로 생기거나 다른 부처에서 옮겨 온 사업은 2026 값이 없어 증가로 잡힙니다.</p>
+    <div class="legend"><span><i class="ol"></i>2026 예산</span><span><i style="background:#9aa1ad"></i>2027 정부안</span></div>
+    <div class="chart" id="typeBars"></div>
+  </section>
+
+  <div class="sec">02 · 부처별 구성</div>
+  <section class="card">
+    <h2>돈의 흐름: 부처 → 유형</h2>
+    <p class="sub">왼쪽은 소관 부처, 오른쪽은 다섯 갈래입니다. 띠의 굵기가 금액입니다. 상위 12개 부처 외에는 ‘그 밖의 부처’로 묶었습니다.</p>
+    <div class="legend" id="lgGroups2"></div>
+    <div class="chart" id="sankey"></div>
+  </section>
+
+  <section class="card">
+    <h2>부처별 규모와 구성</h2>
+    <p class="sub">상위 15개 부처입니다. 막대 안의 색은 그 부처 예산이 어느 갈래에 쓰이는지 보여 줍니다.</p>
+    <div class="legend" id="lgGroups3"></div>
+    <div class="chart" id="minBars"></div>
+  </section>
+
+  <section class="card">
+    <h2>부처 × 유형 히트맵</h2>
+    <p class="sub">칸이 밝을수록 금액이 큽니다(억원). 한 유형에 여러 부처가 겹치는 곳, 한 부처가 여러 유형에 흩어진 곳이 드러납니다.</p>
+    <div class="chart" id="heat"></div>
+  </section>
+
+  <div class="sec">03 · 구조 진단</div>
+  <div class="grid2">
+    <section class="card">
+      <h2>집중도: 소수 사업이 대부분</h2>
+      <p class="sub">사업을 금액이 큰 순서로 늘어놓고 누적 비중을 그렸습니다. 선 위에 마우스를 올리면 그 순위까지의 누적액이 나옵니다.</p>
+      <div class="chart" id="pareto"></div>
+    </section>
+    <section class="card">
+      <h2>규모 분포: 작은 사업이 많다</h2>
+      <p class="sub">사업(행) 하나의 2027 정부안 규모를 로그 구간으로 나눈 개수입니다. 막대 색은 다섯 갈래의 구성입니다.</p>
+      <div class="chart" id="hist"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>가장 크게 바뀐 사업 (2026 → 2027 정부안)</h2>
+    <p class="sub">파랑은 증가, 빨강은 감소입니다. ◆ 표시는 2026 값이 없는 신설·이관 사업입니다.</p>
+    <div class="legend"><span><i style="background:var(--up)"></i>증가</span><span><i style="background:var(--down)"></i>감소</span></div>
+    <div class="chart" id="diverge"></div>
+  </section>
+
+  <section class="card">
+    <h2>국회 심사: 정부안 → 확정</h2>
+    <p class="sub">세부사업 단위로 국회 확정액이 나온 사업 중 증감이 큰 것입니다(내역사업은 확정액 없음).</p>
+    <div class="legend"><span><i style="background:var(--up)"></i>국회 증액</span><span><i style="background:var(--down)"></i>국회 감액</span></div>
+    <div class="chart" id="naChart"></div>
+  </section>
+
+  <section class="card">
+    <h2>1인당 지원단가 비교</h2>
+    <p class="sub">설명자료에 인원이 적힌 사업만 찍었습니다. 가로축은 로그 눈금이라 한 칸이 10배입니다. 점 크기는 수혜자 수입니다. 단가 기준(산출식·예산÷인원)은 표에서 확인하세요.</p>
+    <div class="legend" id="lgGroups4"></div>
+    <div class="chart" id="unitDots"></div>
+  </section>
+
+  <div class="sec">04 · 전체 목록</div>
+  <section class="card" id="listCard">
+    <h2>전체 사업 목록</h2>
+    <p class="sub">엑셀 시트와 같은 자료입니다. 머리글을 누르면 정렬됩니다. 금액 단위는 억원, 단가는 만원입니다.</p>
+    <div class="dl">
+      <a href="../../data/lab/tvet/tvet_budget.xlsx" download>⬇ 엑셀(.xlsx) 내려받기</a>
+      <a href="../../data/lab/tvet/tvet_budget.csv" download>⬇ CSV 내려받기</a>
+    </div>
+    <div class="filters">
+      <select id="fCat" aria-label="분류"><option value="">분류 전체</option></select>
+      <select id="fMin" aria-label="소관"><option value="">소관 전체</option></select>
+      <select id="fLv" aria-label="구분"><option value="">세부·내역 전체</option><option>세부사업</option><option>내역사업</option></select>
+      <input type="search" id="fQ" placeholder="사업명·내역·수혜자 검색" aria-label="검색">
+      <label><input type="checkbox" id="fPpl"> 수혜자수 있는 것만</label>
+    </div>
+    <p class="cnt" id="cnt"></p>
+    <div class="tbox"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="card">
+    <h2>만든 방법과 한계</h2>
+    <ul class="notes">
+      <li><b>자료</b>: 레포의 2027년 예산안 세부사업설명자료(<code>desc/</code>, 8,333건)와 열린재정 국회 확정액(<code>data/budget.json</code>). 국방부는 설명자료에 없어 빠졌습니다.</li>
+      <li><b>선별</b>: 사업명·내역사업명·사업목적에서 교육·훈련·연수·양성·역량·학습·자격·일경험 등의 낱말을 찾은 뒤, 사업마다 국민 대상인지 직접 판단했습니다. 공무원·기관 직원 연수, 장학금·학자금, 일반 대학운영비, 초·중등 교육, 자활근로, 창업사업화 자금, 기본경비·인건비는 뺐습니다.</li>
+      <li><b>핵심 범위</b>: 전체에서 ‘대학 인재양성 재정지원’(RISE 등)과 ‘연구·고급인력 양성(R&D)’을 뺀 범위입니다. 두 유형은 대학·연구기관에 가는 재정지원 성격이 강해 따로 볼 수 있게 했습니다.</li>
+      <li><b>금액</b>: 세부사업 행의 2026은 본예산, 내역사업 행의 2026은 설명자료 표의 추경 포함 금액입니다. 2027은 정부안이며, 국회 확정액은 세부사업 단위에만 있습니다.</li>
+      <li><b>증감</b>: 2027년에 부처 간 이관·통합된 사업(예: 기획예산처 소관으로 잡힌 사업)은 2026 값이 없어 증가로 보입니다. 순증으로 읽지 마세요.</li>
+      <li><b>수혜자·단가</b>: 468행 중 89행만 설명자료에 근거가 있습니다. 2027 산출식, 2027 계획인원, 2025 실적 순으로 썼고, 단가가 ‘예산÷인원’이면 표에 그렇게 적었습니다. 추정한 값은 없습니다.</li>
+      <li>재현: <code>scripts/lab/tvet/</code>의 <code>extract_all.py → build_rows.py → bene3.py → perf.py → final.py</code>, 선별 목록은 <code>mapping.py</code>.</li>
+    </ul>
+  </section>
+
+  <footer>
+    <a href="https://github.com/lloydknam" target="_blank" rel="noopener" title="GitHub(@lloydknam)"><img src="../../assets/brand/lockup-dark.svg" alt="Lloyd's Balcony Lab · with claude · GitHub(@lloydknam)" height="34"></a><span class="lab-note">*Still experimenting</span>
+  </footer>
+</div>
+<div id="tip" role="tooltip"></div>
+<script>
+const GROUPS = ["일자리·훈련", "인재양성", "평생·디지털", "생활·문화", "대상별 지원"];
+const GCOL = { "일자리·훈련": "var(--g1)", "인재양성": "var(--g2)", "평생·디지털": "var(--g3)", "생활·문화": "var(--g4)", "대상별 지원": "var(--g5)" };
+const GHEX = { "일자리·훈련": "#338ced", "인재양성": "#e76624", "평생·디지털": "#00a888", "생활·문화": "#d28e05", "대상별 지원": "#e24d8b" };
+const TYPE2G = {
+  "직업훈련": "일자리·훈련", "취업역량·일경험": "일자리·훈련", "직업교육(학교·대학·자격)": "일자리·훈련",
+  "산업·전문인력 양성": "인재양성", "연구·고급인력 양성(R&D)": "인재양성", "대학 인재양성 재정지원": "인재양성",
+  "평생교육·문해": "평생·디지털", "디지털·미디어 역량": "평생·디지털",
+  "문화·예술·체육 교육": "생활·문화", "생활·시민교육": "생활·문화", "청소년 활동·진로": "생활·문화",
+  "취약계층 역량지원": "대상별 지원", "농림어업인 교육": "대상별 지원", "창업·소상공인 교육": "대상별 지원" };
+const TYPES = Object.keys(TYPE2G);
+const NONCORE = new Set(["대학 인재양성 재정지원", "연구·고급인력 양성(R&D)"]);
+const NS = "http://www.w3.org/2000/svg";
+let ALL = [], state = { scope: "all", y: "g27", cat: "" };
+
+/* ---------- 도구 ---------- */
+const $ = id => document.getElementById(id);
+const fmt = (v, d = 0) => (v == null ? "-" : v.toLocaleString("ko-KR", { minimumFractionDigits: d, maximumFractionDigits: d }));
+const money = v => v == null ? "-" : Math.abs(v) >= 10000 ? (v / 10000).toLocaleString("ko-KR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "조" : fmt(Math.round(v)) + "억";
+const sgn = v => (v > 0 ? "+" : v < 0 ? "−" : "") ;
+const pctS = v => v == null || !isFinite(v) ? "신규" : sgn(v) + Math.abs(v * 100).toFixed(1) + "%";
+function el(tag, attrs = {}, parent) {
+  const isSvg = ["svg", "g", "rect", "path", "text", "line", "circle", "polyline", "polygon", "title"].includes(tag);
+  const e = isSvg ? document.createElementNS(NS, tag) : document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === "text") e.textContent = v; else if (k === "style") e.setAttribute("style", v); else e.setAttribute(k, v);
+  }
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function svgIn(id, w, h) { const box = $(id); box.textContent = ""; return el("svg", { viewBox: `0 0 ${w} ${h}`, width: w, height: h, role: "img" }, box); }
+const W = id => Math.max(300, Math.round($(id).clientWidth));
+const rows = () => ALL.filter(r => state.scope === "all" || !NONCORE.has(r.cat));
+const val = r => r[state.y] || 0;
+const yLabel = () => state.y === "g27" ? "2027 정부안" : "2026 예산";
+
+/* 툴팁: 값이 먼저, 이름은 뒤 (모두 textContent) */
+const tip = $("tip");
+function showTip(ev, lines) {
+  tip.textContent = "";
+  lines.forEach(L => {
+    const d = el("div", {}, tip);
+    if (L.key) el("span", { class: "k", style: `background:${L.key}` }, d);
+    const s = el("span", { class: L.cls || "", text: L.t }, d);
+  });
+  tip.style.opacity = 1;
+  const r = tip.getBoundingClientRect();
+  let x = (ev.clientX ?? 0) + 14, y = (ev.clientY ?? 0) + 14;
+  if (ev.type === "focus") { const b = ev.target.getBoundingClientRect(); x = b.left + b.width / 2; y = b.bottom + 6; }
+  if (x + r.width > innerWidth - 8) x = innerWidth - r.width - 8;
+  if (y + r.height > innerHeight - 8) y = (ev.clientY ?? y) - r.height - 12;
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+const hideTip = () => tip.style.opacity = 0;
+function hover(node, fn) {
+  node.setAttribute("class", (node.getAttribute("class") || "") + " hit");
+  node.setAttribute("tabindex", "0");
+  node.addEventListener("pointermove", ev => showTip(ev, fn()));
+  node.addEventListener("focus", ev => showTip(ev, fn()));
+  node.addEventListener("pointerleave", hideTip); node.addEventListener("blur", hideTip);
+}
+function legendTo(id) {
+  const L = $(id); L.textContent = "";
+  GROUPS.forEach(g => { const s = el("span", {}, L); el("i", { style: `background:${GCOL[g]}` }, s); s.appendChild(document.createTextNode(g)); });
+}
+const sumBy = (arr, keyFn, vFn = val) => { const m = new Map(); arr.forEach(r => { const k = keyFn(r); m.set(k, (m.get(k) || 0) + vFn(r)); }); return m; };
+
+/* ---------- KPI ---------- */
+function renderKPI() {
+  const R = rows(), t27 = R.reduce((a, r) => a + (r.g27 || 0), 0), t26 = R.reduce((a, r) => a + (r.b26 || 0), 0);
+  const mins = new Set(R.map(r => r.min)).size, lv = R.filter(r => r.level === "세부사업").length;
+  const sorted = R.map(val).sort((a, b) => b - a), T = sorted.reduce((a, b) => a + b, 0);
+  const top10 = sorted.slice(0, 10).reduce((a, b) => a + b, 0) / T;
+  const gsum = sumBy(R, r => TYPE2G[r.cat]);
+  const K = $("kpis"); K.textContent = "";
+  const tiles = [
+    [money(state.y === "g27" ? t27 : t26).replace(/(조|억)$/, ""), money(state.y === "g27" ? t27 : t26).slice(-1) + "원", `${yLabel()} 총액`, true],
+    [pctS(t27 / t26 - 1), "", `2026 ${money(t26)} → 2027 ${money(t27)} (신설·이관 포함)`],
+    [fmt(R.length), "행", `세부사업 ${lv} · 내역사업 ${R.length - lv} · ${mins}개 부처`],
+    [(top10 * 100).toFixed(0), "%", `상위 10개 사업이 차지하는 비중 (${yLabel()})`]];
+  tiles.forEach(([b, sm, s, spark]) => {
+    const k = el("div", { class: "kpi" }, K), bb = el("b", { text: b }, k);
+    if (sm) el("small", { text: sm }, bb);
+    el("span", { text: s }, k);
+    if (spark) { const sp = el("div", { class: "spark" }, k); GROUPS.forEach(g => el("i", { style: `flex:${gsum.get(g) || 0};background:${GCOL[g]}` }, sp)); }
+  });
+  $("scopeHint").textContent = state.scope === "core" ? "대학 재정지원·R&D 인력양성 제외" : "468개 사업·40개 부처 전체";
+}
+
+/* ---------- 발견 (전체·2027 기준, 자료에서 계산) ---------- */
+function renderFinds() {
+  const R = ALL, T = R.reduce((a, r) => a + (r.g27 || 0), 0), T26 = R.reduce((a, r) => a + (r.b26 || 0), 0);
+  const core = R.filter(r => !NONCORE.has(r.cat)), TC = core.reduce((a, r) => a + (r.g27 || 0), 0);
+  const g = sumBy(R, r => TYPE2G[r.cat], r => r.g27 || 0), gc = sumBy(core, r => TYPE2G[r.cat], r => r.g27 || 0);
+  const m = [...sumBy(R, r => r.min, r => r.g27 || 0)].sort((a, b) => b[1] - a[1]);
+  const v = R.map(r => r.g27 || 0).sort((a, b) => b - a); let c = 0, n50 = 0, n80 = 0;
+  v.forEach((x, i) => { c += x; if (!n50 && c >= T * .5) n50 = i + 1; if (!n80 && c >= T * .8) n80 = i + 1; });
+  const small = v.filter(x => x > 0 && x < 10), news = R.filter(r => !r.b26 && r.g27);
+  const hhi = m.reduce((a, [, x]) => a + (x / T * 100) ** 2, 0);
+  const typeMin = TYPES.map(t => [t, new Set(R.filter(r => r.cat === t).map(r => r.min)).size]).sort((a, b) => b[1] - a[1]);
+  const L = [
+    `국민 역량개발에 쓰이는 2027년 정부안은 <b>${money(T)}원</b>입니다. 대학 재정지원과 R&D 인력양성을 뺀 핵심 범위는 <b>${money(TC)}원</b>입니다.`,
+    `핵심 범위의 <b>${(gc.get("일자리·훈련") / TC * 100).toFixed(0)}%</b>가 ‘일자리·훈련’(직업훈련·취업역량·직업교육)입니다. 평생교육·디지털 역량은 <b>${(gc.get("평생·디지털") / TC * 100).toFixed(1)}%</b>에 그칩니다.`,
+    `소관으로는 ${m.slice(0, 3).map(([k, x]) => `${k} ${(x / T * 100).toFixed(0)}%`).join(", ")}로 세 곳이 <b>${(m.slice(0, 3).reduce((a, [, x]) => a + x, 0) / T * 100).toFixed(0)}%</b>를 차지합니다(부처 집중도 HHI ${fmt(Math.round(hhi))}). 나머지 ${m.length - 3}개 부처가 작은 사업을 나눠 갖습니다.`,
+    `금액이 큰 <b>${n50}개 사업이 절반</b>, ${n80}개가 80%를 차지합니다. 반대로 10억원 미만 사업이 <b>${small.length}개</b>인데 합쳐도 ${money(small.reduce((a, b) => a + b, 0))}원입니다.`,
+    `같은 유형을 여러 부처가 나눠 맡습니다. ‘${typeMin[0][0]}’은 <b>${typeMin[0][1]}개 부처</b>, ‘${typeMin[1][0]}’은 ${typeMin[1][1]}개 부처에 흩어져 있습니다.`,
+    `2026년 대비 ${pctS(T / T26 - 1)}로 보이지만, 2027년에 신설·이관되어 2026 값이 없는 사업이 <b>${news.length}개(${money(news.reduce((a, r) => a + r.g27, 0))}원)</b>입니다. 순증은 이보다 작습니다.`];
+  const F = $("finds"); F.textContent = "";
+  L.forEach(h => { const li = el("li", {}, F); li.innerHTML = h; });   // 위 문장은 모두 이 코드가 만든 글과 숫자
+}
+
+/* ---------- 트리맵 (squarify) ---------- */
+function squarify(items, x, y, w, h) {
+  const out = [], total = items.reduce((a, b) => a + b.v, 0); if (!total) return out;
+  let rest = items.slice(), rx = x, ry = y, rw = w, rh = h;
+  const worst = (row, side, s) => { const sum = row.reduce((a, b) => a + b.a, 0); let mx = 0, mn = Infinity; row.forEach(r => { mx = Math.max(mx, r.a); mn = Math.min(mn, r.a); }); return Math.max(side * side * mx / (sum * sum), sum * sum / (side * side * mn)); };
+  const area = rw * rh; rest = rest.map(r => ({ ...r, a: r.v / total * area }));
+  while (rest.length) {
+    const side = Math.min(rw, rh); let row = [rest[0]], i = 1;
+    while (i < rest.length && worst(row.concat(rest[i]), side) <= worst(row, side)) { row.push(rest[i]); i++; }
+    const sum = row.reduce((a, b) => a + b.a, 0);
+    if (rw >= rh) { const cw = sum / rh; let cy = ry; row.forEach(r => { const ch = r.a / cw; out.push({ ...r, x: rx, y: cy, w: cw, h: ch }); cy += ch; }); rx += cw; rw -= cw; }
+    else { const ch = sum / rw; let cx = rx; row.forEach(r => { const cw = r.a / ch; out.push({ ...r, x: cx, y: ry, w: cw, h: ch }); cx += cw; }); ry += ch; rh -= ch; }
+    rest = rest.slice(i);
+  }
+  return out;
+}
+function renderTreemap() {
+  const w = W("treemap"), h = w < 600 ? 460 : 400, s = svgIn("treemap", w, h);
+  const m = sumBy(rows(), r => r.cat);
+  const items = [...m].filter(([, v]) => v > 0).map(([k, v]) => ({ k, v })).sort((a, b) => b.v - a.v);
+  const T = items.reduce((a, b) => a + b.v, 0);
+  squarify(items, 0, 0, w, h).forEach(c => {
+    const g = TYPE2G[c.k], gap = 1;
+    const rct = el("rect", { x: c.x + gap, y: c.y + gap, width: Math.max(0, c.w - gap * 2), height: Math.max(0, c.h - gap * 2), rx: 4, fill: GHEX[g], class: "tm-cell", "aria-label": `${c.k} ${money(c.v)}원` }, s);
+    hover(rct, () => [{ t: money(c.v) + "원", cls: "v" }, { t: `${c.k} · ${(c.v / T * 100).toFixed(1)}%`, key: GHEX[g] }, { t: `${g} · 행 ${rows().filter(r => r.cat === c.k).length}개`, cls: "s" }, { t: "누르면 아래 목록을 이 유형으로 거릅니다", cls: "s" }]);
+    rct.addEventListener("click", () => { $("fCat").value = c.k; renderTable(); $("listCard").scrollIntoView({ behavior: "smooth" }); });
+    if (c.w > 70 && c.h > 36) {
+      const fs = Math.max(11, Math.min(17, Math.sqrt(c.w * c.h) / 11));
+      const t1 = el("text", { x: c.x + 9, y: c.y + 8 + fs, "font-size": fs, "font-weight": 700, fill: "#fff", "pointer-events": "none" }, s);
+      t1.textContent = fitText(c.k, c.w - 16, fs);
+      if (c.h > 54) el("text", { x: c.x + 9, y: c.y + 12 + fs * 2.1, "font-size": fs * .86, fill: "rgba(255,255,255,.86)", "pointer-events": "none", text: `${money(c.v)} · ${(c.v / T * 100).toFixed(1)}%` }, s);
+    }
+  });
+}
+function fitText(t, px, fs) { const n = Math.floor(px / (fs * .95)); return t.length > n ? t.slice(0, Math.max(1, n - 1)) + "…" : t; }
+
+/* ---------- 유형별 짝 막대 ---------- */
+function renderTypeBars() {
+  const R = rows(), w = W("typeBars"), narrow = w < 560, lw = narrow ? 118 : 190, rw = 64;
+  const a = sumBy(R, r => r.cat, r => r.b26 || 0), b = sumBy(R, r => r.cat, r => r.g27 || 0);
+  const list = TYPES.filter(t => (a.get(t) || b.get(t))).sort((x, y) => (b.get(y) || 0) - (b.get(x) || 0));
+  const rowH = 34, h = list.length * rowH + 26, s = svgIn("typeBars", w, h);
+  const mx = Math.max(...list.map(t => Math.max(a.get(t) || 0, b.get(t) || 0))), pw = w - lw - rw - 10;
+  const xs = v => v / mx * pw;
+  (narrow ? [0, .5, 1] : [0, .25, .5, .75, 1]).forEach(f => { const x = lw + f * pw; el("line", { x1: x, x2: x, y1: 0, y2: h - 20, stroke: "var(--grid)" }, s); el("text", { x, y: h - 4, "font-size": 11, fill: "var(--sub)", "text-anchor": "middle", text: money(mx * f) }, s); });
+  list.forEach((t, i) => {
+    const y = i * rowH + 4, g = TYPE2G[t], v26 = a.get(t) || 0, v27 = b.get(t) || 0;
+    el("text", { x: lw - 10, y: y + 17, "font-size": narrow ? 11.5 : 13, fill: "var(--ink2)", "text-anchor": "end", text: fitText(t, lw - 14, narrow ? 11.5 : 13) }, s);
+    const g1 = el("g", {}, s);
+    el("rect", { x: lw, y: y + 3, width: Math.max(2, xs(v26)), height: 10, rx: 3, fill: "none", stroke: GHEX[g], "stroke-width": 1.6 }, g1);
+    el("rect", { x: lw, y: y + 15, width: Math.max(2, xs(v27)), height: 12, rx: 3, fill: GHEX[g] }, g1);
+    el("rect", { x: 0, y, width: w, height: rowH, fill: "transparent" }, g1);
+    const ch = v26 ? v27 / v26 - 1 : null;
+    el("text", { x: w - 4, y: y + 19, "font-size": 12.5, "text-anchor": "end", fill: ch == null ? "#facc15" : ch >= 0 ? "#9cc8f7" : "#f3a0a0", "font-weight": 700, text: pctS(ch) }, s);
+    hover(g1, () => [{ t: `${money(v26)} → ${money(v27)}`, cls: "v" }, { t: t, key: GHEX[g] }, { t: `증감 ${sgn(v27 - v26)}${money(Math.abs(v27 - v26))} (${pctS(ch)})`, cls: "s" }]);
+  });
+}
+
+/* ---------- 생키: 부처 → 갈래 ---------- */
+function renderSankey() {
+  const R = rows(), w = W("sankey"), narrow = w < 600, h = narrow ? 560 : 520;
+  const s = svgIn("sankey", w, h), lw = narrow ? 104 : 150, rw = narrow ? 92 : 120;
+  const byMin = [...sumBy(R, r => r.min)].sort((a, b) => b[1] - a[1]);
+  const top = byMin.slice(0, 12).map(x => x[0]); const ETC = "그 밖의 부처";
+  const key = r => top.includes(r.min) ? r.min : ETC;
+  const flows = new Map(); R.forEach(r => { const k = key(r) + "|" + TYPE2G[r.cat]; flows.set(k, (flows.get(k) || 0) + val(r)); });
+  const L = top.concat(byMin.length > 12 ? [ETC] : []);
+  const Lv = L.map(n => [...flows].filter(([k]) => k.startsWith(n + "|")).reduce((a, [, v]) => a + v, 0));
+  const Rv = GROUPS.map(g => [...flows].filter(([k]) => k.endsWith("|" + g)).reduce((a, [, v]) => a + v, 0));
+  const T = Lv.reduce((a, b) => a + b, 0), gapL = 5, gapR = 12;
+  const kL = (h - gapL * (L.length - 1)) / T, kR = (h - gapR * (GROUPS.length - 1)) / T;
+  const nx0 = lw, nx1 = w - rw, nw = 10;
+  const ly = [], ry = []; let y = 0; Lv.forEach((v, i) => { ly[i] = y; y += v * kL + gapL; }); y = 0; Rv.forEach((v, i) => { ry[i] = y; y += v * kR + gapR; });
+  const lOff = Lv.map(() => 0), rOff = Rv.map(() => 0);
+  const links = el("g", {}, s);
+  L.forEach((n, i) => GROUPS.forEach((g, j) => {
+    const v = flows.get(n + "|" + g) || 0; if (!v) return;
+    const y0 = ly[i] + lOff[i], t0 = v * kL, y1 = ry[j] + rOff[j], t1 = v * kR; lOff[i] += t0; rOff[j] += t1;
+    const x0 = nx0 + nw, x1 = nx1, xm = (x0 + x1) / 2;
+    const p = el("path", { d: `M${x0},${y0}C${xm},${y0} ${xm},${y1} ${x1},${y1}L${x1},${y1 + t1}C${xm},${y1 + t1} ${xm},${y0 + t0} ${x0},${y0 + t0}Z`, fill: GHEX[g], "fill-opacity": .42 }, links);
+    p.addEventListener("pointerenter", () => p.setAttribute("fill-opacity", .85)); p.addEventListener("pointerleave", () => p.setAttribute("fill-opacity", .42));
+    hover(p, () => [{ t: money(v) + "원", cls: "v" }, { t: `${n} → ${g}`, key: GHEX[g] }, { t: `${n}의 ${(v / Lv[i] * 100).toFixed(0)}% · ${g}의 ${(v / Rv[j] * 100).toFixed(0)}%`, cls: "s" }]);
+  }));
+  const fsL = narrow ? 11 : 12.5, gapT = fsL + 3, want = L.map((n, i) => ly[i] + Math.max(1.5, Lv[i] * kL) / 2), pos = want.slice();
+  for (let i = 1; i < pos.length; i++) pos[i] = Math.max(pos[i], pos[i - 1] + gapT);
+  if (pos[pos.length - 1] > h - 4) { pos[pos.length - 1] = h - 4; for (let i = pos.length - 2; i >= 0; i--) pos[i] = Math.min(pos[i], pos[i + 1] - gapT); }
+  L.forEach((n, i) => {
+    const hh = Math.max(1.5, Lv[i] * kL);
+    el("rect", { x: nx0, y: ly[i], width: nw, height: hh, rx: 2, fill: "#9aa1ad" }, s);
+    if (Math.abs(pos[i] - want[i]) > 2) el("path", { d: `M${nx0 - 2},${want[i]}L${nx0 - 8},${want[i]}L${nx0 - 14},${pos[i]}`, fill: "none", stroke: "#474f5c" }, s);
+    const t = el("text", { x: nx0 - (Math.abs(pos[i] - want[i]) > 2 ? 17 : 6), y: pos[i] + 4, "font-size": narrow ? 11 : 12.5, "text-anchor": "end", fill: "var(--ink2)", text: fitText(n.replace("과학기술정보통신부", "과기정통부").replace("문화체육관광부", "문체부").replace("농림축산식품부", "농식품부").replace("중소벤처기업부", "중기부"), lw - 10, narrow ? 11 : 12.5) }, s);
+  });
+  GROUPS.forEach((g, j) => {
+    const hh = Math.max(1.5, Rv[j] * kR);
+    el("rect", { x: nx1, y: ry[j], width: nw, height: hh, rx: 2, fill: GHEX[g] }, s);
+    el("text", { x: nx1 + nw + 6, y: ry[j] + hh / 2 - 2, "font-size": narrow ? 11.5 : 13, fill: "var(--ink)", "font-weight": 700, text: g }, s);
+    el("text", { x: nx1 + nw + 6, y: ry[j] + hh / 2 + 13, "font-size": 11.5, fill: "var(--sub)", text: `${money(Rv[j])} · ${(Rv[j] / T * 100).toFixed(0)}%` }, s);
+  });
+}
+
+/* ---------- 부처별 누적 막대 ---------- */
+function renderMinBars() {
+  const R = rows(), w = W("minBars"), narrow = w < 560, lw = narrow ? 92 : 140, rw = 62;
+  const byMin = [...sumBy(R, r => r.min)].sort((a, b) => b[1] - a[1]).slice(0, 15);
+  const rowH = 30, h = byMin.length * rowH + 6, s = svgIn("minBars", w, h), mx = byMin[0][1], pw = w - lw - rw;
+  byMin.forEach(([m, tot], i) => {
+    const y = i * rowH + 4;
+    el("text", { x: lw - 8, y: y + 15, "font-size": narrow ? 11.5 : 13, fill: "var(--ink2)", "text-anchor": "end", text: fitText(m, lw - 10, narrow ? 11.5 : 13) }, s);
+    let x = lw; const gs = sumBy(R.filter(r => r.min === m), r => TYPE2G[r.cat]);
+    GROUPS.forEach(g => {
+      const v = gs.get(g) || 0; if (!v) return; const bw = v / mx * pw;
+      const r = el("rect", { x, y, width: Math.max(1, bw - 2), height: 20, rx: 3, fill: GHEX[g] }, s);
+      hover(r, () => [{ t: money(v) + "원", cls: "v" }, { t: `${m} · ${g}`, key: GHEX[g] }, { t: `부처 안 비중 ${(v / tot * 100).toFixed(0)}%`, cls: "s" }]);
+      x += bw;
+    });
+    el("text", { x: x + 6, y: y + 15, "font-size": 12, fill: "var(--ink2)", text: money(tot) }, s);
+  });
+}
+
+/* ---------- 히트맵 ---------- */
+function renderHeat() {
+  const R = rows(), w = W("heat"), narrow = w < 640;
+  const mins = [...sumBy(R, r => r.min)].sort((a, b) => b[1] - a[1]).slice(0, narrow ? 10 : 15).map(x => x[0]);
+  const types = TYPES.filter(t => R.some(r => r.cat === t));
+  const lw = narrow ? 84 : 126, top = narrow ? 128 : 112, cw = (w - lw) / types.length, ch = 26, h = top + mins.length * ch + 4;
+  const s = svgIn("heat", w, h);
+  const cell = new Map(); R.forEach(r => { const k = r.min + "|" + r.cat; cell.set(k, (cell.get(k) || 0) + val(r)); });
+  const mx = Math.max(...mins.flatMap(m => types.map(t => cell.get(m + "|" + t) || 0)));
+  const ramp = ["#0f2a52", "#12397a", "#1757ac", "#2370cd", "#338ced", "#6aabf1", "#9dc8f7", "#cce3fd"];
+  const col = v => ramp[Math.min(ramp.length - 1, Math.floor(Math.sqrt(v / mx) * ramp.length))];
+  const SHORT = { "직업훈련": "직업훈련", "취업역량·일경험": "취업·일경험", "직업교육(학교·대학·자격)": "직업교육", "산업·전문인력 양성": "산업인력", "연구·고급인력 양성(R&D)": "R&D인력", "대학 인재양성 재정지원": "대학재정", "평생교육·문해": "평생교육", "디지털·미디어 역량": "디지털", "문화·예술·체육 교육": "문화예술체육", "생활·시민교육": "생활·시민", "청소년 활동·진로": "청소년", "취약계층 역량지원": "취약계층", "농림어업인 교육": "농림어업", "창업·소상공인 교육": "창업·소상공" };
+  types.forEach((t, j) => {
+    const x = lw + j * cw + cw / 2, tx = el("text", { x: 0, y: 0, "font-size": narrow ? 10.5 : 11, fill: "var(--ink2)", transform: narrow ? `translate(${x + 4},${top - 8}) rotate(-90)` : `translate(${x + 3},${top - 6}) rotate(-55)`, text: narrow ? SHORT[t] : fitText(t.replace("(학교·대학·자격)", "").replace("(R&D)", "R&D"), top * 1.1, 11) }, s);
+    const dot = el("rect", { x: x - 4, y: top - 4, width: 8, height: 3, rx: 1, fill: GHEX[TYPE2G[t]] }, s);
+  });
+  mins.forEach((m, i) => {
+    const y = top + i * ch;
+    el("text", { x: lw - 6, y: y + 17, "font-size": narrow ? 11 : 12, fill: "var(--ink2)", "text-anchor": "end", text: fitText(m, lw - 8, narrow ? 11 : 12) }, s);
+    types.forEach((t, j) => {
+      const v = cell.get(m + "|" + t) || 0, x = lw + j * cw;
+      if (!v) { el("rect", { x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 3, fill: "#11161d" }, s); return; }
+      const c = col(v), r = el("rect", { x: x + 1, y: y + 1, width: cw - 2, height: ch - 2, rx: 3, fill: c }, s);
+      const light = ramp.indexOf(c) >= 5;
+      if (cw > 38) el("text", { x: x + cw / 2, y: y + 17, "font-size": 10.5, "text-anchor": "middle", fill: light ? "#0a0c10" : "#e6e9ef", "pointer-events": "none", text: v >= 10000 ? (v / 10000).toFixed(1) + "조" : v >= 1 ? fmt(Math.round(v)) : "<1" }, s);
+      hover(r, () => [{ t: money(v) + "원", cls: "v" }, { t: `${m} · ${t}`, key: GHEX[TYPE2G[t]] }, { t: `행 ${R.filter(x => x.min === m && x.cat === t).length}개`, cls: "s" }]);
+    });
+  });
+}
+
+/* ---------- 파레토(누적 비중) ---------- */
+function renderPareto() {
+  const R = rows().filter(r => val(r) > 0).sort((a, b) => val(b) - val(a)), w = W("pareto"), h = 260, s = svgIn("pareto", w, h);
+  const L = 36, B = 26, pw = w - L - 8, ph = h - B - 10, T = R.reduce((a, r) => a + val(r), 0);
+  let c = 0; const pts = R.map((r, i) => { c += val(r); return [i + 1, c / T, r]; });
+  const X = i => L + (Math.log(i) / Math.log(R.length)) * pw, Y = f => 10 + (1 - f) * ph;
+  [0, .25, .5, .75, 1].forEach(f => { el("line", { x1: L, x2: L + pw, y1: Y(f), y2: Y(f), stroke: "var(--grid)" }, s); el("text", { x: L - 6, y: Y(f) + 4, "font-size": 11, fill: "var(--sub)", "text-anchor": "end", text: f * 100 + "%" }, s); });
+  [1, 10, 100, R.length].forEach(n => el("text", { x: X(n), y: h - 6, "font-size": 11, fill: "var(--sub)", "text-anchor": "middle", text: n === R.length ? `${n}개` : `${n}위` }, s));
+  const d = pts.map(([i, f], k) => `${k ? "L" : "M"}${X(i).toFixed(1)},${Y(f).toFixed(1)}`).join("");
+  el("path", { d: d + `L${X(R.length)},${Y(0)}L${X(1)},${Y(0)}Z`, fill: "#338ced", "fill-opacity": .14 }, s);
+  el("path", { d, fill: "none", stroke: "#338ced", "stroke-width": 2 }, s);
+  [.5, .8].forEach(f => { const p = pts.find(q => q[1] >= f); if (!p) return;
+    el("line", { x1: X(p[0]), x2: X(p[0]), y1: Y(f), y2: Y(0), stroke: "#9aa1ad", "stroke-dasharray": "3 3" }, s);
+    el("circle", { cx: X(p[0]), cy: Y(f), r: 4.5, fill: "#e6e9ef", stroke: "var(--card)", "stroke-width": 2 }, s);
+    el("text", { x: X(p[0]) + 7, y: Y(f) - 6, "font-size": 12, fill: "var(--ink)", "font-weight": 700, text: `${p[0]}개 → ${f * 100}%` }, s); });
+  const hair = el("line", { y1: 10, y2: 10 + ph, stroke: "#9aa1ad", opacity: 0 }, s), dot = el("circle", { r: 4, fill: "#338ced", stroke: "#fff", "stroke-width": 1.5, opacity: 0 }, s);
+  const hitR = el("rect", { x: L, y: 0, width: pw, height: h - B, fill: "transparent" }, s);
+  hitR.addEventListener("pointermove", ev => {
+    const b = s.getBoundingClientRect(), mx = (ev.clientX - b.left) * (w / b.width);
+    const i = Math.max(1, Math.min(R.length, Math.round(Math.exp((mx - L) / pw * Math.log(R.length))))), p = pts[i - 1];
+    hair.setAttribute("x1", X(i)); hair.setAttribute("x2", X(i)); hair.setAttribute("opacity", 1); dot.setAttribute("cx", X(i)); dot.setAttribute("cy", Y(p[1])); dot.setAttribute("opacity", 1);
+    showTip(ev, [{ t: `상위 ${i}개 = ${(p[1] * 100).toFixed(1)}%`, cls: "v" }, { t: `${i}위: ${p[2].item || p[2].proj}`, key: GHEX[TYPE2G[p[2].cat]] }, { t: `${p[2].min} · ${money(val(p[2]))}원`, cls: "s" }]);
+  });
+  hitR.addEventListener("pointerleave", () => { hideTip(); hair.setAttribute("opacity", 0); dot.setAttribute("opacity", 0); });
+}
+
+/* ---------- 규모 분포 (로그 구간 × 갈래) ---------- */
+function renderHist() {
+  const R = rows().filter(r => val(r) > 0), w = W("hist"), h = 260, s = svgIn("hist", w, h);
+  const bins = [[0, 1, "1억 미만"], [1, 10, "1~10억"], [10, 100, "10~100억"], [100, 1000, "100~1천억"], [1000, 1e9, "1천억 이상"]];
+  const cnt = bins.map(([a, b]) => { const m = new Map(); R.filter(r => val(r) >= a && val(r) < b).forEach(r => { const g = TYPE2G[r.cat]; m.set(g, (m.get(g) || 0) + 1); }); return m; });
+  const tot = cnt.map(m => [...m.values()].reduce((a, b) => a + b, 0)), mx = Math.max(...tot);
+  const L = 30, B = 26, pw = w - L - 6, ph = h - B - 18, bw = pw / bins.length;
+  [0, .5, 1].forEach(f => { const y = 18 + (1 - f) * ph; el("line", { x1: L, x2: L + pw, y1: y, y2: y, stroke: "var(--grid)" }, s); el("text", { x: L - 5, y: y + 4, "font-size": 11, fill: "var(--sub)", "text-anchor": "end", text: Math.round(mx * f) }, s); });
+  bins.forEach(([a, b, lab], i) => {
+    let y = 18 + ph; const x = L + i * bw + bw * .14, ww = bw * .72;
+    GROUPS.forEach(g => { const n = cnt[i].get(g) || 0; if (!n) return; const hh = n / mx * ph;
+      const r = el("rect", { x, y: y - hh + 1, width: ww, height: Math.max(1, hh - 2), fill: GHEX[g], rx: 2 }, s);
+      const sum = R.filter(r => val(r) >= a && val(r) < b && TYPE2G[r.cat] === g).reduce((q, r) => q + val(r), 0);
+      hover(r, () => [{ t: `${n}개 사업`, cls: "v" }, { t: `${lab} · ${g}`, key: GHEX[g] }, { t: `합계 ${money(sum)}원`, cls: "s" }]); y -= hh; });
+    el("text", { x: x + ww / 2, y: y - 5, "font-size": 12, "font-weight": 700, fill: "var(--ink)", "text-anchor": "middle", text: tot[i] }, s);
+    el("text", { x: x + ww / 2, y: h - 6, "font-size": 11, fill: "var(--sub)", "text-anchor": "middle", text: lab }, s);
+  });
+}
+
+/* ---------- 발산 막대 공통 ---------- */
+function divergeChart(id, list, label) {
+  const w = W(id), narrow = w < 600, lw = narrow ? 130 : 250, rowH = 25, h = list.length * rowH + 22, s = svgIn(id, w, h);
+  const mx = Math.max(...list.map(x => Math.abs(x.d))), pw = (w - lw - 10) / 2, zero = lw + pw;
+  el("line", { x1: zero, x2: zero, y1: 0, y2: h - 18, stroke: "#9aa1ad" }, s);
+  [-1, -.5, .5, 1].forEach(f => el("text", { x: zero + f * pw * .92, y: h - 4, "font-size": 11, fill: "var(--sub)", "text-anchor": "middle", text: (f > 0 ? "+" : "−") + money(Math.abs(mx * f)) }, s));
+  list.forEach((x, i) => {
+    const y = i * rowH + 2, bw = Math.abs(x.d) / mx * pw * .92, up = x.d >= 0;
+    el("text", { x: lw - 8, y: y + 15, "font-size": narrow ? 11 : 12.5, fill: "var(--ink2)", "text-anchor": "end", text: fitText((x.isNew ? "◆ " : "") + x.name, lw - 10, narrow ? 11 : 12.5) }, s);
+    const r = el("rect", { x: up ? zero + 1 : zero - bw - 1, y: y + 4, width: Math.max(2, bw), height: 15, rx: 3, fill: up ? "var(--up)" : "var(--down)" }, s);
+    const inside = bw > pw * .62;
+    el("text", { x: up ? (inside ? zero + bw - 6 : zero + bw + 6) : (inside ? zero - bw + 6 : zero - bw - 6), y: y + 16, "font-size": 11.5, "font-weight": inside ? 700 : 400, fill: inside ? "#0a0c10" : "var(--ink2)", "text-anchor": up ? (inside ? "end" : "start") : (inside ? "start" : "end"), "pointer-events": "none", text: (up ? "+" : "−") + money(Math.abs(x.d)) }, s);
+    hover(r, () => [{ t: `${up ? "+" : "−"}${money(Math.abs(x.d))}원`, cls: "v" }, { t: x.name, key: up ? "#338ced" : "#eb6263" }, { t: x.sub, cls: "s" }]);
+  });
+}
+function renderDiverge() {
+  const R = rows().filter(r => r.b26 != null || r.g27 != null).map(r => ({ name: r.item || r.proj, d: (r.g27 || 0) - (r.b26 || 0), isNew: !r.b26 && r.g27, sub: `${r.min} · ${money(r.b26 || 0)} → ${money(r.g27 || 0)}${!r.b26 && r.g27 ? " (2026 값 없음: 신설·이관)" : ""}` }));
+  R.sort((a, b) => b.d - a.d);
+  const up = R.filter(x => x.d > 0).slice(0, 10), dn = R.filter(x => x.d < 0).slice(-10);
+  divergeChart("diverge", up.concat(dn), "");
+}
+function renderNA() {
+  const R = rows().filter(r => r.level === "세부사업" && r.na27 != null && r.g27).map(r => ({ name: r.proj, d: r.na27 - r.g27, sub: `${r.min} · 정부안 ${money(r.g27)} → 확정 ${money(r.na27)}` })).filter(x => Math.abs(x.d) >= .5);
+  R.sort((a, b) => b.d - a.d);
+  divergeChart("naChart", R.slice(0, 8).concat(R.slice(-8).filter(x => x.d < 0)), "");
+}
+
+/* ---------- 1인당 단가 점 그림 (로그) ---------- */
+function renderUnit() {
+  const R = rows().filter(r => r.unit > 0 && r.ppl > 0), w = W("unitDots"), narrow = w < 600, lw = narrow ? 78 : 96;
+  const laneH = 52, h = GROUPS.length * laneH + 30, s = svgIn("unitDots", w, h);
+  const lo = 0.1, hi = 200000, pw = w - lw - 14, X = v => lw + (Math.log10(v) - Math.log10(lo)) / (Math.log10(hi) - Math.log10(lo)) * pw;
+  [0.1, 1, 10, 100, 1000, 10000, 100000].forEach(t => { el("line", { x1: X(t), x2: X(t), y1: 0, y2: h - 24, stroke: "var(--grid)" }, s); el("text", { x: X(t), y: h - 8, "font-size": 11, fill: "var(--sub)", "text-anchor": "middle", text: t >= 10000 ? t / 10000 + "억" : t >= 1 ? fmt(t) + "만" : "1천원" }, s); });
+  const pmax = Math.max(...R.map(r => r.ppl));
+  GROUPS.forEach((g, i) => {
+    const y0 = i * laneH;
+    el("text", { x: lw - 8, y: y0 + laneH / 2 + 4, "font-size": narrow ? 11 : 12.5, fill: "var(--ink2)", "text-anchor": "end", text: g }, s);
+    el("line", { x1: lw, x2: lw + pw, y1: y0 + laneH, y2: y0 + laneH, stroke: "#151b24" }, s);
+    const L = R.filter(r => TYPE2G[r.cat] === g).sort((a, b) => b.ppl - a.ppl);
+    L.forEach((r, k) => {
+      const jitter = ((k * 37) % 11 - 5) / 5 * (laneH * .28), rr = 4 + Math.sqrt(r.ppl / pmax) * 14;
+      const c = el("circle", { cx: X(Math.max(lo, r.unit)), cy: y0 + laneH / 2 + jitter, r: rr, fill: GHEX[g], "fill-opacity": .72, stroke: "var(--card)", "stroke-width": 2 }, s);
+      hover(c, () => [{ t: `1인당 ${r.unit >= 10000 ? (r.unit / 10000).toFixed(1) + "억" : fmt(r.unit, r.unit < 10 ? 1 : 0) + "만"}원`, cls: "v" }, { t: r.item || r.proj, key: GHEX[g] }, { t: `${r.min} · 수혜 ${fmt(r.ppl)}명 · ${r.basis}`, cls: "s" }]);
+    });
+  });
+}
+
+/* ---------- 전체 표 ---------- */
+const COLS = [["cat", "분류"], ["min", "소관"], ["proj", "세부사업"], ["item", "내역사업"], ["b26", "2026", 1], ["g27", "2027 정부안", 1], ["na27", "2027 확정", 1], ["chg", "증감률", 1], ["ppl", "수혜자수", 1], ["unit", "1인당(만원)", 1], ["basis", "수혜·단가 기준"], ["note", "근거·메모"], ["target", "사업 수혜자(설명자료)"]];
+let sortKey = "g27", sortDir = -1;
+function renderTable() {
+  const th = $("tbl").tHead; if (!th.rows.length) {
+    const tr = th.insertRow(); COLS.forEach(([k, l, n]) => { const c = el("th", { text: l, class: n ? "num" : "", scope: "col" }, tr); c.addEventListener("click", () => { sortDir = sortKey === k ? -sortDir : (n ? -1 : 1); sortKey = k; renderTable(); }); });
+  }
+  [...th.rows[0].cells].forEach((c, i) => c.setAttribute("aria-sort", COLS[i][0] === sortKey ? (sortDir > 0 ? "ascending" : "descending") : "none"));
+  const fc = $("fCat").value, fm = $("fMin").value, fl = $("fLv").value, q = $("fQ").value.trim(), fp = $("fPpl").checked;
+  let R = rows().filter(r => (!fc || r.cat === fc) && (!fm || r.min === fm) && (!fl || r.level === fl) && (!fp || r.ppl) && (!q || [r.proj, r.item, r.target, r.note, r.min].join(" ").includes(q)));
+  R.forEach(r => r.chg = r.b26 ? (r.g27 || 0) / r.b26 - 1 : null);
+  R.sort((a, b) => { const x = a[sortKey], y = b[sortKey]; if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1; return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "ko")) * sortDir; });
+  const tb = $("tbl").tBodies[0]; tb.textContent = "";
+  const t26 = R.reduce((a, r) => a + (r.b26 || 0), 0), t27 = R.reduce((a, r) => a + (r.g27 || 0), 0);
+  $("cnt").textContent = `${fmt(R.length)}행 · 2026 ${money(t26)}원 → 2027 정부안 ${money(t27)}원${state.scope === "core" ? " (핵심 범위)" : ""}`;
+  const frag = document.createDocumentFragment();
+  R.forEach(r => {
+    const tr = el("tr", {}, frag);
+    const c0 = el("td", {}, tr), ch = el("span", { class: "chip" }, c0); el("i", { style: `background:${GCOL[TYPE2G[r.cat]]}` }, ch); ch.appendChild(document.createTextNode(r.cat));
+    el("td", { class: "nw", text: r.min }, tr);
+    el("td", { class: "w", text: r.proj }, tr);
+    el("td", { class: "w", text: r.item || "" }, tr);
+    ["b26", "g27", "na27"].forEach(k => el("td", { class: "num", text: r[k] == null ? "-" : fmt(r[k], 1) }, tr));
+    el("td", { class: "num " + (r.chg == null ? "" : r.chg >= 0 ? "pos" : "neg"), text: r.b26 ? pctS(r.chg) : (r.g27 ? "신규" : "-") }, tr);
+    el("td", { class: "num", text: r.ppl ? fmt(r.ppl) : "" }, tr);
+    el("td", { class: "num", text: r.unit ? fmt(r.unit, 1) : "" }, tr);
+    el("td", { text: r.basis || "" }, tr);
+    el("td", { class: "ww", text: r.note || "" }, tr);
+    el("td", { class: "ww", text: r.target || "" }, tr);
+  });
+  tb.appendChild(frag);
+}
+function fillFilters() {
+  TYPES.forEach(t => el("option", { text: t, value: t }, $("fCat")));
+  [...new Set(ALL.map(r => r.min))].sort((a, b) => a.localeCompare(b, "ko")).forEach(m => el("option", { text: m, value: m }, $("fMin")));
+  ["fCat", "fMin", "fLv", "fPpl"].forEach(id => $(id).addEventListener("change", renderTable));
+  $("fQ").addEventListener("input", renderTable);
+}
+
+/* ---------- 전체 그리기 ---------- */
+function renderAll() { renderKPI(); renderTreemap(); renderTypeBars(); renderSankey(); renderMinBars(); renderHeat(); renderPareto(); renderHist(); renderDiverge(); renderNA(); renderUnit(); renderTable(); }
+function seg(id, key) { $(id).addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; [...$(id).children].forEach(x => x.setAttribute("aria-pressed", x === b)); state[key] = b.dataset.v; renderAll(); }); }
+fetch("../../data/lab/tvet/tvet.json").then(r => r.json()).then(D => {
+  ALL = D.rows;
+  ["lgGroups", "lgGroups2", "lgGroups3", "lgGroups4"].forEach(legendTo);
+  fillFilters(); seg("scope", "scope"); seg("year", "y");
+  renderFinds(); renderAll();
+  let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { renderTreemap(); renderTypeBars(); renderSankey(); renderMinBars(); renderHeat(); renderPareto(); renderHist(); renderDiverge(); renderNA(); renderUnit(); }, 150); });
+}).catch(() => { $("kpis").textContent = "자료를 불러오지 못했습니다."; });
+</script>
+</body>
+</html>
